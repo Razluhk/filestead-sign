@@ -1,0 +1,4 @@
+# Shell scripts run inside WSL/Linux. Git's autocrlf would hand them back with
+# CRLF on checkout, and bash fails on the carriage return with a message that
+# blames the interpreter line rather than the line endings.
+*.sh text eol=lf

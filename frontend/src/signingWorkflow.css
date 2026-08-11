@@ -1,0 +1,505 @@
+.cs-fieldbtn.active,
+.cs-fieldbtn[aria-pressed='true'],
+.certisign-toolbar button.active,
+.certisign-toolbar button[aria-pressed='true'] {
+  color: #fff4df;
+  background: var(--cs-seal);
+  border-color: var(--cs-seal-bright, var(--cs-seal-deep));
+  box-shadow: 0 0 0 3px rgba(142, 47, 57, 0.28);
+}
+
+.cs-fieldbtn:disabled,
+.certisign-toolbar button:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.certisign-assignee-label {
+  font-family: var(--cs-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cs-on-desk-soft, var(--cs-ink-faint));
+}
+
+.certisign-placement-guide {
+  margin: 0;
+  padding: 0.75rem 0.9rem;
+  font-family: var(--cs-mono);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--cs-on-desk-soft, var(--cs-ink-soft));
+  background: var(--cs-desk-raised, var(--cs-paper-raised));
+  border: 1px solid var(--cs-desk-line, var(--cs-line));
+  border-left: 3px solid var(--cs-gold);
+  border-radius: var(--cs-radius);
+}
+
+.certisign-placement-guide.active {
+  color: #fff4df;
+  background: rgba(142, 47, 57, 0.24);
+  border-left-color: var(--cs-seal-bright, var(--cs-seal));
+}
+
+.certisign-placement-guide strong {
+  color: inherit;
+}
+
+.certisign-save-notice {
+  margin: 0;
+  padding: 0.65rem 0.9rem;
+  font-family: var(--cs-mono);
+  font-size: 0.78rem;
+  color: var(--cs-success, #245c46);
+  background: rgba(123, 200, 164, 0.16);
+  border: 1px solid rgba(123, 200, 164, 0.55);
+  border-radius: var(--cs-radius);
+}
+
+.certisign-toolbar-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: 0.35rem 0.65rem;
+  color: var(--cs-on-desk-soft, #d8ccb5);
+  font-family: var(--cs-mono);
+  font-size: 0.68rem;
+  text-decoration: none;
+  border: 1px solid var(--cs-desk-line, rgba(255, 255, 255, 0.18));
+  border-radius: var(--cs-radius);
+}
+
+.certisign-toolbar-link:hover,
+.certisign-toolbar-link:focus-visible {
+  color: var(--cs-on-desk, #fff4df);
+  background: rgba(255, 240, 210, 0.06);
+  border-color: var(--cs-on-desk-faint, rgba(255, 255, 255, 0.35));
+}
+
+.certisign-row:focus-visible {
+  outline: 2px solid var(--cs-gold, #c9a24d);
+  outline-offset: -2px;
+}
+
+.certisign-app .certisign-row:hover,
+.certisign-app .certisign-row:focus-visible {
+  background: #2d2925 linear-gradient(90deg, #4b3032 0%, #2d2925 72%, #25221f 100%);
+  box-shadow:
+    inset 4px 0 0 var(--cs-seal-bright, #bd5963),
+    inset 0 1px 0 rgba(255, 244, 223, 0.08),
+    inset 0 -1px 0 rgba(255, 244, 223, 0.08);
+}
+
+.certisign-app .certisign-row:hover > td,
+.certisign-app .certisign-row:focus-visible > td,
+.certisign-app .certisign-row:hover > td:nth-child(2),
+.certisign-app .certisign-row:focus-visible > td:nth-child(2) {
+  color: #fff4df;
+}
+
+.certisign-app .certisign-row:hover .cs-stamp,
+.certisign-app .certisign-row:focus-visible .cs-stamp {
+  --stamp: #f0ca72;
+  background: rgba(240, 202, 114, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(240, 202, 114, 0.22);
+}
+
+.certisign-shortcuts {
+  margin-top: 0.8rem;
+  font-family: var(--cs-mono);
+  font-size: 0.7rem;
+  color: var(--cs-ink-soft);
+}
+
+.certisign-shortcuts summary {
+  cursor: pointer;
+  color: var(--cs-ink);
+}
+
+.certisign-shortcuts dl {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0.65rem 0 0;
+}
+
+.certisign-shortcuts dl div {
+  display: grid;
+  grid-template-columns: minmax(8.5rem, auto) 1fr;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.certisign-shortcuts dt,
+.certisign-shortcuts dd {
+  margin: 0;
+}
+
+.certisign-shortcuts kbd {
+  display: inline-block;
+  min-width: 1.45rem;
+  padding: 0.08rem 0.28rem;
+  color: var(--cs-ink);
+  text-align: center;
+  background: var(--cs-paper-raised, #fffaf0);
+  border: 1px solid var(--cs-line);
+  border-bottom-width: 2px;
+  border-radius: 3px;
+}
+
+.certisign-viewer.certisign-pan-enabled .pdf-elements-root,
+.certisign-viewer.certisign-pan-enabled .overlay {
+  cursor: grab;
+}
+
+.certisign-viewer.certisign-pan-enabled .draggable-element,
+.certisign-viewer.certisign-pan-enabled .draggable-element * {
+  cursor: move;
+}
+
+.certisign-viewer.certisign-panning,
+.certisign-viewer.certisign-panning .pdf-elements-root,
+.certisign-viewer.certisign-panning .overlay {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.certisign-form-separator {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.4rem 0 0.1rem;
+  font-family: var(--cs-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cs-ink-faint);
+}
+
+.certisign-form-separator::before,
+.certisign-form-separator::after {
+  content: '';
+  height: 1px;
+  flex: 1;
+  background: var(--cs-line);
+}
+
+.certisign-self-signer {
+  width: 100%;
+}
+
+.certisign-completion {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  color: var(--cs-ink);
+  background-color: var(--cs-paper);
+  background-image: var(--cs-grain);
+  background-size: 180px 180px;
+  border: 1px solid var(--cs-line-strong, var(--cs-line));
+  border-left: 4px solid var(--cs-success, #245c46);
+  border-radius: var(--cs-radius);
+  box-shadow: var(--cs-lift);
+}
+
+.certisign-completion-lead {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.certisign-completion-lead h3,
+.certisign-completion-lead p {
+  margin: 0;
+}
+
+.certisign-completion-lead h3 {
+  font-size: clamp(1.25rem, 2vw, 1.7rem);
+}
+
+.certisign-completion-lead p:last-child {
+  margin-top: 0.35rem;
+  color: var(--cs-ink-soft);
+}
+
+.certisign-completion-kicker {
+  font-family: var(--cs-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--cs-success, #245c46);
+}
+
+.certisign-completion-seal {
+  display: grid;
+  width: 3.5rem;
+  height: 3.5rem;
+  flex: 0 0 3.5rem;
+  place-items: center;
+  color: #fffaf0;
+  font-size: 1.8rem;
+  background: var(--cs-success, #245c46);
+  border: 3px double #fffaf0;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--cs-success, #245c46);
+}
+
+.certisign-proof-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.7rem;
+  margin: 0;
+}
+
+.certisign-proof-grid > div {
+  min-width: 0;
+  padding: 0.75rem;
+  background: var(--cs-paper-sunk);
+  border: 1px solid var(--cs-line);
+}
+
+.certisign-proof-grid dt {
+  font-family: var(--cs-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cs-ink-faint);
+}
+
+.certisign-proof-grid dd {
+  margin: 0.35rem 0 0;
+  font-size: 0.88rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.certisign-proof-grid dd[data-valid='true'] {
+  color: var(--cs-success, #245c46);
+}
+
+.certisign-proof-grid dd[data-valid='false'] {
+  color: var(--cs-seal, #8e2f39);
+}
+
+.certisign-proof-note {
+  margin: 0;
+  font-family: var(--cs-mono);
+  font-size: 0.68rem;
+  line-height: 1.5;
+  color: var(--cs-ink-faint);
+}
+
+.certisign-signerlist .certisign-signer-evidence {
+  flex-basis: 100%;
+  color: var(--cs-ink-soft);
+}
+
+.certisign-signerlist .certisign-receipt-revoke {
+  order: 5;
+  margin-left: 0;
+  padding: 0.2rem 0.35rem;
+  color: var(--cs-seal, #8e2f39);
+  font-family: var(--cs-mono);
+  font-size: 0.6rem;
+  background: transparent;
+  border-color: currentColor;
+}
+
+.certisign-timeline {
+  margin-top: 1.2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--cs-line);
+}
+
+.certisign-timeline ol {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0 0 0 1.1rem;
+}
+
+.certisign-timeline li {
+  padding-left: 0.25rem;
+  color: var(--cs-ink);
+  font-size: 0.78rem;
+}
+
+.certisign-timeline time {
+  display: block;
+  margin-top: 0.12rem;
+  font-family: var(--cs-mono);
+  font-size: 0.62rem;
+  color: var(--cs-ink-faint);
+}
+
+@media (max-width: 900px) {
+  .certisign-proof-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .certisign-completion-lead {
+    align-items: flex-start;
+  }
+
+  .certisign-proof-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.certisign-consent {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.65rem;
+  align-items: start;
+  margin: 1rem 0;
+  padding: 0.8rem;
+  font-family: var(--cs-mono);
+  font-size: 0.7rem;
+  line-height: 1.5;
+  color: var(--cs-ink);
+  background: var(--cs-paper-sunk, #ebe1cd);
+  border: 1px solid var(--cs-line);
+  border-left: 3px solid var(--cs-gold, #c9a24d);
+  cursor: pointer;
+}
+
+.certisign-verification {
+  width: min(560px, calc(100% - 32px));
+  margin: 32px auto;
+  padding: 24px;
+  border: 1px solid color-mix(in srgb, var(--cs-gold, #c9a24d) 65%, transparent);
+  background: var(--cs-paper, #f3ecdc);
+  color: var(--cs-ink, #241c16);
+  box-shadow: var(--cs-lift, 0 12px 35px rgb(0 0 0 / 28%));
+}
+
+.certisign-verification form {
+  display: grid;
+  grid-template-columns: minmax(150px, 1fr) auto;
+  gap: 10px;
+  align-items: end;
+  margin-top: 18px;
+}
+
+.certisign-verification form label {
+  grid-column: 1 / -1;
+}
+
+.certisign-verification input {
+  min-width: 0;
+  font: 600 1.2rem/1.2 "IBM Plex Mono", monospace;
+  letter-spacing: 0.25em;
+}
+
+.certisign-delivery-state {
+  display: block;
+  margin-left: auto;
+}
+
+.certisign-reminder {
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  .certisign-verification form {
+    grid-template-columns: 1fr;
+  }
+}
+
+.certisign-consent input {
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.12rem;
+  accent-color: var(--cs-seal, #8e2f39);
+}
+
+.certisign-receipt-page {
+  min-height: 100vh;
+  padding: clamp(1rem, 4vw, 3rem);
+  overflow: visible;
+}
+
+.certisign-receipt-card {
+  display: grid;
+  gap: 1.2rem;
+  width: min(100%, 1040px);
+  margin: 0 auto;
+  padding: clamp(1rem, 3vw, 2rem);
+  color: var(--cs-ink);
+  background-color: var(--cs-paper);
+  background-image: var(--cs-grain);
+  background-size: 180px 180px;
+  border: 1px solid var(--cs-line-strong, var(--cs-line));
+  border-top: 4px solid var(--cs-success, #245c46);
+  border-radius: var(--cs-radius);
+  box-shadow: var(--cs-lift);
+}
+
+.certisign-receipt-card h1 {
+  margin: 0;
+  font-family: var(--cs-display);
+  font-size: clamp(1.5rem, 4vw, 2.35rem);
+  line-height: 1.1;
+}
+
+.certisign-receipt-state {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid;
+  border-left-width: 4px;
+}
+
+.certisign-receipt-state[data-state='complete'] {
+  color: var(--cs-success, #245c46);
+  background: rgba(36, 92, 70, 0.08);
+  border-color: rgba(36, 92, 70, 0.35);
+}
+
+.certisign-receipt-state[data-state='waiting'] {
+  color: #6c4d16;
+  background: rgba(201, 162, 77, 0.12);
+  border-color: rgba(201, 162, 77, 0.55);
+}
+
+.certisign-receipt-state span {
+  color: var(--cs-ink-soft);
+}
+
+.certisign-receipt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.certisign-receipt-actions .certisign-toolbar-link {
+  color: var(--cs-ink);
+  background: var(--cs-paper-raised, #fffaf0);
+  border-color: var(--cs-line);
+}
+
+.certisign-receipt-actions .certisign-toolbar-link:hover,
+.certisign-receipt-actions .certisign-toolbar-link:focus-visible {
+  color: var(--cs-seal-deep, #6c2029);
+  background: #fffaf0;
+  border-color: var(--cs-seal, #8e2f39);
+}
+
+.certisign-receipt-actions .certisign-primary {
+  color: #fff4df;
+  background: var(--cs-seal, #8e2f39);
+  border-color: var(--cs-seal-deep, #6c2029);
+}
+
+.certisign-receipt-document {
+  width: min(100%, 1200px);
+  height: min(76vh, 960px);
+  min-height: 560px;
+  margin: 1.25rem auto 0;
+  overflow: hidden;
+  background: #24201b;
+  border: 1px solid var(--cs-desk-line, rgba(255, 255, 255, 0.18));
+  border-radius: var(--cs-radius);
+}

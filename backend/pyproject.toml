@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools==83.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "certisign"
+version = "0.3.19"
+description = "E-signature ExApp for Nextcloud (PAdES via pyHanko)"
+license = "AGPL-3.0-or-later"
+requires-python = ">=3.10"
+dependencies = [
+    "nc_py_api[app]>=0.20",
+    "pyhanko>=0.25",
+    "pypdf>=5",
+    "python-multipart>=0.0.9",
+    "Pillow>=10.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "fpdf2>=2.7",
+    "httpx",          # FastAPI TestClient + the verify scripts
+    "pypdfium2==5.12.1",  # deterministic PDFium rendering for visual regression tests
+    "ruff",           # lint gate
+]
+
+[tool.setuptools.packages.find]
+# Automatic discovery: an explicit list silently drops new subpackages
+# (certisign.core was missing from built wheels until 0.2.1).
+include = ["certisign*"]
+
+[tool.setuptools.package-data]
+# The signature handwriting fonts are data, not code, so packages.find does
+# not see them - without this the wheel installs fine and every typed
+# signature silently falls back to the default font.
+certisign = ["fonts/*.ttf", "fonts/*.json", "fonts/*.txt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint.per-file-ignores]
+# main.py deliberately runs mimetypes.add_type() and os.environ.setdefault()
+# before the remaining imports, which E402 would otherwise flag.
+"main.py" = ["E402"]

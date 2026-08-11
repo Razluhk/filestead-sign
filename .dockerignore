@@ -1,0 +1,14 @@
+.git
+.venv
+var
+frontend/node_modules
+frontend/dist
+backend/certisign.egg-info
+# The suite has no runtime purpose in the image and drags the synthetic
+# German document corpus along with it.
+backend/tests
+backend/.pytest_cache
+**/__pycache__
+scripts
+docs
+*.md

@@ -1,0 +1,62 @@
+# Reproducible runtime pins for the container image.
+#
+# pyproject.toml says WHAT CertiSign needs (open ranges, so local development
+# and packaging stay flexible). This file says WHICH versions the release was
+# actually verified against, and the Dockerfile installs with `-c` so a build
+# six months from now produces the same image as today.
+#
+# Without it a rebuild silently picks up a different pyHanko, cryptography or
+# pypdf. For a signature product that is the one dependency drift that must
+# never be accidental: those three decide what a signed document looks like
+# and whether an existing signature still validates.
+#
+# Regenerate deliberately, never casually: upgrade in the venv, run the full
+# gate set (pytest including the PDF corpus, the frontend build, and the
+# deployment walkthrough in docs/INSTALL.md section 5), then write
+# the new versions here in the same commit as the evidence.
+# Pinned state: CertiSign 0.3.18, verified 2026-08-08.
+
+annotated-doc==0.0.4
+annotated-types==0.7.0
+anyio==4.14.2
+asn1crypto==1.5.1
+certifi==2026.6.17
+cffi==2.1.0
+charset-normalizer==3.4.9
+click==8.4.2
+cryptography==50.0.0
+fastapi==0.139.2
+filelock==3.32.0
+h11==0.16.0
+httptools==0.8.0
+idna==3.18
+jh2==5.0.13
+lxml==6.1.1
+nc-py-api==0.30.2
+niquests==3.20.1
+oscrypto==1.3.0
+pillow==12.3.0
+pycparser==3.0
+pydantic==2.13.4
+pydantic_core==2.46.4
+pyHanko==0.35.2
+pyhanko-certvalidator==0.31.1
+pypdf==6.15.0
+python-dotenv==1.2.2
+python-multipart==0.0.32
+PyYAML==6.0.3
+qh3==1.9.4
+requests==2.34.2
+starlette==1.3.1
+typing_extensions==4.16.0
+typing-inspection==0.4.2
+tzdata==2026.3
+tzlocal==5.4.4
+uritools==6.1.2
+urllib3==2.7.0
+urllib3-future==2.23.900
+uvicorn==0.51.0
+wassima==2.1.2
+watchfiles==1.2.0
+websockets==16.1.1
+xmltodict==1.0.4

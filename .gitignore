@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+build/
+dist/
+
+# Node
+node_modules/
+dist/
+
+# Generated local artifacts (test CA, spike outputs, caches)
+var/
+frontend/public/test.pdf
+*.p12
+*.pem
+*.key
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# OS noise
+Thumbs.db
+Desktop.ini
