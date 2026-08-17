@@ -1139,8 +1139,21 @@ def _decode_signature_image(payload: SignRequest) -> bytes | None:
                 or img.width * img.height > MAX_SIGNATURE_PIXELS
             ):
                 raise HTTPException(status_code=413, detail="signature image too large")
+            rgba = img.convert("RGBA")
+            # A signature image must carry a mark that remains visible on the
+            # white PDF page.  Merely having pixels or an alpha channel is not
+            # enough: an opaque white scan and a fully transparent canvas both
+            # used to pass validation and could complete a signing task without
+            # a visible signature.
+            on_white = Image.alpha_composite(
+                Image.new("RGBA", rgba.size, "white"), rgba
+            ).convert("L")
+            if on_white.getextrema()[0] >= 246:
+                raise HTTPException(
+                    status_code=422, detail="signature image has no visible ink"
+                )
             clean = BytesIO()
-            img.convert("RGBA").save(clean, format="PNG")
+            rgba.save(clean, format="PNG")
     except HTTPException:
         raise
     except Exception as exc:  # noqa: BLE001 - any decode failure = bad input

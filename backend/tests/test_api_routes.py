@@ -14,6 +14,7 @@ import sqlite3
 from io import BytesIO
 
 import pytest
+from fastapi import HTTPException
 from fpdf import FPDF
 from PIL import Image
 from pypdf import PdfReader, PdfWriter
@@ -477,6 +478,30 @@ def test_signature_decode_does_not_mutate_global_pillow_limit():
 
     assert _decode_signature_image(SignRequest(appearance="drawn", image_data=encoded))
     assert Image.MAX_IMAGE_PIXELS == previous
+
+
+@pytest.mark.parametrize(
+    "fill",
+    [
+        (255, 255, 255, 255),
+        (0, 0, 0, 0),
+    ],
+    ids=["opaque-white", "fully-transparent"],
+)
+def test_signature_decode_rejects_images_without_visible_ink(fill):
+    image = Image.new("RGBA", (64, 32), fill)
+    encoded_image = BytesIO()
+    image.save(encoded_image, format="PNG")
+    payload = SignRequest(
+        appearance="image",
+        image_data=base64.b64encode(encoded_image.getvalue()).decode(),
+    )
+
+    with pytest.raises(HTTPException) as caught:
+        _decode_signature_image(payload)
+
+    assert caught.value.status_code == 422
+    assert caught.value.detail == "signature image has no visible ink"
 
 
 def test_upload_requires_owner(api):

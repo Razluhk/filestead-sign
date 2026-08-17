@@ -52,7 +52,7 @@ AppAPI registration uses and start it directly:
 
 ```powershell
 $env:APP_ID = "certisign"
-$env:APP_VERSION = "0.3.19"        # must match backend/certisign/__init__.py
+$env:APP_VERSION = "0.3.20"        # must match backend/certisign/__init__.py
 $env:APP_SECRET = "<dev-secret>"   # must match the app_api:app:register call
 $env:APP_HOST = "0.0.0.0"
 $env:APP_PORT = "23000"
