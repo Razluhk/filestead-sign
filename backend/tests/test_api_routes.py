@@ -882,6 +882,27 @@ def test_inbox_and_internal_sign_completes(api):
     assert api.client.get("/api/v1/inbox").json() == []
 
 
+@pytest.mark.parametrize("typed_name", [None, "", "   ", "Alice\nBob"])
+def test_typed_sign_requires_an_explicit_single_line_name(api, typed_name):
+    ready = make_ready_envelope(api)
+    api.client.post(f"/api/v1/envelopes/{ready['envelope']['id']}/send")
+
+    response = api.client.post(
+        f"/api/v1/signers/{ready['signer']['id']}/sign",
+        json={"appearance": "typed", "typed_name": typed_name},
+    )
+
+    assert response.status_code == 422
+    conn = sqlite3.connect(api.db_path)
+    signer_status = conn.execute(
+        "SELECT status FROM signer WHERE id = ?", (ready["signer"]["id"],)
+    ).fetchone()[0]
+    signature_count = conn.execute("SELECT COUNT(*) FROM signature").fetchone()[0]
+    conn.close()
+    assert signer_status == "notified"
+    assert signature_count == 0
+
+
 def test_sign_rejects_foreign_task(api):
     ready = make_ready_envelope(api)
     api.client.post(f"/api/v1/envelopes/{ready['envelope']['id']}/send")

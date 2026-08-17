@@ -26,7 +26,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request, Response, Upload
 from fastapi.responses import JSONResponse
 from nc_py_api import NextcloudApp
 from nc_py_api.ex_app import nc_app
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 from pypdf import PdfReader
 
 from certisign import db
@@ -1084,6 +1084,18 @@ class SignRequest(BaseModel):
     # weak location signal and belongs in no record, like the client IP that
     # is opt-in for the same reason.
     timezone: str | None = Field(default=None, max_length=64)
+
+    @model_validator(mode="after")
+    def _typed_name_required(self) -> SignRequest:
+        if self.appearance != "typed":
+            return self
+        typed_name = (self.typed_name or "").strip()
+        if not typed_name:
+            raise ValueError("typed_name required for typed signature")
+        if "\n" in typed_name or "\r" in typed_name:
+            raise ValueError("typed_name must be a single line")
+        self.typed_name = typed_name
+        return self
 
     @field_validator("typed_style")
     @classmethod
