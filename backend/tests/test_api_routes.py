@@ -830,6 +830,46 @@ def test_send_requires_signature_field_per_signer(api):
     assert res.status_code == 422
 
 
+def test_send_rejects_fields_left_unassigned_after_signer_deletion(api):
+    ready = make_ready_envelope(api)
+    removed = api.client.post(
+        f"/api/v1/envelopes/{ready['envelope']['id']}/signers",
+        json={"type": "nc_user", "display_name": "Removed", "nc_uid": "removed"},
+    ).json()
+    api.client.put(
+        f"/api/v1/documents/{ready['document']['id']}/fields",
+        json=[
+            {
+                "page": 0,
+                "x": 72,
+                "y": 500,
+                "w": 180,
+                "h": 60,
+                "kind": "signature",
+                "signer_id": ready["signer"]["id"],
+            },
+            {
+                "page": 0,
+                "x": 300,
+                "y": 500,
+                "w": 180,
+                "h": 60,
+                "kind": "signature",
+                "signer_id": removed["id"],
+            },
+        ],
+    )
+    assert api.client.delete(f"/api/v1/signers/{removed['id']}").status_code == 204
+
+    response = api.client.post(f"/api/v1/envelopes/{ready['envelope']['id']}/send")
+
+    assert response.status_code == 422
+    assert response.json()["detail"] == "every field must be assigned to a signer"
+    detail = api.client.get(f"/api/v1/envelopes/{ready['envelope']['id']}").json()
+    assert detail["status"] == "draft"
+    assert any(field["signer_id"] is None for field in detail["documents"][0]["fields"])
+
+
 def test_send_moves_to_out_and_returns_external_links(api):
     ready = make_ready_envelope(api, external=True)
     res = api.client.post(f"/api/v1/envelopes/{ready['envelope']['id']}/send")

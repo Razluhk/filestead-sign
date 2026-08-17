@@ -80,7 +80,7 @@ or the interpreter. Every later step depends on it.
 On the host, from a checkout of this repository:
 
 ```bash
-docker build -t certisign:0.3.21 .
+docker build -t certisign:0.3.22 .
 ```
 
 The multi-stage build compiles the SPA (node) and bakes it into the Python
@@ -92,9 +92,9 @@ If you would rather not build on the production host, build elsewhere and
 carry the image over:
 
 ```bash
-docker save certisign:0.3.21 | gzip > certisign-0.3.21.tar.gz
+docker save certisign:0.3.22 | gzip > certisign-0.3.22.tar.gz
 # copy the file to the server, then:
-gunzip -c certisign-0.3.21.tar.gz | docker load
+gunzip -c certisign-0.3.22.tar.gz | docker load
 ```
 
 ## 2. Configure the container
@@ -154,7 +154,7 @@ docker run -d --name certisign-app \
   --add-host=host.docker.internal:host-gateway \
   --env-file /etc/certisign/app.env \
   -v certisign_data:/data \
-  certisign:0.3.21
+  certisign:0.3.22
 docker logs --tail 20 certisign-app
 ```
 
@@ -319,7 +319,7 @@ Then the app itself. `secret` must be the `APP_SECRET` from the env file and
 SECRET=$(sudo sed -n 's/^APP_SECRET=//p' /etc/certisign/app.env)
 occ app_api:app:register certisign manual_install --wait-finish --json-info \
 '{"id":"certisign","name":"CertiSign","daemon_config_name":"manual_install",
-"version":"0.3.21","secret":"'"$SECRET"'","port":23000,
+"version":"0.3.22","secret":"'"$SECRET"'","port":23000,
 "routes":[
 {"url":"^/?s/.*","verb":"GET,POST","access_level":0,"headers_to_exclude":[],"bruteforce_protection":[401,404,410,429]},
 {"url":"^/?(js|css|assets|img)/.*","verb":"GET","access_level":0,"headers_to_exclude":[]},

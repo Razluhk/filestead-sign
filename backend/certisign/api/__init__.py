@@ -961,6 +961,15 @@ def send_envelope(
         # sit on a document the signing pass never looks at.
         document = documents[0]
         all_fields = field_db.list_fields(conn, document["id"])
+        # Deleting a signer deliberately leaves their draft fields in place
+        # with signer_id = NULL so the owner can see and repair the layout.
+        # Such fields can never be stamped, so sending the envelope would
+        # silently turn a visible planned field into a permanently blank one.
+        if any(field["signer_id"] is None for field in all_fields):
+            raise HTTPException(
+                status_code=422,
+                detail="every field must be assigned to a signer",
+            )
         for signer in signers:
             has_signature_field = any(
                 f["signer_id"] == signer["id"] and f["kind"] == "signature"

@@ -14,7 +14,7 @@
 # gate set (pytest including the PDF corpus, the frontend build, and the
 # deployment walkthrough in docs/INSTALL.md section 5), then write
 # the new versions here in the same commit as the evidence.
-# Pinned state: CertiSign 0.3.21, verified 2026-08-18.
+# Pinned state: CertiSign 0.3.22, verified 2026-08-18.
 
 annotated-doc==0.0.4
 annotated-types==0.7.0
