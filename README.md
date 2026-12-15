@@ -38,6 +38,7 @@ and the only coupling to Nextcloud is the narrow AppAPI surface.
 | [docs/SCALING.md](docs/SCALING.md) | limits, footprint, ceiling |
 | [docs/GDPR.md](docs/GDPR.md) | operator data inventory, transparency, retention, rights, signature scope |
 | [docs/TESTING.md](docs/TESTING.md) | synthetic German document corpus, PDF profiles, scope and privacy rules |
+| [CHANGELOG.md](CHANGELOG.md) | changes per version |
 
 ## Quick start (development)
 
