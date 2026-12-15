@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CertiSign - Design-Labor</title>
+    <title>Filestead Sign - Design-Labor</title>
     <script type="module" src="/src/lab.ts"></script>
   </head>
   <body style="margin: 0">
@@ -12,14 +12,14 @@
          takes index.html as input, so this never ships. -->
 
     <!-- ============================================ screen 1: envelope list -->
-    <div class="certisign-app">
+    <div class="filestead-sign-app">
       <div class="cs-page">
         <header class="cs-masthead">
           <div class="cs-masthead-mark">
             <span class="cs-emblem" aria-hidden="true"></span>
             <div>
               <p class="cs-eyebrow">Elektronische Signatur &middot; Urkunden &amp; Verträge</p>
-              <h2>CertiSign</h2>
+              <h2>Filestead Sign</h2>
             </div>
           </div>
           <dl class="cs-tally">
@@ -38,7 +38,7 @@
                 <strong>Mietvertrag Musterstraße 14</strong>
                 <small>von admin &middot; 2 Feld(er)</small>
               </div>
-              <button type="button" class="certisign-primary">Jetzt unterschreiben</button>
+              <button type="button" class="filestead-sign-primary">Jetzt unterschreiben</button>
             </li>
             <li class="cs-task">
               <span class="cs-task-wax" aria-hidden="true"></span>
@@ -46,21 +46,21 @@
                 <strong>Rahmenvereinbarung Wartung 2026</strong>
                 <small>von k.schuster &middot; 1 Feld(er)</small>
               </div>
-              <button type="button" class="certisign-primary">Jetzt unterschreiben</button>
+              <button type="button" class="filestead-sign-primary">Jetzt unterschreiben</button>
             </li>
           </ul>
         </section>
 
         <section class="cs-sheet">
-          <form class="certisign-create" onsubmit="return false">
+          <form class="filestead-sign-create" onsubmit="return false">
             <span class="cs-createfield">
-              <label for="certisign-new-title">Neuer Vorgang</label>
-              <input id="certisign-new-title" type="text" maxlength="200" placeholder="Titel eintragen" />
+              <label for="filestead-sign-new-title">Neuer Vorgang</label>
+              <input id="filestead-sign-new-title" type="text" maxlength="200" placeholder="Titel eintragen" />
             </span>
             <button type="submit" class="cs-btn-ink">Anlegen</button>
           </form>
 
-          <table class="certisign-list">
+          <table class="filestead-sign-list">
             <thead>
               <tr>
                 <th>Nr.</th>
@@ -71,35 +71,35 @@
               </tr>
             </thead>
             <tbody>
-              <tr class="certisign-row">
+              <tr class="filestead-sign-row">
                 <td>14</td>
                 <td>Mietvertrag Musterstraße 14</td>
                 <td><span class="cs-stamp" data-status="out">Im Umlauf</span></td>
                 <td>admin</td>
                 <td>2026-07-28 09:14</td>
               </tr>
-              <tr class="certisign-row">
+              <tr class="filestead-sign-row">
                 <td>13</td>
                 <td>Rahmenvereinbarung Wartung 2026</td>
                 <td><span class="cs-stamp" data-status="done">Abgeschlossen</span></td>
                 <td>admin</td>
                 <td>2026-07-27 16:02</td>
               </tr>
-              <tr class="certisign-row">
+              <tr class="filestead-sign-row">
                 <td>12</td>
                 <td>Datenschutz-Zusatzvereinbarung</td>
                 <td><span class="cs-stamp" data-status="draft">Entwurf</span></td>
                 <td>k.schuster</td>
                 <td>2026-07-27 11:48</td>
               </tr>
-              <tr class="certisign-row">
+              <tr class="filestead-sign-row">
                 <td>11</td>
                 <td>Kündigung Stellplatz 7</td>
                 <td><span class="cs-stamp" data-status="declined">Abgelehnt</span></td>
                 <td>admin</td>
                 <td>2026-07-24 08:30</td>
               </tr>
-              <tr class="certisign-row">
+              <tr class="filestead-sign-row">
                 <td>10</td>
                 <td>Übergabeprotokoll Werkstatt</td>
                 <td><span class="cs-stamp" data-status="void">Zurückgezogen</span></td>
@@ -110,20 +110,20 @@
           </table>
         </section>
 
-        <section class="cs-sheet cs-sheet-quiet certisign-validate-wrap">
-          <div class="certisign-validate">
+        <section class="cs-sheet cs-sheet-quiet filestead-sign-validate-wrap">
+          <div class="filestead-sign-validate">
             <h3>Signatur prüfen</h3>
-            <p class="certisign-hint">
-              Ein signiertes PDF auswählen, um die CertiSign-Signaturen kryptografisch zu prüfen.
+            <p class="filestead-sign-hint">
+              Ein signiertes PDF auswählen, um die Filestead Sign-Signaturen kryptografisch zu prüfen.
             </p>
             <input type="file" accept="application/pdf" />
-            <div class="certisign-validate-result">
+            <div class="filestead-sign-validate-result">
               <div class="cs-seal" data-kind="valid" aria-hidden="true"></div>
               <div class="cs-verdict">
-                <p class="certisign-valid">Gültig: 2 Signatur(en), Dokument unverändert.</p>
+                <p class="filestead-sign-valid">Gültig: 2 Signatur(en), Dokument unverändert.</p>
                 <ul>
-                  <li><code>certisign-1-1</code>: gültig</li>
-                  <li><code>certisign-1-2</code>: gültig</li>
+                  <li><code>filestead-sign-1-1</code>: gültig</li>
+                  <li><code>filestead-sign-1-2</code>: gültig</li>
                 </ul>
               </div>
             </div>
@@ -133,15 +133,15 @@
     </div>
 
     <!-- ============================================== screen 2: detail/editor -->
-    <div class="certisign-app" style="height: 940px">
-      <div class="certisign-detail">
-        <div class="certisign-toolbar">
+    <div class="filestead-sign-app" style="height: 940px">
+      <div class="filestead-sign-detail">
+        <div class="filestead-sign-toolbar">
           <button type="button">&larr; Zurück</button>
           <h3>
             Mietvertrag Musterstraße 14
             <span class="cs-stamp" data-status="draft">Entwurf</span>
           </h3>
-          <span class="certisign-sep"></span>
+          <span class="filestead-sign-sep"></span>
           <span class="cs-palette">
             <button type="button" class="cs-fieldbtn" data-kind="signature">Unterschrift</button>
             <button type="button" class="cs-fieldbtn" data-kind="initials">Initialen</button>
@@ -152,7 +152,7 @@
           <select>
             <option>Maria Beispiel</option>
           </select>
-          <span class="certisign-sep"></span>
+          <span class="filestead-sign-sep"></span>
           <span class="cs-zoom">
             <button type="button">50%</button>
             <button type="button">100%</button>
@@ -160,26 +160,26 @@
           </span>
           <span class="cs-toolbar-spacer"></span>
           <button type="button">Speichern *</button>
-          <button type="button" class="certisign-primary">Senden</button>
+          <button type="button" class="filestead-sign-primary">Senden</button>
         </div>
 
-        <div class="certisign-editor">
-          <aside class="certisign-side">
+        <div class="filestead-sign-editor">
+          <aside class="filestead-sign-side">
             <h4>Unterzeichner</h4>
-            <ul class="certisign-signerlist">
+            <ul class="filestead-sign-signerlist">
               <li>
-                <span class="certisign-dot" style="background: #f6c26b"></span>
+                <span class="filestead-sign-dot" style="background: #f6c26b"></span>
                 Maria Beispiel
                 <small>m.beispiel</small>
               </li>
               <li>
-                <span class="certisign-dot" style="background: #7bc8a4"></span>
+                <span class="filestead-sign-dot" style="background: #7bc8a4"></span>
                 Jonas Vertragspartner
                 <span class="cs-stamp cs-stamp-sm" data-status="signed">Unterschrieben</span>
                 <small>jonas@beispiel.de</small>
               </li>
             </ul>
-            <form class="certisign-signerform" onsubmit="return false">
+            <form class="filestead-sign-signerform" onsubmit="return false">
               <input placeholder="Anzeigename" maxlength="200" />
               <select>
                 <option>Nextcloud-Konto</option>
@@ -189,36 +189,36 @@
               <input placeholder="Konto-ID" />
               <button type="submit">Hinzufügen</button>
             </form>
-            <p class="certisign-hint">
+            <p class="filestead-sign-hint">
               Felder platzieren: oben Feldtyp wählen, dann auf die Seite klicken. Verschieben und
               Größe ändern direkt am Feld.
             </p>
-            <section class="certisign-privacy-review">
+            <section class="filestead-sign-privacy-review">
               <h4>Datenschutz-Check</h4>
-              <p class="certisign-hint">
+              <p class="filestead-sign-hint">
                 Prüft manuell den vorhandenen PDF-Text auf strukturierte Kennungen. Der Check
                 speichert keinen Dokumenttext und ersetzt keine Redaktion.
               </p>
               <button type="button">Jetzt prüfen</button>
-              <div class="certisign-privacy-result">
+              <div class="filestead-sign-privacy-result">
                 <p><strong>4</strong> Seiten, <strong>7812</strong> Textzeichen geprüft.</p>
                 <h5>Regulär erkannt</h5>
                 <ul>
                   <li>IBAN: 1</li>
                   <li>Geburtsdatum: 2</li>
                 </ul>
-                <p class="certisign-review-ok">Keine prüfzifferngestützte OCR-Auffälligkeit gefunden.</p>
+                <p class="filestead-sign-review-ok">Keine prüfzifferngestützte OCR-Auffälligkeit gefunden.</p>
               </div>
             </section>
           </aside>
 
-          <div class="certisign-viewer">
+          <div class="filestead-sign-viewer">
             <div class="lab-page">
-              <div class="certisign-field" style="position: absolute; left: 60px; top: 380px; width: 180px; height: 60px">
+              <div class="filestead-sign-field" style="position: absolute; left: 60px; top: 380px; width: 180px; height: 60px">
                 <span>Unterschrift</span>
                 <small>Maria Beispiel</small>
               </div>
-              <div class="certisign-field certisign-field-mine" style="position: absolute; left: 300px; top: 380px; width: 180px; height: 60px">
+              <div class="filestead-sign-field filestead-sign-field-mine" style="position: absolute; left: 300px; top: 380px; width: 180px; height: 60px">
                 <span>Hier unterschreibst du</span>
               </div>
             </div>
@@ -228,11 +228,11 @@
     </div>
 
     <!-- ============================================= screen 3: public deed -->
-    <div class="certisign-app certisign-public">
-      <div class="certisign-publicmsg">
+    <div class="filestead-sign-app filestead-sign-public">
+      <div class="filestead-sign-publicmsg">
         <div class="cs-seal" aria-hidden="true"></div>
         <span class="cs-sealcaption">Versiegelt</span>
-        <h2>CertiSign</h2>
+        <h2>Filestead Sign</h2>
         <p>
           Vielen Dank, Jonas Vertragspartner! Deine Unterschrift wurde aufgebracht und das Dokument
           kryptografisch versiegelt.
@@ -241,36 +241,36 @@
     </div>
 
     <!-- ==================================== screen 4: public sign - signing -->
-    <div class="certisign-app certisign-public">
-      <div class="certisign-detail">
-        <div class="certisign-toolbar">
+    <div class="filestead-sign-app filestead-sign-public">
+      <div class="filestead-sign-detail">
+        <div class="filestead-sign-toolbar">
           <h3>
             Mietvertrag Musterstraße 14
-            <span class="certisign-status">von admin</span>
+            <span class="filestead-sign-status">von admin</span>
           </h3>
         </div>
-        <div class="certisign-editor" style="height: 700px">
-          <aside class="certisign-side">
+        <div class="filestead-sign-editor" style="height: 700px">
+          <aside class="filestead-sign-side">
             <h4>Deine Unterschrift, Jonas Vertragspartner</h4>
-            <div class="certisign-signtabs">
+            <div class="filestead-sign-signtabs">
               <button type="button" class="active">Zeichnen</button>
               <button type="button">Tippen</button>
               <button type="button">Bild</button>
             </div>
             <div>
-              <canvas class="certisign-pad"></canvas>
+              <canvas class="filestead-sign-pad"></canvas>
               <button type="button" style="margin-top: 0.5rem">Löschen</button>
             </div>
-            <button type="button" class="certisign-primary">Dokument elektronisch unterschreiben</button>
-            <div class="certisign-declinebox">
-              <button type="button" class="certisign-x">Unterschrift ablehnen</button>
+            <button type="button" class="filestead-sign-primary">Dokument elektronisch unterschreiben</button>
+            <div class="filestead-sign-declinebox">
+              <button type="button" class="filestead-sign-x">Unterschrift ablehnen</button>
             </div>
-            <p class="certisign-hint">
+            <p class="filestead-sign-hint">
               Die Unterschrift wird sichtbar eingefügt und das Dokument kryptografisch versiegelt.
-              CertiSign stellt keine AES oder QES bereit.
+              Filestead Sign stellt keine AES oder QES bereit.
             </p>
           </aside>
-          <div class="certisign-viewer">
+          <div class="filestead-sign-viewer">
             <div class="lab-page"></div>
           </div>
         </div>

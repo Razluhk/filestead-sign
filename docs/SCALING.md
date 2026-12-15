@@ -2,7 +2,7 @@
 
 ## Single-server limits (the design point)
 
-CertiSign v0.3 assumes ONE app container. Two components hard-code that
+Filestead Sign v0.3 assumes ONE app container. Two components hard-code that
 assumption:
 
 - SQLite (WAL) in `/data` - concurrent writers across containers would
@@ -54,7 +54,7 @@ lever if memory is tight.
 ## Horizontal scaling (only if ever needed)
 
 Would require: Postgres instead of SQLite (the db layer is isolated in
-`certisign/db/`, migration is mechanical), a shared rate-limit store
+`filestead_sign/db/`, migration is mechanical), a shared rate-limit store
 (Redis), and sticky or stateless file caching. None of this is planned;
 revisit only if envelope volume grows by orders of magnitude.
 

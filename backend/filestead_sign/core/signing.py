@@ -6,7 +6,7 @@ signer's first signature field. Earlier revisions stay untouched, so
 previous signatures remain valid.
 
 Coordinates arrive in PDF points, origin bottom-left, 0-based pages -
-exactly what the DB stores (see certisign/db/fields.py).
+exactly what the DB stores (see filestead_sign/db/fields.py).
 """
 
 from __future__ import annotations
@@ -33,7 +33,7 @@ from pyhanko.sign import fields, signers
 from pyhanko.sign.validation import validate_pdf_signature
 from pyhanko_certvalidator import ValidationContext
 
-from certisign.core import signature_render
+from filestead_sign.core import signature_render
 
 # The raster caps belong to this module's contract with the PDF (how many
 # pixels a single field may embed), so they keep their names here even though
@@ -56,7 +56,7 @@ logger = logging.getLogger(__name__)
 # way it only affects what is printed in a date field. The evidence - the
 # PAdES signing time, signature.signed_at, the completion proof - stays in
 # UTC and is unaffected.
-DISPLAY_TIMEZONE = os.environ.get("CERTISIGN_DISPLAY_TIMEZONE", "Europe/Berlin")
+DISPLAY_TIMEZONE = os.environ.get("FILESTEAD_SIGN_DISPLAY_TIMEZONE", "Europe/Berlin")
 
 
 def _resolve_zone(name: str | None) -> datetime.tzinfo | None:
@@ -186,7 +186,7 @@ def sign_for_signer(
     typed_text: str | None = None,
     typed_style: str | None = None,
     timezone_name: str | None = None,
-    reason: str = "Signed with CertiSign",
+    reason: str = "Signed with Filestead Sign",
 ) -> SignResult:
     """Stamp all of the signer's fields and apply one PAdES signature.
 
@@ -274,7 +274,7 @@ def sign_for_signer(
         signers.PdfSignatureMetadata(
             field_name=field_name,
             reason=reason,
-            location="CertiSign",
+            location="Filestead Sign",
             subfilter=fields.SigSeedSubFilter.PADES,
         ),
         signer=signer,

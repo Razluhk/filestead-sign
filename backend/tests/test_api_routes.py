@@ -20,8 +20,8 @@ from PIL import Image
 from pypdf import PdfReader, PdfWriter
 from pypdf.generic import NameObject, NumberObject, RectangleObject
 
-from certisign.api import SignRequest, _decode_signature_image, _safe_upload_name
-from certisign.core import privacy_review
+from filestead_sign.api import SignRequest, _decode_signature_image, _safe_upload_name
+from filestead_sign.core import privacy_review
 
 # 1x1 PNG, reused as a drawn/uploaded signature image.
 DOT_PNG = base64.b64decode(
@@ -132,11 +132,11 @@ def mark_external_email_verified(api, signer_id: int) -> None:
 def signing_path_from_mail(api, recipient: str) -> str:
     body = next(body for to, _subject, body in reversed(api.mailbox) if to == recipient)
     match = re.search(
-        r"https?://[^/\s]+(/index\.php/apps/app_api/proxy/certisign/s/[^\s]+)",
+        r"https?://[^/\s]+(/index\.php/apps/app_api/proxy/filestead_sign/s/[^\s]+)",
         body,
     )
     assert match is not None
-    return match.group(1).split("/certisign", 1)[1]
+    return match.group(1).split("/filestead_sign", 1)[1]
 
 
 def make_ready_envelope(api, *, external: bool = False) -> dict:
@@ -301,7 +301,7 @@ def test_owner_export_is_downloadable_whitelisted_and_owner_only(api):
     assert exported.headers["pragma"] == "no-cache"
     assert (
         exported.headers["content-disposition"]
-        == f'attachment; filename="certisign-envelope-{envelope_id}-export.json"'
+        == f'attachment; filename="filestead-sign-envelope-{envelope_id}-export.json"'
     )
     assert exported.json()["signers"][0]["email"] == "e@example.org"
     serialized = exported.text
@@ -466,7 +466,7 @@ def test_upload_removes_file_when_database_finalize_fails(api, monkeypatch):
     def fail_create(*_args, **_kwargs):
         raise RuntimeError("database unavailable")
 
-    monkeypatch.setattr("certisign.api.doc_db.create_document", fail_create)
+    monkeypatch.setattr("filestead_sign.api.doc_db.create_document", fail_create)
     with pytest.raises(RuntimeError, match="database unavailable"):
         upload_pdf(api, env["id"])
     assert api.files == {}
@@ -539,7 +539,7 @@ def test_content_serves_original_then_signed(api):
     assert original.content.startswith(b"%PDF")
 
 
-def test_content_rejects_file_changed_outside_certisign(api):
+def test_content_rejects_file_changed_outside_filestead_sign(api):
     ready = make_ready_envelope(api)
     api.files[ready["document"]["original_path"]] = b"%PDF-1.7 tampered"
 
@@ -603,7 +603,7 @@ def test_privacy_review_is_owner_only_non_persistent_and_not_cacheable(api, monk
         captured["pdf"] = pdf
         return report
 
-    monkeypatch.setattr("certisign.api.core_privacy_review.review_pdf", fake_review)
+    monkeypatch.setattr("filestead_sign.api.core_privacy_review.review_pdf", fake_review)
 
     response = api.client.post(f"/api/v1/documents/{doc['id']}/privacy-review")
 
@@ -620,7 +620,7 @@ def test_privacy_review_requires_a_draft(api, monkeypatch):
     ready = make_ready_envelope(api)
     api.client.post(f"/api/v1/envelopes/{ready['envelope']['id']}/send")
     monkeypatch.setattr(
-        "certisign.api.core_privacy_review.review_pdf",
+        "filestead_sign.api.core_privacy_review.review_pdf",
         lambda _pdf: {},
     )
 
@@ -637,7 +637,7 @@ def test_privacy_review_helper_failure_is_a_safe_503(api, monkeypatch):
         raise privacy_review.PrivacyReviewError("internal endpoint detail")
 
     monkeypatch.setattr(
-        "certisign.api.core_privacy_review.review_pdf",
+        "filestead_sign.api.core_privacy_review.review_pdf",
         unavailable,
     )
 
@@ -974,7 +974,7 @@ def test_sign_image_requires_png(api):
 
 
 def test_signature_evidence_is_disabled_by_default(api, monkeypatch):
-    monkeypatch.delenv("CERTISIGN_CAPTURE_CLIENT_EVIDENCE", raising=False)
+    monkeypatch.delenv("FILESTEAD_SIGN_CAPTURE_CLIENT_EVIDENCE", raising=False)
     ready = make_ready_envelope(api)
     api.client.post(f"/api/v1/envelopes/{ready['envelope']['id']}/send")
 
@@ -992,8 +992,8 @@ def test_signature_evidence_is_disabled_by_default(api, monkeypatch):
 
 
 def test_signature_evidence_is_opt_in_and_user_agent_is_bounded(api, monkeypatch):
-    monkeypatch.setenv("CERTISIGN_CAPTURE_CLIENT_EVIDENCE", "1")
-    monkeypatch.setattr("certisign.api.TRUST_FORWARDED_FOR", False)
+    monkeypatch.setenv("FILESTEAD_SIGN_CAPTURE_CLIENT_EVIDENCE", "1")
+    monkeypatch.setattr("filestead_sign.api.TRUST_FORWARDED_FOR", False)
     ready = make_ready_envelope(api)
     api.client.post(f"/api/v1/envelopes/{ready['envelope']['id']}/send")
 
@@ -1084,7 +1084,7 @@ def test_failed_signing_finalize_removes_uncommitted_round(api, monkeypatch):
     ready = make_ready_envelope(api)
     eid = ready["envelope"]["id"]
     api.client.post(f"/api/v1/envelopes/{eid}/send")
-    monkeypatch.setattr("certisign.api.signer_db.mark_signed_if_current", lambda *_args: False)
+    monkeypatch.setattr("filestead_sign.api.signer_db.mark_signed_if_current", lambda *_args: False)
 
     response = api.client.post(
         f"/api/v1/signers/{ready['signer']['id']}/sign",
@@ -1129,7 +1129,7 @@ def external_link_path(api) -> tuple[dict, str]:
     ready = make_ready_envelope(api, external=True)
     body = api.client.post(f"/api/v1/envelopes/{ready['envelope']['id']}/send").json()
     # strip the NC proxy prefix; the router is mounted at /s in the test app
-    path = body["external_links"][0]["path"].split("/certisign", 1)[1]
+    path = body["external_links"][0]["path"].split("/filestead_sign", 1)[1]
     return ready, path
 
 
@@ -1165,7 +1165,7 @@ def external_links_for_two_signers(api) -> tuple[dict, list[str]]:
     )
     sent = api.client.post(f"/api/v1/envelopes/{envelope['id']}/send").json()
     paths_by_signer = {
-        link["signer_id"]: link["path"].split("/certisign", 1)[1] for link in sent["external_links"]
+        link["signer_id"]: link["path"].split("/filestead_sign", 1)[1] for link in sent["external_links"]
     }
     return (
         {"envelope": envelope, "document": document, "signers": signers},
@@ -1216,7 +1216,7 @@ def test_public_flow_anonymous_sign(api):
         f"{path}/verification/confirm", json={"code": code_match.group(1)}
     )
     assert verified.status_code == 200
-    upgraded_path = verified.json()["path"].split("/certisign", 1)[1]
+    upgraded_path = verified.json()["path"].split("/filestead_sign", 1)[1]
     assert upgraded_path != path
     assert api.client.get(f"{path}/data").status_code == 404
     path = upgraded_path
@@ -1238,7 +1238,7 @@ def test_public_flow_anonymous_sign(api):
     )
     assert signed.status_code == 200
     assert_public_privacy_headers(signed)
-    receipt_path = signed.json()["receipt_path"].split("/certisign", 1)[1]
+    receipt_path = signed.json()["receipt_path"].split("/filestead_sign", 1)[1]
     assert signed.json()["completed"] is True
     revoked = api.client.get(f"{path}/data")
     assert revoked.status_code == 404
@@ -1279,11 +1279,11 @@ def test_public_flow_anonymous_sign(api):
         if to == "e@example.org" and subject.startswith("Signaturvorgang abgeschlossen")
     )
     completion_match = re.search(
-        r"https?://[^/\s]+(/index\.php/apps/app_api/proxy/certisign/s/receipt/[^\s]+)",
+        r"https?://[^/\s]+(/index\.php/apps/app_api/proxy/filestead_sign/s/receipt/[^\s]+)",
         completion_body,
     )
     assert completion_match is not None
-    completion_path = completion_match.group(1).split("/certisign", 1)[1]
+    completion_path = completion_match.group(1).split("/filestead_sign", 1)[1]
     assert api.client.get(f"{completion_path}/content").status_code == 200
 
     revoked_receipt = api.client.delete(
@@ -1321,7 +1321,7 @@ def test_verification_code_rate_limit_attempt_cap_and_mail_failure(api, monkeypa
     )
     conn.commit()
     conn.close()
-    monkeypatch.setattr("certisign.delivery.send_text_email", lambda *_args: "failed")
+    monkeypatch.setattr("filestead_sign.delivery.send_text_email", lambda *_args: "failed")
     unavailable = api.client.post(f"{path}/verification/request", json={})
     assert unavailable.status_code == 503
     conn = sqlite3.connect(api.db_path)
@@ -1339,7 +1339,7 @@ def test_sent_verification_code_survives_bookkeeping_failure(api, monkeypatch):
     def fail_status(*_args, **_kwargs):
         raise sqlite3.OperationalError("database busy")
 
-    monkeypatch.setattr("certisign.api.public.signer_db.record_mail_status", fail_status)
+    monkeypatch.setattr("filestead_sign.api.public.signer_db.record_mail_status", fail_status)
     requested = api.client.post(f"{path}/verification/request", json={})
 
     assert requested.status_code == 200
@@ -1349,7 +1349,7 @@ def test_sent_verification_code_survives_bookkeeping_failure(api, monkeypatch):
         f"{path}/verification/confirm", json={"code": generated.group(1)}
     )
     assert confirmed.status_code == 200
-    upgraded_path = confirmed.json()["path"].split("/certisign", 1)[1]
+    upgraded_path = confirmed.json()["path"].split("/filestead_sign", 1)[1]
     assert api.client.get(f"{path}/data").status_code == 404
     assert api.client.get(f"{upgraded_path}/data").json()["email_verified"] is True
 
@@ -1369,7 +1369,7 @@ def test_reissued_link_sends_mail_and_requires_fresh_verification(api):
     reissued = api.client.post(f"/api/v1/signers/{ready['signer']['id']}/link")
     assert reissued.status_code == 200
     assert reissued.json()["mail_status"] == "sent"
-    new_path = reissued.json()["path"].split("/certisign", 1)[1]
+    new_path = reissued.json()["path"].split("/filestead_sign", 1)[1]
     assert api.client.get(f"{path}/data").status_code == 404
     new_data = api.client.get(f"{new_path}/data").json()
     assert new_data["email_verified"] is False
@@ -1405,7 +1405,7 @@ def test_mail_bookkeeping_failure_does_not_mask_committed_signature(api, monkeyp
     def fail_status(*_args, **_kwargs):
         raise sqlite3.OperationalError("database busy")
 
-    monkeypatch.setattr("certisign.api.signer_db.record_mail_status", fail_status)
+    monkeypatch.setattr("filestead_sign.api.signer_db.record_mail_status", fail_status)
     response = api.client.post(
         f"{path}/sign",
         json={"appearance": "typed", "typed_name": "Erika", "consent": True},
@@ -1428,7 +1428,7 @@ def test_earlier_external_link_cannot_read_later_document_revisions_or_be_reissu
         json={"appearance": "typed", "typed_name": "First", "consent": True},
     )
     assert first_sign.status_code == 200
-    first_receipt = first_sign.json()["receipt_path"].split("/certisign", 1)[1]
+    first_receipt = first_sign.json()["receipt_path"].split("/filestead_sign", 1)[1]
     assert api.client.get(f"{paths[0]}/data").status_code == 404
     assert api.client.get(f"{paths[0]}/content").status_code == 404
     assert api.client.post(f"/api/v1/signers/{ready['signers'][0]['id']}/link").status_code == 409
@@ -1448,7 +1448,7 @@ def test_earlier_external_link_cannot_read_later_document_revisions_or_be_reissu
         json={"appearance": "typed", "typed_name": "Second", "consent": True},
     )
     assert second_sign.status_code == 200
-    second_receipt = second_sign.json()["receipt_path"].split("/certisign", 1)[1]
+    second_receipt = second_sign.json()["receipt_path"].split("/filestead_sign", 1)[1]
     assert api.client.get(f"{paths[0]}/content").status_code == 404
     assert api.client.get(f"{second_path}/content").status_code == 404
     assert api.client.get(f"{first_receipt}/data").json()["completed"] is True
@@ -1463,7 +1463,7 @@ def test_public_receipt_expiry_and_owner_only_revocation(api):
         f"{path}/sign",
         json={"appearance": "typed", "typed_name": "Erika", "consent": True},
     )
-    receipt_path = signed.json()["receipt_path"].split("/certisign", 1)[1]
+    receipt_path = signed.json()["receipt_path"].split("/filestead_sign", 1)[1]
 
     as_user(api, "mallory")
     assert (
@@ -1483,14 +1483,14 @@ def test_public_receipt_expiry_and_owner_only_revocation(api):
     assert_public_privacy_headers(expired)
 
 
-def test_public_receipt_rejects_final_file_changed_outside_certisign(api):
+def test_public_receipt_rejects_final_file_changed_outside_filestead_sign(api):
     ready, path = external_link_path(api)
     mark_external_email_verified(api, ready["signer"]["id"])
     signed = api.client.post(
         f"{path}/sign",
         json={"appearance": "typed", "typed_name": "Erika", "consent": True},
     )
-    receipt_path = signed.json()["receipt_path"].split("/certisign", 1)[1]
+    receipt_path = signed.json()["receipt_path"].split("/filestead_sign", 1)[1]
     conn = sqlite3.connect(api.db_path)
     signed_path = conn.execute(
         "SELECT signed_path FROM document WHERE id = ?",

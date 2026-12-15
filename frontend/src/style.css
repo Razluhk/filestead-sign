@@ -1,5 +1,5 @@
 ﻿/* ==========================================================================
-   CertiSign - aesthetic: "Kanzleitisch" (the chancellery desk)
+   Filestead Sign - aesthetic: "Kanzleitisch" (the chancellery desk)
 
    The room, not the letterhead. The app is a dark, lamp-lit desk of warm
    ink; everything that carries content is a parchment sheet lying on it,
@@ -15,7 +15,7 @@
 
    Fraunces (engraved display), Hanken Grotesk (body), IBM Plex Mono (every
    number, identifier and stamp - always tabular). Everything stays scoped
-   under .certisign-app / .certisign-public so it never fights Nextcloud.
+   under .filestead-sign-app / .filestead-sign-public so it never fights Nextcloud.
 
    CSP note: style-src is 'self' (no unsafe-inline) and img-src allows
    data:, so all texture here is CSS gradients plus data-URI SVG - never a
@@ -61,7 +61,7 @@
   /* Pen ink, distinct from --cs-ink (which is the warm black of printed
      text on paper). Every signature this app produces - drawn, typed or
      uploaded - carries this colour, and the backend stamps the same value
-     (INK in certisign/core/signature_render.py). */
+     (INK in filestead_sign/core/signature_render.py). */
   --cs-signature-ink: #12233f;
   --cs-signature-rule: rgba(18, 35, 63, 0.43);
   --cs-signature-meta: #5c6270;
@@ -100,15 +100,15 @@
    item does not stretch along the main axis, so the app has to claim the
    width itself or it collapses to fit-content. min-width:0 keeps the PDF
    stage from forcing the whole row wider than the container. */
-.certisign-host {
+.filestead-sign-host {
   flex: 1 1 auto;
   width: 100%;
   min-width: 0;
 }
 
 /* ------------------------------------------------------------- the desk */
-.certisign-app,
-.certisign-public {
+.filestead-sign-app,
+.filestead-sign-public {
   font-family: var(--cs-sans);
   color: var(--cs-on-desk);
   background-color: var(--cs-desk);
@@ -116,7 +116,7 @@
   position: relative;
 }
 
-.certisign-app {
+.filestead-sign-app {
   /* Our content mounts at the top of the embedded page, UNDER Nextcloud's
      fixed header. Offset by NC's own --header-height plus real breathing
      room so the banner never crams against the app nav, and take the full
@@ -139,29 +139,29 @@
 
 /* a stock light scrollbar on a dark desk is the single loudest tell that a
    theme was painted on top of a default; ours are cut from the desk */
-.certisign-app,
-.certisign-public,
-.certisign-app *,
-.certisign-public * {
+.filestead-sign-app,
+.filestead-sign-public,
+.filestead-sign-app *,
+.filestead-sign-public * {
   scrollbar-width: thin;
   scrollbar-color: var(--cs-desk-line) transparent;
 }
 
-.certisign-side,
-.certisign-side * {
+.filestead-sign-side,
+.filestead-sign-side * {
   scrollbar-color: var(--cs-line-strong) transparent;
 }
 
-.certisign-app *,
-.certisign-app *::before,
-.certisign-app *::after,
-.certisign-public *,
-.certisign-public *::before,
-.certisign-public *::after {
+.filestead-sign-app *,
+.filestead-sign-app *::before,
+.filestead-sign-app *::after,
+.filestead-sign-public *,
+.filestead-sign-public *::before,
+.filestead-sign-public *::after {
   box-sizing: border-box;
 }
 
-.certisign-app > * {
+.filestead-sign-app > * {
   max-width: 1180px;
   width: 100%;
   margin-inline: auto;
@@ -175,8 +175,8 @@
 }
 
 /* ------------------------------------------------------------- typography */
-.certisign-app h2,
-.certisign-public h2 {
+.filestead-sign-app h2,
+.filestead-sign-public h2 {
   font-family: var(--cs-display);
   font-optical-sizing: auto;
   font-variation-settings: 'SOFT' 0, 'WONK' 0;
@@ -188,8 +188,8 @@
   color: var(--cs-on-desk);
 }
 
-.certisign-app h3,
-.certisign-public h3 {
+.filestead-sign-app h3,
+.filestead-sign-public h3 {
   font-family: var(--cs-display);
   font-optical-sizing: auto;
   font-weight: 540;
@@ -201,8 +201,8 @@
 }
 
 /* every small label in the app is engraved mono, never sans */
-.certisign-app h4,
-.certisign-public h4,
+.filestead-sign-app h4,
+.filestead-sign-public h4,
 .cs-eyebrow,
 .cs-sectiontitle {
   font-family: var(--cs-mono);
@@ -213,16 +213,16 @@
   margin: 0;
 }
 
-.certisign-app h4,
-.certisign-public h4 {
+.filestead-sign-app h4,
+.filestead-sign-public h4 {
   color: var(--cs-ink-faint);
   margin-bottom: 0.85rem;
   padding-bottom: 0.45rem;
   border-bottom: 1px solid var(--cs-line);
 }
 
-.certisign-app h5,
-.certisign-public h5 {
+.filestead-sign-app h5,
+.filestead-sign-public h5 {
   font-family: var(--cs-mono);
   font-size: 0.62rem;
   font-weight: 600;
@@ -232,9 +232,9 @@
   margin: 0.9rem 0 0.35rem;
 }
 
-/* wins over `.certisign-app h3`, which paints headings in paper-ink */
-.certisign-app h3.cs-sectiontitle,
-.certisign-public h3.cs-sectiontitle {
+/* wins over `.filestead-sign-app h3`, which paints headings in paper-ink */
+.filestead-sign-app h3.cs-sectiontitle,
+.filestead-sign-public h3.cs-sectiontitle {
   color: var(--cs-on-desk-soft);
   display: flex;
   align-items: center;
@@ -250,14 +250,14 @@
   background: linear-gradient(90deg, var(--cs-desk-line), transparent);
 }
 
-.certisign-hint {
+.filestead-sign-hint {
   color: var(--cs-ink-soft);
   font-size: 0.82rem;
   line-height: 1.5;
 }
 
-.certisign-app code,
-.certisign-public code,
+.filestead-sign-app code,
+.filestead-sign-public code,
 .cs-num {
   font-family: var(--cs-mono);
   font-variant-numeric: tabular-nums;
@@ -509,7 +509,7 @@
 }
 
 /* soft meta chip (non-status, e.g. "von admin") */
-.certisign-status {
+.filestead-sign-status {
   display: inline-block;
   font-family: var(--cs-mono);
   font-size: 0.62rem;
@@ -553,10 +553,10 @@
 
 /* ------------------------------------------------------- controls / forms */
 /* Ruled inputs: a line to write on, not a box to fill in. */
-.certisign-app input:not([type='file']),
-.certisign-app select,
-.certisign-public input:not([type='file']),
-.certisign-public select {
+.filestead-sign-app input:not([type='file']),
+.filestead-sign-app select,
+.filestead-sign-public input:not([type='file']),
+.filestead-sign-public select {
   font-family: var(--cs-sans);
   font-size: 0.92rem;
   color: var(--cs-ink);
@@ -568,8 +568,8 @@
   transition: border-color 0.16s, background 0.16s;
 }
 
-.certisign-app select,
-.certisign-public select {
+.filestead-sign-app select,
+.filestead-sign-public select {
   padding-right: 1.4rem;
   cursor: pointer;
   /* chevron drawn locally: CSP forbids remote assets, data: is allowed */
@@ -580,23 +580,23 @@
   appearance: none;
 }
 
-.certisign-app input::placeholder,
-.certisign-public input::placeholder {
+.filestead-sign-app input::placeholder,
+.filestead-sign-public input::placeholder {
   color: var(--cs-ink-faint);
 }
 
-.certisign-app input:not([type='file']):focus-visible,
-.certisign-app select:focus-visible,
-.certisign-public input:not([type='file']):focus-visible,
-.certisign-public select:focus-visible {
+.filestead-sign-app input:not([type='file']):focus-visible,
+.filestead-sign-app select:focus-visible,
+.filestead-sign-public input:not([type='file']):focus-visible,
+.filestead-sign-public select:focus-visible {
   outline: none;
   border-bottom-color: var(--cs-seal);
   background: var(--cs-seal-tint);
 }
 
 /* file pickers stay boxed - a ruled line reads as nothing to click */
-.certisign-app input[type='file'],
-.certisign-public input[type='file'] {
+.filestead-sign-app input[type='file'],
+.filestead-sign-public input[type='file'] {
   font-family: var(--cs-sans);
   font-size: 0.82rem;
   color: var(--cs-ink-soft);
@@ -612,8 +612,8 @@
    long compounds with umlauts and set in caps they get slower to read, not
    more official. Caps are for labels that are read as marks - eyebrows,
    column heads, stamps - not for sentences you act on. */
-.certisign-app button,
-.certisign-public button {
+.filestead-sign-app button,
+.filestead-sign-public button {
   font-family: var(--cs-mono);
   font-size: 0.75rem;
   font-weight: 500;
@@ -629,26 +629,26 @@
     box-shadow 0.15s;
 }
 
-.certisign-app button:hover,
-.certisign-public button:hover {
+.filestead-sign-app button:hover,
+.filestead-sign-public button:hover {
   color: var(--cs-ink);
   border-color: var(--cs-ink-soft);
   background: #fff;
 }
 
-.certisign-app button:active,
-.certisign-public button:active {
+.filestead-sign-app button:active,
+.filestead-sign-public button:active {
   transform: translateY(1px);
 }
 
-.certisign-app button:focus-visible,
-.certisign-public button:focus-visible {
+.filestead-sign-app button:focus-visible,
+.filestead-sign-public button:focus-visible {
   outline: 2px solid var(--cs-seal);
   outline-offset: 2px;
 }
 
-.certisign-app button:disabled,
-.certisign-public button:disabled {
+.filestead-sign-app button:disabled,
+.filestead-sign-public button:disabled {
   opacity: 0.4;
   cursor: default;
   box-shadow: none;
@@ -657,25 +657,25 @@
 
 /* ink button = a decision that commits, but does not seal (create, confirm) */
 .cs-btn-ink,
-.certisign-app .cs-btn-ink,
-.certisign-public .cs-btn-ink {
+.filestead-sign-app .cs-btn-ink,
+.filestead-sign-public .cs-btn-ink {
   color: var(--cs-paper);
   background: var(--cs-ink);
   border-color: var(--cs-ink);
 }
 
 .cs-btn-ink:hover,
-.certisign-app .cs-btn-ink:hover,
-.certisign-public .cs-btn-ink:hover {
+.filestead-sign-app .cs-btn-ink:hover,
+.filestead-sign-public .cs-btn-ink:hover {
   color: #fff;
   background: #000;
   border-color: #000;
 }
 
 /* primary = the wax: signing, sending, the irreversible act */
-.certisign-primary,
-.certisign-app .certisign-primary,
-.certisign-public .certisign-primary {
+.filestead-sign-primary,
+.filestead-sign-app .filestead-sign-primary,
+.filestead-sign-public .filestead-sign-primary {
   color: #f7e9d2;
   font-weight: 600;
   letter-spacing: 0.03em;
@@ -687,9 +687,9 @@
     0 3px 10px rgba(0, 0, 0, 0.4);
 }
 
-.certisign-primary:hover,
-.certisign-app .certisign-primary:hover,
-.certisign-public .certisign-primary:hover {
+.filestead-sign-primary:hover,
+.filestead-sign-app .filestead-sign-primary:hover,
+.filestead-sign-public .filestead-sign-primary:hover {
   color: #fff5e6;
   background:
     radial-gradient(120% 150% at 24% 16%, rgba(255, 236, 205, 0.38), transparent 48%),
@@ -700,7 +700,7 @@
 }
 
 /* bare text button (remove, withdraw, decline) */
-.certisign-x {
+.filestead-sign-x {
   border: none !important;
   background: none !important;
   color: var(--cs-seal) !important;
@@ -712,7 +712,7 @@
   text-underline-offset: 3px;
   transition: text-decoration-color 0.15s;
 }
-.certisign-x:hover {
+.filestead-sign-x:hover {
   text-decoration-color: var(--cs-seal);
 }
 
@@ -806,12 +806,12 @@
 }
 
 /* ------------------------------------------------- the register (ledger) */
-.certisign-list {
+.filestead-sign-list {
   width: 100%;
   border-collapse: collapse;
 }
 
-.certisign-list thead th {
+.filestead-sign-list thead th {
   font-family: var(--cs-mono);
   font-size: 0.6rem;
   font-weight: 600;
@@ -823,7 +823,7 @@
   border-bottom: 1.5px solid var(--cs-ink);
 }
 
-.certisign-list tbody td {
+.filestead-sign-list tbody td {
   padding: 0.78rem 0.8rem;
   border-bottom: 1px solid var(--cs-line);
   font-size: 0.95rem;
@@ -831,9 +831,9 @@
 }
 
 /* running number and date are ledger data, never prose */
-.certisign-list tbody td:first-child,
-.certisign-list tbody td:last-child,
-.certisign-list tbody td:nth-child(4) {
+.filestead-sign-list tbody td:first-child,
+.filestead-sign-list tbody td:last-child,
+.filestead-sign-list tbody td:nth-child(4) {
   font-family: var(--cs-mono);
   font-size: 0.78rem;
   color: var(--cs-ink-faint);
@@ -841,11 +841,11 @@
   white-space: nowrap;
 }
 
-.certisign-list tbody td:first-child {
+.filestead-sign-list tbody td:first-child {
   width: 1%;
 }
 
-.certisign-list tbody td:nth-child(2) {
+.filestead-sign-list tbody td:nth-child(2) {
   font-family: var(--cs-display);
   font-optical-sizing: auto;
   font-weight: 520;
@@ -855,18 +855,18 @@
   width: 45%;
 }
 
-.certisign-row {
+.filestead-sign-row {
   cursor: pointer;
   transition: background 0.14s;
 }
 
 /* the spine of the row lights up as the hand passes over it */
-.certisign-row:hover {
+.filestead-sign-row:hover {
   background: linear-gradient(90deg, var(--cs-seal-tint), transparent 65%);
   box-shadow: inset 3px 0 0 var(--cs-seal);
 }
 
-.certisign-empty {
+.filestead-sign-empty {
   font-family: var(--cs-mono);
   font-size: 0.78rem;
   letter-spacing: 0.13em;
@@ -878,7 +878,7 @@
 }
 
 /* the head of the register sheet is where a new entry is written */
-.certisign-create {
+.filestead-sign-create {
   display: flex;
   align-items: flex-end;
   gap: 1rem;
@@ -904,25 +904,25 @@
   color: var(--cs-ink-faint);
 }
 
-.certisign-create input {
+.filestead-sign-create input {
   width: 100%;
   font-family: var(--cs-display) !important;
   font-size: 1.3rem !important;
   font-weight: 500;
 }
 
-.certisign-create button {
+.filestead-sign-create button {
   padding: 0.62rem 1.3rem;
 }
 
 /* ------------------------------------------------------- validation panel */
-.certisign-validate {
+.filestead-sign-validate {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 0.9rem;
 }
 
-.certisign-validate h3 {
+.filestead-sign-validate h3 {
   font-family: var(--cs-mono);
   font-size: 0.66rem;
   font-weight: 600;
@@ -931,25 +931,25 @@
   color: var(--cs-ink-faint);
 }
 
-.certisign-validate ul {
+.filestead-sign-validate ul {
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.certisign-validate li {
+.filestead-sign-validate li {
   font-family: var(--cs-mono);
   font-size: 0.76rem;
   color: var(--cs-ink-soft);
   padding: 0.28rem 0;
   border-bottom: 1px dotted var(--cs-line);
 }
-.certisign-validate code {
+.filestead-sign-validate code {
   font-size: 0.74rem;
   color: var(--cs-ink);
 }
 
 /* the verdict: seal on the left, plain words on the right */
-.certisign-validate-result {
+.filestead-sign-validate-result {
   display: flex;
   align-items: center;
   gap: 1.4rem;
@@ -964,7 +964,7 @@
   min-width: 240px;
 }
 
-.certisign-valid {
+.filestead-sign-valid {
   font-family: var(--cs-display);
   font-optical-sizing: auto;
   font-size: 1.25rem;
@@ -973,7 +973,7 @@
   margin: 0 0 0.5rem;
 }
 
-.certisign-error {
+.filestead-sign-error {
   font-family: var(--cs-mono);
   font-size: 0.8rem;
   letter-spacing: 0.04em;
@@ -985,7 +985,7 @@
 }
 
 /* --------------------------------------------------------- detail / editor */
-.certisign-detail {
+.filestead-sign-detail {
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -995,7 +995,7 @@
 
 /* The toolbar was a wall of identical grey rectangles. It is now three
    groups on one bar: identity | what you place | what you do. */
-.certisign-toolbar {
+.filestead-sign-toolbar {
   display: flex;
   align-items: center;
   gap: 0.45rem;
@@ -1007,7 +1007,7 @@
   box-shadow: inset 0 1px 0 rgba(255, 240, 210, 0.05);
 }
 
-.certisign-toolbar h3 {
+.filestead-sign-toolbar h3 {
   margin: 0 0.35rem 0 0.2rem;
   display: flex;
   align-items: center;
@@ -1018,30 +1018,30 @@
 }
 
 /* on the dark bar the buttons are engraved into the wood, not laid on it */
-.certisign-toolbar button {
+.filestead-sign-toolbar button {
   color: var(--cs-on-desk-soft);
   background: transparent;
   border-color: var(--cs-desk-line);
 }
 
-.certisign-toolbar button:hover {
+.filestead-sign-toolbar button:hover {
   color: var(--cs-on-desk);
   background: rgba(255, 240, 210, 0.06);
   border-color: var(--cs-on-desk-faint);
 }
 
-.certisign-toolbar select {
+.filestead-sign-toolbar select {
   color: var(--cs-on-desk);
   border-bottom-color: var(--cs-desk-line);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23a99d81' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 
-.certisign-toolbar select:focus-visible {
+.filestead-sign-toolbar select:focus-visible {
   background-color: rgba(142, 47, 57, 0.25);
   border-bottom-color: var(--cs-seal-bright);
 }
 
-.certisign-toolbar .certisign-primary {
+.filestead-sign-toolbar .filestead-sign-primary {
   color: #f7e9d2;
   background:
     radial-gradient(120% 150% at 24% 16%, rgba(255, 232, 195, 0.3), transparent 48%),
@@ -1049,7 +1049,7 @@
   border-color: var(--cs-seal-deep);
 }
 
-.certisign-sep {
+.filestead-sign-sep {
   width: 1px;
   align-self: stretch;
   min-height: 1.6rem;
@@ -1132,14 +1132,14 @@
 }
 
 /* ------------------------------------------------------------- the editor */
-.certisign-editor {
+.filestead-sign-editor {
   display: flex;
   gap: 1.25rem;
   flex: 1;
   min-height: 0;
 }
 
-.certisign-side {
+.filestead-sign-side {
   width: 292px;
   flex-shrink: 0;
   /* the sheet is as tall as what is written on it, not as tall as the
@@ -1156,7 +1156,7 @@
   box-shadow: var(--cs-lift);
 }
 
-.certisign-upload {
+.filestead-sign-upload {
   padding: clamp(2.5rem, 8vh, 5rem) 2rem;
   text-align: center;
   color: var(--cs-on-desk-soft);
@@ -1164,13 +1164,13 @@
   border-radius: var(--cs-radius);
 }
 /* a sentence, not a mark: same reasoning as the buttons above */
-.certisign-upload p {
+.filestead-sign-upload p {
   font-family: var(--cs-mono);
   font-size: 0.82rem;
   letter-spacing: 0.02em;
   margin: 0 0 1.1rem;
 }
-.certisign-upload input[type='file'] {
+.filestead-sign-upload input[type='file'] {
   background: var(--cs-desk-raised);
   border-color: var(--cs-desk-line);
   color: var(--cs-on-desk-soft);
@@ -1179,14 +1179,14 @@
 /* ------------------------------------------------------------- the signers */
 /* The run has an order, so the list is drawn as a route: numbered stations
    threaded on a single vertical line. */
-.certisign-signerlist {
+.filestead-sign-signerlist {
   list-style: none;
   margin: 0 0 1.2rem;
   padding: 0;
   position: relative;
 }
 
-.certisign-signerlist::before {
+.filestead-sign-signerlist::before {
   content: '';
   position: absolute;
   left: 6px;
@@ -1199,7 +1199,7 @@
   );
 }
 
-.certisign-signerlist li {
+.filestead-sign-signerlist li {
   position: relative;
   display: flex;
   align-items: center;
@@ -1213,7 +1213,7 @@
    always sits at order 0. Ordering the mail and the stamp after it puts the
    name on the first line and lets those two share the second, instead of a
    long name pushing the stamp onto a line of its own in a 292px column. */
-.certisign-signerlist small {
+.filestead-sign-signerlist small {
   flex: 1 1 auto;
   min-width: 0;
   color: var(--cs-ink-faint);
@@ -1223,12 +1223,12 @@
   order: 3;
 }
 
-.certisign-signerlist .cs-stamp-sm {
+.filestead-sign-signerlist .cs-stamp-sm {
   order: 4;
 }
 
 /* signer colour disc rendered as a wax dot, sitting on the route line */
-.certisign-dot {
+.filestead-sign-dot {
   position: absolute;
   left: 0;
   top: 0.72rem;
@@ -1239,11 +1239,11 @@
   box-shadow: 0 0 0 2.5px var(--cs-paper), 0 0 0 3.5px rgba(27, 24, 18, 0.22);
 }
 
-.certisign-signerlist .certisign-x {
+.filestead-sign-signerlist .filestead-sign-x {
   margin-left: auto;
 }
 
-.certisign-signerform {
+.filestead-sign-signerform {
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
@@ -1255,7 +1255,7 @@
   box-shadow: var(--cs-press);
 }
 
-.certisign-signerform label {
+.filestead-sign-signerform label {
   font-family: var(--cs-mono);
   font-size: 0.58rem;
   font-weight: 600;
@@ -1265,27 +1265,27 @@
   margin-top: 0.4rem;
 }
 
-.certisign-signerform button {
+.filestead-sign-signerform button {
   margin-top: 0.7rem;
 }
 
-.certisign-side input,
-.certisign-side select {
+.filestead-sign-side input,
+.filestead-sign-side select {
   width: 100%;
 }
 
-.certisign-privacy-review {
+.filestead-sign-privacy-review {
   margin-top: 1.4rem;
   padding-top: 1.1rem;
   border-top: 1px solid var(--cs-line);
 }
 
-.certisign-privacy-review button {
+.filestead-sign-privacy-review button {
   width: 100%;
   margin-top: 0.6rem;
 }
 
-.certisign-privacy-result {
+.filestead-sign-privacy-result {
   margin-top: 0.9rem;
   padding: 0.85rem 0.9rem;
   border-left: 2px solid var(--cs-gold);
@@ -1293,16 +1293,16 @@
   font-size: 0.8rem;
 }
 
-.certisign-privacy-result p,
-.certisign-privacy-result ul {
+.filestead-sign-privacy-result p,
+.filestead-sign-privacy-result ul {
   margin: 0.4rem 0;
 }
 
-.certisign-privacy-result ul {
+.filestead-sign-privacy-result ul {
   padding-left: 1rem;
 }
 
-.certisign-privacy-result small {
+.filestead-sign-privacy-result small {
   display: block;
   margin-top: 0.7rem;
   color: var(--cs-ink-faint);
@@ -1310,18 +1310,18 @@
   line-height: 1.45;
 }
 
-.certisign-review-warning {
+.filestead-sign-review-warning {
   color: #8a3f14;
 }
 
-.certisign-review-ok {
+.filestead-sign-review-ok {
   color: var(--cs-verify);
 }
 
 /* ------------------------------------------------------------- the stage */
 /* The document is the brightest thing in the room: the desk falls away and
    a lamp picks the page out of it. */
-.certisign-viewer {
+.filestead-sign-viewer {
   flex: 1;
   min-width: 0;
   min-height: 0;
@@ -1336,7 +1336,7 @@
 }
 
 /* placed field = a stamped placeholder waiting for a hand */
-.certisign-field {
+.filestead-sign-field {
   width: 100%;
   height: 100%;
   border: 1.5px dashed var(--cs-seal);
@@ -1358,7 +1358,7 @@
   text-align: center;
 }
 
-.certisign-field small {
+.filestead-sign-field small {
   font-size: 0.56rem;
   color: var(--cs-ink-soft);
   text-transform: none;
@@ -1366,7 +1366,7 @@
 }
 
 /* the field that is yours pulses until you fill it */
-.certisign-field-mine {
+.filestead-sign-field-mine {
   border-style: solid;
   border-color: var(--cs-verify);
   background: var(--cs-verify-tint);
@@ -1376,7 +1376,7 @@
 }
 
 /* --------------------------------------------------- external links / send */
-.certisign-outbar {
+.filestead-sign-outbar {
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
@@ -1387,7 +1387,7 @@
   border-radius: var(--cs-radius);
 }
 
-.certisign-extlink {
+.filestead-sign-extlink {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1397,13 +1397,13 @@
   color: var(--cs-on-desk);
 }
 
-.certisign-extlink strong {
+.filestead-sign-extlink strong {
   font-family: var(--cs-display);
   font-weight: 540;
   font-size: 1rem;
 }
 
-.certisign-extlink small {
+.filestead-sign-extlink small {
   display: block;
   margin-top: 0.2rem;
   font-family: var(--cs-mono);
@@ -1411,40 +1411,40 @@
   color: var(--cs-on-desk-soft);
 }
 
-.certisign-extlink-actions {
+.filestead-sign-extlink-actions {
   display: flex;
   align-items: center;
   gap: 0.45rem;
   flex-wrap: wrap;
 }
 
-.certisign-outbar .certisign-extlink-actions .certisign-primary {
+.filestead-sign-outbar .filestead-sign-extlink-actions .filestead-sign-primary {
   color: var(--cs-paper);
   background: var(--cs-seal);
   border-color: var(--cs-seal-bright);
   text-decoration: none;
 }
 
-.certisign-outbar .certisign-extlink-actions .certisign-primary:hover {
+.filestead-sign-outbar .filestead-sign-extlink-actions .filestead-sign-primary:hover {
   color: var(--cs-paper);
   background: var(--cs-seal-bright);
 }
 
-.certisign-outbar button {
+.filestead-sign-outbar button {
   color: var(--cs-on-desk-soft);
   background: transparent;
   border-color: var(--cs-desk-line);
 }
-.certisign-outbar button:hover {
+.filestead-sign-outbar button:hover {
   color: var(--cs-on-desk);
   background: rgba(255, 240, 210, 0.06);
 }
-.certisign-outbar .certisign-x {
+.filestead-sign-outbar .filestead-sign-x {
   align-self: flex-start;
   color: var(--cs-seal-bright) !important;
 }
 
-.certisign-own-signing-call {
+.filestead-sign-own-signing-call {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1453,30 +1453,30 @@
   border-bottom: 1px solid var(--cs-desk-line);
 }
 
-.certisign-own-signing-call strong,
-.certisign-own-signing-call small {
+.filestead-sign-own-signing-call strong,
+.filestead-sign-own-signing-call small {
   display: block;
 }
 
-.certisign-own-signing-call small {
+.filestead-sign-own-signing-call small {
   margin-top: 0.25rem;
   color: var(--cs-on-desk-soft);
 }
 
-.certisign-outbar .certisign-own-signing-call .certisign-primary {
+.filestead-sign-outbar .filestead-sign-own-signing-call .filestead-sign-primary {
   flex: 0 0 auto;
   color: var(--cs-paper);
   background: var(--cs-seal);
   border-color: var(--cs-seal-bright);
 }
 
-.certisign-outbar .certisign-own-signing-call .certisign-primary:hover {
+.filestead-sign-outbar .filestead-sign-own-signing-call .filestead-sign-primary:hover {
   color: var(--cs-paper);
   background: var(--cs-seal-bright);
 }
 
 /* --------------------------------------------------------------- signing */
-.certisign-signtabs {
+.filestead-sign-signtabs {
   display: flex;
   margin-bottom: 0.9rem;
   border: 1px solid var(--cs-line-strong);
@@ -1484,23 +1484,23 @@
   overflow: hidden;
 }
 
-.certisign-signtabs button {
+.filestead-sign-signtabs button {
   flex: 1;
   border: none !important;
   border-radius: 0 !important;
   border-right: 1px solid var(--cs-line-strong) !important;
   background: var(--cs-paper-sunk);
 }
-.certisign-signtabs button:last-child {
+.filestead-sign-signtabs button:last-child {
   border-right: none !important;
 }
-.certisign-signtabs button.active {
+.filestead-sign-signtabs button.active {
   color: var(--cs-paper);
   background: var(--cs-ink);
 }
 
 /* the pad is a ruled signing line on a slip of paper, with the x marker */
-.certisign-pad {
+.filestead-sign-pad {
   display: block;
   width: 100%;
   height: 168px;
@@ -1517,7 +1517,7 @@
   cursor: crosshair;
 }
 
-.certisign-imgpreview {
+.filestead-sign-imgpreview {
   display: block;
   max-width: 100%;
   margin-top: 0.6rem;
@@ -1720,7 +1720,7 @@
   pointer-events: none;
 }
 
-.certisign-side .certisign-primary {
+.filestead-sign-side .filestead-sign-primary {
   width: 100%;
   margin-top: 1.1rem;
   padding: 0.85rem 1rem;
@@ -1729,7 +1729,7 @@
   white-space: normal;
 }
 
-.certisign-declinebox {
+.filestead-sign-declinebox {
   margin-top: 0.8rem;
   display: flex;
   flex-direction: column;
@@ -1737,7 +1737,7 @@
   align-items: flex-start;
 }
 
-.certisign-side .certisign-hint {
+.filestead-sign-side .filestead-sign-hint {
   margin-top: 1.2rem;
   padding-top: 0.9rem;
   border-top: 1px solid var(--cs-line);
@@ -1746,7 +1746,7 @@
 
 /* ------------------------------------------------------------ the public deed */
 /* The one page an outside party ever sees. It is a room, not a form. */
-.certisign-public {
+.filestead-sign-public {
   min-height: 100vh;
   padding: clamp(1.5rem, 5vw, 3.5rem) clamp(1rem, 4vw, 3rem);
   background-image: radial-gradient(
@@ -1757,17 +1757,17 @@
   );
 }
 
-.certisign-app.certisign-public {
+.filestead-sign-app.filestead-sign-public {
   height: auto;
   overflow: visible;
 }
 
-.certisign-public .certisign-detail {
+.filestead-sign-public .filestead-sign-detail {
   max-width: 1180px;
   margin-inline: auto;
 }
 
-.certisign-public .certisign-toolbar {
+.filestead-sign-public .filestead-sign-toolbar {
   background: transparent;
   border: none;
   border-bottom: 1px solid var(--cs-desk-line);
@@ -1777,12 +1777,12 @@
   padding-right: 0;
 }
 
-.certisign-public .certisign-toolbar h3 {
+.filestead-sign-public .filestead-sign-toolbar h3 {
   font-size: clamp(1.4rem, 3vw, 2rem);
 }
 
 /* the deed card: a sheet under a lamp, with engraved corner rules */
-.certisign-publicmsg {
+.filestead-sign-publicmsg {
   position: relative;
   max-width: 620px;
   margin: clamp(3rem, 12vh, 9rem) auto;
@@ -1800,7 +1800,7 @@
 /* Guilloché ghosted into the paper behind the seal. Capped against the card
    width: the deed page is the one shell that does NOT clip its overflow, so
    a fixed 420px rosette pushes a horizontal scrollbar onto narrow screens. */
-.certisign-publicmsg::before {
+.filestead-sign-publicmsg::before {
   content: '';
   position: absolute;
   z-index: -1;
@@ -1816,7 +1816,7 @@
   pointer-events: none;
 }
 
-.certisign-publicmsg::after {
+.filestead-sign-publicmsg::after {
   content: '';
   position: absolute;
   inset: 11px;
@@ -1825,29 +1825,29 @@
   pointer-events: none;
 }
 
-.certisign-publicmsg h2 {
+.filestead-sign-publicmsg h2 {
   color: var(--cs-ink);
   font-size: clamp(2rem, 5vw, 2.9rem);
   margin: 1.2rem 0 0.2rem;
 }
 
-.certisign-publicmsg .cs-seal {
+.filestead-sign-publicmsg .cs-seal {
   margin: 0 auto;
 }
 
-.certisign-publicmsg .cs-sealcaption {
+.filestead-sign-publicmsg .cs-sealcaption {
   display: block;
   margin-top: 1.1rem;
 }
 
-.certisign-publicmsg p {
+.filestead-sign-publicmsg p {
   color: var(--cs-ink-soft);
   font-size: 1.02rem;
   line-height: 1.6;
   margin: 1rem 0 0;
 }
 
-.certisign-publicmsg .certisign-error {
+.filestead-sign-publicmsg .filestead-sign-error {
   text-align: left;
 }
 
@@ -1873,7 +1873,7 @@
   .cs-masthead,
   .cs-desk,
   .cs-sheet,
-  .certisign-validate-wrap {
+  .filestead-sign-validate-wrap {
     animation: cs-rise 0.6s cubic-bezier(0.2, 0.75, 0.25, 1) both;
   }
   .cs-desk {
@@ -1882,7 +1882,7 @@
   .cs-sheet {
     animation-delay: 0.14s;
   }
-  .certisign-validate-wrap {
+  .filestead-sign-validate-wrap {
     animation-delay: 0.2s;
   }
 
@@ -1899,14 +1899,14 @@
     animation-delay: 0.26s;
   }
 
-  .certisign-publicmsg {
+  .filestead-sign-publicmsg {
     animation: cs-rise 0.6s cubic-bezier(0.2, 0.75, 0.25, 1) both;
   }
-  .certisign-publicmsg .cs-seal {
+  .filestead-sign-publicmsg .cs-seal {
     animation: cs-press 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) 0.22s both;
   }
   /* the ring of wax squeezing out from under the press */
-  .certisign-publicmsg .cs-seal::after {
+  .filestead-sign-publicmsg .cs-seal::after {
     content: '';
     position: absolute;
     inset: -10px;
@@ -1916,7 +1916,7 @@
     pointer-events: none;
   }
 
-  .certisign-field-mine {
+  .filestead-sign-field-mine {
     animation: cs-await 2.6s ease-in-out infinite;
   }
 
@@ -1967,66 +1967,66 @@
 }
 
 /* ------------------------------------------------------------- retention */
-.certisign-retention {
+.filestead-sign-retention {
   border-left: 3px solid var(--cs-gold);
 }
 
-.certisign-retention > details > summary {
+.filestead-sign-retention > details > summary {
   cursor: pointer;
   list-style: none;
   color: var(--cs-ink);
 }
 
-.certisign-retention > details > summary::-webkit-details-marker {
+.filestead-sign-retention > details > summary::-webkit-details-marker {
   display: none;
 }
 
-.certisign-retention > details > summary > span {
+.filestead-sign-retention > details > summary > span {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   gap: 1rem;
 }
 
-.certisign-retention > details > summary strong {
+.filestead-sign-retention > details > summary strong {
   font-family: var(--cs-display);
   font-size: 1.15rem;
 }
 
-.certisign-retention > details > summary small {
+.filestead-sign-retention > details > summary small {
   color: var(--cs-muted);
   font-family: var(--cs-mono);
 }
 
-.certisign-retention > details[open] > summary {
+.filestead-sign-retention > details[open] > summary {
   margin-bottom: 1.4rem;
   padding-bottom: 0.8rem;
   border-bottom: 1px solid var(--cs-line);
 }
 
-.certisign-retention-grid {
+.filestead-sign-retention-grid {
   display: grid;
   grid-template-columns: minmax(240px, 0.72fr) minmax(420px, 1.4fr);
   gap: 2rem;
 }
 
-.certisign-retention h3 {
+.filestead-sign-retention h3 {
   margin-top: 0;
 }
 
-.certisign-retention-policy {
+.filestead-sign-retention-policy {
   display: grid;
   align-content: start;
   gap: 1rem;
 }
 
-.certisign-retention-policy > label:not(.certisign-check) {
+.filestead-sign-retention-policy > label:not(.filestead-sign-check) {
   display: grid;
   gap: 0.4rem;
   font-weight: 600;
 }
 
-.certisign-retention-policy > label > span {
+.filestead-sign-retention-policy > label > span {
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -2034,44 +2034,44 @@
   font-weight: 400;
 }
 
-.certisign-retention-policy input[type='number'] {
+.filestead-sign-retention-policy input[type='number'] {
   width: 7rem;
 }
 
-.certisign-check {
+.filestead-sign-check {
   display: flex;
   align-items: flex-start;
   gap: 0.6rem;
   line-height: 1.35;
 }
 
-.certisign-check input[type='checkbox'] {
+.filestead-sign-check input[type='checkbox'] {
   flex: 0 0 auto;
   margin-top: 0.15rem;
   accent-color: var(--cs-seal);
 }
 
-.certisign-retention-preview,
-.certisign-retention-log {
+.filestead-sign-retention-preview,
+.filestead-sign-retention-log {
   min-width: 0;
   overflow-x: auto;
 }
 
-.certisign-retention table {
+.filestead-sign-retention table {
   width: 100%;
   border-collapse: collapse;
   font-size: 0.9rem;
 }
 
-.certisign-retention th,
-.certisign-retention td {
+.filestead-sign-retention th,
+.filestead-sign-retention td {
   padding: 0.55rem 0.65rem;
   border-bottom: 1px solid var(--cs-line);
   text-align: left;
   vertical-align: top;
 }
 
-.certisign-retention th {
+.filestead-sign-retention th {
   color: var(--cs-muted);
   font-family: var(--cs-mono);
   font-size: 0.72rem;
@@ -2079,24 +2079,24 @@
   text-transform: uppercase;
 }
 
-.certisign-confirm {
+.filestead-sign-confirm {
   margin: 1rem 0;
   padding: 0.8rem;
   border: 1px solid rgba(142, 47, 57, 0.3);
   background: rgba(142, 47, 57, 0.06);
 }
 
-.certisign-danger {
+.filestead-sign-danger {
   border-color: var(--cs-seal);
   background: var(--cs-seal);
   color: #fff9ef;
 }
 
-.certisign-danger:hover:not(:disabled) {
+.filestead-sign-danger:hover:not(:disabled) {
   background: #72232c;
 }
 
-.certisign-retention-log {
+.filestead-sign-retention-log {
   margin-top: 2rem;
   padding-top: 1.2rem;
   border-top: 1px solid var(--cs-line);
@@ -2104,7 +2104,7 @@
 
 /* Paths of files a purge deliberately left in Nextcloud. Mono, because this
    is the only remaining pointer to them and it has to be copyable verbatim. */
-.certisign-kept-paths {
+.filestead-sign-kept-paths {
   margin: 0.35rem 0 0;
   padding-left: 1.1rem;
   font-family: var(--cs-mono);
@@ -2113,7 +2113,7 @@
   word-break: break-all;
 }
 
-.certisign-retention-hold {
+.filestead-sign-retention-hold {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -2126,16 +2126,16 @@
   color: var(--cs-ink);
 }
 
-.certisign-retention-hold > div {
+.filestead-sign-retention-hold > div {
   display: grid;
   gap: 0.2rem;
 }
 
-.certisign-retention-hold small {
+.filestead-sign-retention-hold small {
   color: var(--cs-muted);
 }
 
-.certisign-retention-hold button[aria-pressed='true'] {
+.filestead-sign-retention-hold button[aria-pressed='true'] {
   border-color: var(--cs-seal);
   color: var(--cs-seal);
 }
@@ -2153,46 +2153,46 @@
   .cs-tally > div {
     text-align: left;
   }
-  .certisign-retention-grid {
+  .filestead-sign-retention-grid {
     grid-template-columns: 1fr;
   }
-  .certisign-retention-hold {
+  .filestead-sign-retention-hold {
     align-items: stretch;
     flex-direction: column;
   }
 }
 
 @media (max-width: 760px) {
-  .certisign-editor {
+  .filestead-sign-editor {
     flex-direction: column;
   }
-  .certisign-side {
+  .filestead-sign-side {
     width: 100%;
     overflow-y: visible;
   }
-  .certisign-viewer {
+  .filestead-sign-viewer {
     min-height: 60vh;
   }
-  .certisign-create {
+  .filestead-sign-create {
     flex-direction: column;
     align-items: stretch;
   }
-  .certisign-create button {
+  .filestead-sign-create button {
     width: 100%;
   }
 
   /* the ledger becomes a stack of entry slips */
-  .certisign-list thead {
+  .filestead-sign-list thead {
     display: none;
   }
-  .certisign-list,
-  .certisign-list tbody,
-  .certisign-list tr,
-  .certisign-list td {
+  .filestead-sign-list,
+  .filestead-sign-list tbody,
+  .filestead-sign-list tr,
+  .filestead-sign-list td {
     display: block;
     width: 100%;
   }
-  .certisign-list tr {
+  .filestead-sign-list tr {
     position: relative;
     margin-bottom: 0.85rem;
     padding: 0.75rem 0.9rem;
@@ -2201,17 +2201,17 @@
     border-radius: var(--cs-radius);
     background: var(--cs-paper-raised);
   }
-  .certisign-list tbody td {
+  .filestead-sign-list tbody td {
     border: none;
     padding: 0.15rem 0;
     width: auto;
   }
-  .certisign-list tbody td:first-child {
+  .filestead-sign-list tbody td:first-child {
     position: absolute;
     top: 0.75rem;
     right: 0.9rem;
   }
-  .certisign-list tbody td:nth-child(2) {
+  .filestead-sign-list tbody td:nth-child(2) {
     padding-right: 3rem;
   }
 }

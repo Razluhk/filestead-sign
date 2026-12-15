@@ -1,6 +1,6 @@
 # Testing
 
-CertiSign has unit, API, signing-core, frontend, and live integration tests. The
+Filestead Sign has unit, API, signing-core, frontend, and live integration tests. The
 German document corpus and Stage 2 compatibility tests add reproducible coverage
 for common document shapes, PDF structures, rendered output, synthetic OCR
 layers, pre-existing signatures, and formal PDF/A verification. They use
@@ -117,7 +117,7 @@ The technical-profile tests generate PDFs locally and cover:
 | Truncated PDF | Upload is rejected before any file is stored |
 
 Supported profiles are signed through the signing core and validated with
-`validate_document`. The suite checks CertiSign's result and selected structural
+`validate_document`. The suite checks Filestead Sign's result and selected structural
 invariants before and after signing. Unsupported encrypted and damaged inputs
 must fail closed at the API boundary. The in-process PDF/A test preserves
 identification metadata and verifies that the visible stamp appearance does not
@@ -130,8 +130,8 @@ veraPDF gate.
 |---|---|
 | PDFium visual regression | A4 portrait and landscape render identically outside the assigned rectangle; strict expected-failure tests pin the unresolved placement transform for 90/180/270-degree pages |
 | Searchable scan | A generated scan image, its invisible synthetic text layer, extracted text, and rendering survive signing |
-| Independent prior signature | A signature created with an independent local CA remains byte-for-byte covered, intact, valid, and trusted by its own root after CertiSign appends a second revision |
-| CertiSign signature | The appended CertiSign signature remains intact, valid, and trusted by the CertiSign test root |
+| Independent prior signature | A signature created with an independent local CA remains byte-for-byte covered, intact, valid, and trusted by its own root after Filestead Sign appends a second revision |
+| Filestead Sign signature | The appended Filestead Sign signature remains intact, valid, and trusted by the Filestead Sign test root |
 | Certificate lifecycle | An expired app signer is atomically renewed under the unchanged CA before use; expired CA and invalid CA/signer role, key-usage, identifier, validity, or critical-extension profiles fail closed without replacement |
 | veraPDF wrapper | Direct Java invocation for Windows launchers, bounded execution, XML parsing, distinct result codes, and fail-closed handling of missing tools or inconsistent reports |
 
@@ -144,7 +144,7 @@ invisible text layer. It verifies preservation of existing OCR output; it does
 not run or evaluate an OCR recognition engine.
 
 The independent-signature test uses locally generated keys and certificates and
-does not use CertiSign product code to create the first signature. This exercises
+does not use Filestead Sign product code to create the first signature. This exercises
 incremental-update compatibility and separate trust roots without committing
 private keys or relying on a real third-party certificate.
 
@@ -246,7 +246,7 @@ suite. Installation and CLI usage should follow the official sources:
 ## Coverage boundaries
 
 The corpus demonstrates that the tested synthetic PDFs can pass through the
-implemented CertiSign signing and validation paths while selected PDF properties
+implemented Filestead Sign signing and validation paths while selected PDF properties
 remain intact. It deliberately does **not** claim:
 
 - legal review, legal validity, or suitability of any document or signature;

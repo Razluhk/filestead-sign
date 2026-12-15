@@ -34,8 +34,8 @@ from fpdf import FPDF
 from PIL import Image
 from pypdf import PdfReader, PdfWriter
 
-from certisign.core import ca
-from certisign.core.signing import FieldBox, sign_for_signer
+from filestead_sign.core import ca
+from filestead_sign.core.signing import FieldBox, sign_for_signer
 
 # The field as the signer placed it: near the top-left of what they see.
 FIELD = FieldBox(page=0, x=60.0, y=700.0, w=180.0, h=60.0, kind="signature")
@@ -99,7 +99,7 @@ def _sign(pdf_bytes: bytes, signing_material) -> bytes:
         pdf_bytes,
         [FIELD],
         signer_name="Test Unterzeichner",
-        field_name="CertiSign_rotation",
+        field_name="FilesteadSign_rotation",
         p12_path=p12_path,
         passphrase=passphrase,
         typed_text="Test Unterzeichner",

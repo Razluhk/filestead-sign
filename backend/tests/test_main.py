@@ -3,8 +3,8 @@ from __future__ import annotations
 import asyncio
 import json
 
-from certisign.assets import bundle_paths
-from certisign.middleware import RequestBodyLimitMiddleware
+from filestead_sign.assets import bundle_paths
+from filestead_sign.middleware import RequestBodyLimitMiddleware
 
 
 def test_bundle_paths_follow_manifest_when_stale_assets_remain(tmp_path):
@@ -13,21 +13,21 @@ def test_bundle_paths_follow_manifest_when_stale_assets_remain(tmp_path):
     (tmp_path / "css").mkdir()
     (tmp_path / ".vite" / "manifest.json").write_text(
         """{
-          "index.html": {"file": "js/certisign-current.mjs"},
-          "style.css": {"file": "css/certisign-current.css"}
+          "index.html": {"file": "js/filestead-sign-current.mjs"},
+          "style.css": {"file": "css/filestead-sign-current.css"}
         }""",
         encoding="utf-8",
     )
     for path in (
-        "js/certisign-current.js",
-        "js/certisign-stale.js",
-        "css/certisign-current.css",
-        "css/certisign-stale.css",
+        "js/filestead-sign-current.js",
+        "js/filestead-sign-stale.js",
+        "css/filestead-sign-current.css",
+        "css/filestead-sign-stale.css",
     ):
         (tmp_path / path).touch()
     assert bundle_paths(tmp_path) == (
-        "js/certisign-current",
-        "css/certisign-current",
+        "js/filestead-sign-current",
+        "css/filestead-sign-current",
     )
 
 

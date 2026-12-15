@@ -1,4 +1,4 @@
-# CertiSign ExApp image. Everything is baked in at build time - zero
+# Filestead Sign ExApp image. Everything is baked in at build time - zero
 # runtime downloads (the exact failure mode that breaks LibreSign in
 # hardened Nextcloud environments).
 
@@ -29,13 +29,13 @@ COPY --from=frontend /build/dist frontend/dist
 # chowned to a known owner when upgrading from an earlier image.
 # Not --system: that reserves uids below SYS_UID_MAX (999) and warns on an
 # explicit 10001. The fixed uid matters more than the system flag.
-RUN useradd --uid 10001 --no-create-home --shell /usr/sbin/nologin certisign \
+RUN useradd --uid 10001 --no-create-home --shell /usr/sbin/nologin filestead_sign \
     && mkdir -p /data \
     && chmod 0700 /data \
-    && chown -R certisign:certisign /data
-USER certisign
+    && chown -R filestead_sign:filestead_sign /data
+USER filestead_sign
 
-ENV CERTISIGN_DATA_DIR=/data \
+ENV FILESTEAD_SIGN_DATA_DIR=/data \
     APP_HOST=0.0.0.0 \
     APP_PORT=23000
 VOLUME /data

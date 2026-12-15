@@ -12,7 +12,7 @@ from io import BytesIO
 import pytest
 from PIL import Image, ImageDraw
 
-from certisign.core import signature_render as render
+from filestead_sign.core import signature_render as render
 
 # German plus the Latin-Extended characters real European names carry.
 EUROPEAN_NAME_CHARS = "ÄÖÜäöüßéèêàáçñõŁłŠšŐőĄąİıŞşĞğČčŽžĆćĐđŘřŮůÆæØøÅå"

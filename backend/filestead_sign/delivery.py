@@ -51,9 +51,9 @@ class SMTPConfig:
 
     @classmethod
     def from_env(cls) -> SMTPConfig | None:
-        host = os.environ.get("CERTISIGN_SMTP_HOST", "").strip()
-        sender = os.environ.get("CERTISIGN_SMTP_FROM", "").strip()
-        public_base_url = os.environ.get("CERTISIGN_PUBLIC_BASE_URL", "").strip().rstrip("/")
+        host = os.environ.get("FILESTEAD_SIGN_SMTP_HOST", "").strip()
+        sender = os.environ.get("FILESTEAD_SIGN_SMTP_FROM", "").strip()
+        public_base_url = os.environ.get("FILESTEAD_SIGN_PUBLIC_BASE_URL", "").strip().rstrip("/")
         if not host or not sender or not valid_mailbox(sender) or not public_base_url:
             return None
         try:
@@ -79,23 +79,23 @@ class SMTPConfig:
             )
         ):
             return None
-        security = os.environ.get("CERTISIGN_SMTP_SECURITY", "starttls").strip().lower()
+        security = os.environ.get("FILESTEAD_SIGN_SMTP_SECURITY", "starttls").strip().lower()
         if security not in {"none", "starttls", "ssl"}:
             return None
         try:
             port = int(
                 os.environ.get(
-                    "CERTISIGN_SMTP_PORT",
+                    "FILESTEAD_SIGN_SMTP_PORT",
                     "465" if security == "ssl" else "25",
                 )
             )
-            timeout = float(os.environ.get("CERTISIGN_SMTP_TIMEOUT", "10"))
+            timeout = float(os.environ.get("FILESTEAD_SIGN_SMTP_TIMEOUT", "10"))
         except ValueError:
             return None
         if not (1 <= port <= 65535) or not (1 <= timeout <= 30):
             return None
-        username = os.environ.get("CERTISIGN_SMTP_USERNAME") or None
-        password = os.environ.get("CERTISIGN_SMTP_PASSWORD") or None
+        username = os.environ.get("FILESTEAD_SIGN_SMTP_USERNAME") or None
+        password = os.environ.get("FILESTEAD_SIGN_SMTP_PASSWORD") or None
         if bool(username) != bool(password):
             return None
         return cls(
@@ -173,7 +173,7 @@ def invitation_message(
         "Vor dem Zugriff auf das Dokument wird deine E-Mail-Adresse mit einem "
         "separat angeforderten Einmalcode bestätigt. Der Link darf nicht "
         "weitergegeben werden.\n\n"
-        "CertiSign stellt eine einfache elektronische Signatur (SES) bereit, "
+        "Filestead Sign stellt eine einfache elektronische Signatur (SES) bereit, "
         "keine qualifizierte elektronische Signatur."
     )
     return subject, body
@@ -184,7 +184,7 @@ def verification_message(*, recipient_name: str, code: str, title: str) -> tuple
         f"Bestätigungscode für „{title}“",
         (
             f"Hallo {recipient_name},\n\n"
-            f"dein CertiSign-Bestätigungscode lautet:\n\n{code}\n\n"
+            f"dein Filestead Sign-Bestätigungscode lautet:\n\n{code}\n\n"
             "Der Code ist 10 Minuten gültig. Wenn du ihn nicht angefordert hast, "
             "ignoriere diese Nachricht."
         ),

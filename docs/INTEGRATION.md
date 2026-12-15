@@ -1,6 +1,6 @@
 # Nextcloud integration
 
-How CertiSign attaches to Nextcloud, what the platform actually provides,
+How Filestead Sign attaches to Nextcloud, what the platform actually provides,
 and every integration pitfall we hit while building it (NC 34.0.1,
 AppAPI bundled, nc_py_api 0.30). Read this before touching the
 registration, the bundle pipeline, or a customized target instance.
@@ -8,7 +8,7 @@ registration, the bundle pipeline, or a customized target instance.
 ## What the host platform provides
 
 - AppAPI proxies HTTP to the ExApp under
-  `/apps/app_api/proxy/certisign/...` and injects the authenticated user.
+  `/apps/app_api/proxy/filestead_sign/...` and injects the authenticated user.
 - `nc.ui.top_menu` / `nc.ui.resources` put the app into the NC navigation
   and load our script+style on the embedded page.
 - nc_py_api gives files (WebDAV), users, notifications - always scoped to
@@ -46,8 +46,8 @@ registration, the bundle pipeline, or a customized target instance.
 - pdf.js v5 cannot live in an IIFE (`import.meta` becomes `{}` in non-ESM
   output and the viewer silently stays blank). The build is native ESM.
 - NC loads registered scripts as CLASSIC scripts, so postbuild generates a
-  tiny hashed loader `js/certisign-<hash>.js` whose only content is
-  `import('./certisign-<hash>.mjs')` - dynamic import is legal in classic
+  tiny hashed loader `js/filestead-sign-<hash>.js` whose only content is
+  `import('./filestead-sign-<hash>.mjs')` - dynamic import is legal in classic
   scripts and resolves relative to the script URL. The backend registers
   the loader (`_bundle_paths`, suffix-filtered).
 - Statics are cached TWICE: server-side by AppAPI (survives re-register,

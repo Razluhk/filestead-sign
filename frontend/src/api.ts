@@ -1,6 +1,6 @@
-// API client for the CertiSign backend, reached through the AppAPI proxy.
+// API client for the Filestead Sign backend, reached through the AppAPI proxy.
 
-export const PROXY_BASE = '/index.php/apps/app_api/proxy/certisign'
+export const PROXY_BASE = '/index.php/apps/app_api/proxy/filestead_sign'
 export const API_BASE = `${PROXY_BASE}/api/v1`
 
 export interface Envelope {

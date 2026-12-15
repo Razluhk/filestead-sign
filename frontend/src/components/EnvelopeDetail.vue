@@ -84,7 +84,7 @@ const signerRef = ref('')
 const doc = computed(() => envelope.value?.documents?.[0] ?? null)
 const isDraft = computed(() => envelope.value?.status === 'draft')
 const documentDownloadName = computed(() => {
-  const rawTitle = envelope.value?.title.trim() || 'certisign-dokument'
+  const rawTitle = envelope.value?.title.trim() || 'filestead-sign-dokument'
   const safeTitle = rawTitle.replace(/[<>:"/\\|?*\u0000-\u001f]/g, '-')
   return `${safeTitle}.pdf`
 })
@@ -906,15 +906,15 @@ load()
 </script>
 
 <template>
-  <div class="certisign-detail">
-    <div class="certisign-toolbar">
+  <div class="filestead-sign-detail">
+    <div class="filestead-sign-toolbar">
       <button type="button" @click="emit('back')">&larr; Zurück</button>
       <h3 v-if="envelope">
         {{ envelope.title }}
         <span class="cs-stamp" :data-status="envelope.status">{{ envelopeStatusLabel(envelope.status) }}</span>
       </h3>
       <template v-if="doc && isDraft">
-        <span class="certisign-sep"></span>
+        <span class="filestead-sign-sep"></span>
         <!-- Field palette: each button wears the silhouette of the field it
              places, so the row is read by shape rather than by label. -->
         <span class="cs-palette">
@@ -924,12 +924,12 @@ load()
           <button id="btn-field-text" type="button" class="cs-fieldbtn" :class="{ active: placementKind === 'text' }" data-kind="text" :disabled="busy || activeSignerId === null" :aria-pressed="placementKind === 'text'" @click="addField('text')">Text</button>
           <button id="btn-field-checkbox" type="button" class="cs-fieldbtn" :class="{ active: placementKind === 'checkbox' }" data-kind="checkbox" :disabled="busy || activeSignerId === null" :aria-pressed="placementKind === 'checkbox'" @click="addField('checkbox')">Haken</button>
         </span>
-        <label class="certisign-assignee-label" for="certisign-active-signer">Feld für</label>
-        <select id="certisign-active-signer" v-model="activeSignerId" title="Neue Felder gehören zu" @change="cancelPlacement">
+        <label class="filestead-sign-assignee-label" for="filestead-sign-active-signer">Feld für</label>
+        <select id="filestead-sign-active-signer" v-model="activeSignerId" title="Neue Felder gehören zu" @change="cancelPlacement">
           <option :value="null" disabled>Unterzeichner wählen</option>
           <option v-for="s in envelope?.signers" :key="s.id" :value="s.id">{{ s.display_name }}</option>
         </select>
-        <span class="certisign-sep"></span>
+        <span class="filestead-sign-sep"></span>
         <span class="cs-zoom">
           <button type="button" @click="setZoom(0.5)">50%</button>
           <button type="button" @click="setZoom(1)">100%</button>
@@ -942,7 +942,7 @@ load()
         <button
           id="btn-send"
           type="button"
-          class="certisign-primary"
+          class="filestead-sign-primary"
           :disabled="busy || !envelope?.signers.length"
           title="Speichert und startet den Signaturlauf"
           @click="send"
@@ -951,10 +951,10 @@ load()
         </button>
       </template>
       <template v-if="doc && envelope">
-        <span class="certisign-sep"></span>
+        <span class="filestead-sign-sep"></span>
         <a
-          id="certisign-download-pdf"
-          class="certisign-toolbar-link"
+          id="filestead-sign-download-pdf"
+          class="filestead-sign-toolbar-link"
           :href="contentUrl(doc.id)"
           :download="documentDownloadName"
         >
@@ -962,25 +962,25 @@ load()
         </a>
         <a
           v-if="envelope.status === 'done'"
-          id="certisign-download-original"
-          class="certisign-toolbar-link"
+          id="filestead-sign-download-original"
+          class="filestead-sign-toolbar-link"
           :href="originalContentUrl(doc.id)"
           :download="originalDownloadName"
         >
           Original
         </a>
         <a
-          id="certisign-export-data"
-          class="certisign-toolbar-link"
+          id="filestead-sign-export-data"
+          class="filestead-sign-toolbar-link"
           :href="envelopeExportUrl(envelope.id)"
-          :download="`certisign-envelope-${envelope.id}-export.json`"
+          :download="`filestead-sign-envelope-${envelope.id}-export.json`"
         >
           Datenexport
         </a>
       </template>
     </div>
 
-    <p v-if="doc && isDraft" class="certisign-placement-guide" :class="{ active: placementKind }" aria-live="polite">
+    <p v-if="doc && isDraft" class="filestead-sign-placement-guide" :class="{ active: placementKind }" aria-live="polite">
       <template v-if="!envelope?.signers.length">
         <strong>Schritt 1:</strong> Links zuerst einen Unterzeichner anlegen oder dich selbst hinzufügen.
       </template>
@@ -997,29 +997,29 @@ load()
       </template>
     </p>
 
-    <p v-if="error" class="certisign-error">{{ error }}</p>
-    <p v-if="saveNotice" class="certisign-save-notice" role="status" aria-live="polite">
+    <p v-if="error" class="filestead-sign-error">{{ error }}</p>
+    <p v-if="saveNotice" class="filestead-sign-save-notice" role="status" aria-live="polite">
       {{ saveNotice }}
     </p>
 
     <section
       v-if="envelope?.status === 'done' && completionProof"
-      id="certisign-completion"
-      class="certisign-completion"
-      aria-labelledby="certisign-completion-title"
+      id="filestead-sign-completion"
+      class="filestead-sign-completion"
+      aria-labelledby="filestead-sign-completion-title"
     >
-      <div class="certisign-completion-lead">
-        <span class="certisign-completion-seal" aria-hidden="true">✓</span>
+      <div class="filestead-sign-completion-lead">
+        <span class="filestead-sign-completion-seal" aria-hidden="true">✓</span>
         <div>
-          <p class="certisign-completion-kicker">Abschlussnachweis</p>
-          <h3 id="certisign-completion-title">Vollständig unterschrieben</h3>
+          <p class="filestead-sign-completion-kicker">Abschlussnachweis</p>
+          <h3 id="filestead-sign-completion-title">Vollständig unterschrieben</h3>
           <p>
             Abgeschlossen am {{ formatEvidenceTime(completionProof.completed_at) }}.
             Das unten angezeigte PDF ist die endgültige, sichtbar signierte Fassung.
           </p>
         </div>
       </div>
-      <dl class="certisign-proof-grid">
+      <dl class="filestead-sign-proof-grid">
         <div>
           <dt>Kryptografische Prüfung</dt>
           <dd :data-valid="completionProof.validation.valid">
@@ -1039,23 +1039,23 @@ load()
           <dd :data-valid="Boolean(completionProof.document.sha256_signed)">Hash bestätigt</dd>
         </div>
       </dl>
-      <p class="certisign-proof-note">
-        CertiSign bestätigt die technische Unversehrtheit und die Signaturen gegen die
+      <p class="filestead-sign-proof-note">
+        Filestead Sign bestätigt die technische Unversehrtheit und die Signaturen gegen die
         interne App-Zertifizierungsstelle. Dies ist keine qualifizierte elektronische
         Signatur und keine behördliche Identitätsprüfung.
       </p>
     </section>
 
-    <div v-if="envelope && envelope.status === 'out' && envelope.created_by" class="certisign-outbar">
-      <div v-if="ownSigningTask" class="certisign-own-signing-call">
+    <div v-if="envelope && envelope.status === 'out' && envelope.created_by" class="filestead-sign-outbar">
+      <div v-if="ownSigningTask" class="filestead-sign-own-signing-call">
         <div>
           <strong>Du bist jetzt an der Reihe</strong>
           <small>Der Vorgang ist versendet. Öffne jetzt direkt deine Signaturaufgabe.</small>
         </div>
         <button
-          id="certisign-sign-own"
+          id="filestead-sign-sign-own"
           type="button"
-          class="certisign-primary"
+          class="filestead-sign-primary"
           :disabled="busy"
           @click="openOwnSigningTask"
         >
@@ -1063,14 +1063,14 @@ load()
         </button>
       </div>
       <template v-if="actionableExternalLinks.length">
-        <div v-for="link in actionableExternalLinks" :key="link.signer_id" class="certisign-extlink">
+        <div v-for="link in actionableExternalLinks" :key="link.signer_id" class="filestead-sign-extlink">
           <div>
             <strong>{{ link.display_name }}</strong>
             <small>Die Einladung ist bereit.</small>
           </div>
-          <div class="certisign-extlink-actions">
+          <div class="filestead-sign-extlink-actions">
             <a
-              class="certisign-primary certisign-open-invitation"
+              class="filestead-sign-primary filestead-sign-open-invitation"
               :href="linkUrl(link)"
               target="_blank"
               rel="noopener noreferrer"
@@ -1092,12 +1092,12 @@ load()
           Link für {{ s.display_name }} erzeugen
         </button>
       </template>
-      <button type="button" class="certisign-x" :disabled="busy" @click="voidEnvelope">
+      <button type="button" class="filestead-sign-x" :disabled="busy" @click="voidEnvelope">
         Vorgang zurückziehen
       </button>
     </div>
 
-    <section v-if="envelope?.can_manage" class="certisign-retention-hold">
+    <section v-if="envelope?.can_manage" class="filestead-sign-retention-hold">
       <div>
         <strong>Aufbewahrungssperre</strong>
         <small v-if="envelope.retention_hold">
@@ -1108,7 +1108,7 @@ load()
         </small>
       </div>
       <button
-        id="certisign-retention-hold"
+        id="filestead-sign-retention-hold"
         type="button"
         :aria-pressed="Boolean(envelope.retention_hold)"
         :disabled="busy"
@@ -1118,30 +1118,30 @@ load()
       </button>
     </section>
 
-    <div v-if="envelope && !doc" class="certisign-upload">
+    <div v-if="envelope && !doc" class="filestead-sign-upload">
       <template v-if="isDraft">
         <p>Noch kein Dokument. PDF hochladen:</p>
-        <input id="certisign-upload-input" type="file" accept="application/pdf" :disabled="busy" @change="onUpload" />
+        <input id="filestead-sign-upload-input" type="file" accept="application/pdf" :disabled="busy" @change="onUpload" />
       </template>
       <p v-else>Kein Dokument vorhanden.</p>
     </div>
 
-    <div v-else-if="doc" class="certisign-editor">
-      <aside class="certisign-side">
+    <div v-else-if="doc" class="filestead-sign-editor">
+      <aside class="filestead-sign-side">
         <h4>Unterzeichner</h4>
-        <ul class="certisign-signerlist">
+        <ul class="filestead-sign-signerlist">
           <li v-for="s in envelope?.signers" :key="s.id">
-            <span class="certisign-dot" :style="{ background: signerColor(s.id) }"></span>
+            <span class="filestead-sign-dot" :style="{ background: signerColor(s.id) }"></span>
             {{ s.display_name }}
             <small v-if="s.type === 'nc_user' || s.email">
               {{ s.type === 'nc_user' ? s.nc_uid : s.email }}
             </small>
             <span v-if="!isDraft" class="cs-stamp cs-stamp-sm" :data-status="s.status">{{ signerStatusLabel(s.status) }}</span>
-            <small v-if="signerProof(s.id)" class="certisign-signer-evidence">
+            <small v-if="signerProof(s.id)" class="filestead-sign-signer-evidence">
               {{ formatEvidenceTime(signerProof(s.id)?.signed_at ?? null) }}
               · {{ appearanceLabel(signerProof(s.id)?.appearance ?? null) }}
             </small>
-            <small v-if="s.type === 'external' && s.delivery" class="certisign-delivery-state">
+            <small v-if="s.type === 'external' && s.delivery" class="filestead-sign-delivery-state">
               <template v-if="s.delivery.last_mail_status === 'sent'">
                 E-Mail versendet
               </template>
@@ -1156,7 +1156,7 @@ load()
             <button
               v-if="envelope?.can_manage && envelope.status === 'out' && s.id === actionableExternalSignerId"
               type="button"
-              class="certisign-reminder"
+              class="filestead-sign-reminder"
               :disabled="busy"
               @click="regenerateLink(s.id)"
             >
@@ -1165,18 +1165,18 @@ load()
             <button
               v-if="envelope?.can_manage && s.type === 'external' && s.status === 'signed'"
               type="button"
-              class="certisign-receipt-revoke"
+              class="filestead-sign-receipt-revoke"
               :disabled="busy"
               @click="revokeReceipt(s.id)"
             >
               Beleglink sperren
             </button>
-            <button v-if="isDraft" type="button" class="certisign-x" title="Entfernen" @click="removeSigner(s.id)">x</button>
+            <button v-if="isDraft" type="button" class="filestead-sign-x" title="Entfernen" @click="removeSigner(s.id)">x</button>
           </li>
         </ul>
-        <form v-if="isDraft" class="certisign-signerform" @submit.prevent="addSigner">
+        <form v-if="isDraft" class="filestead-sign-signerform" @submit.prevent="addSigner">
           <button
-            id="certisign-add-self"
+            id="filestead-sign-add-self"
             type="button"
             class="cs-btn-ink"
             :disabled="busy || envelope?.signers.some((s) => s.nc_uid === envelope?.created_by)"
@@ -1184,17 +1184,17 @@ load()
           >
             Mich selbst hinzufügen
           </button>
-          <span class="certisign-form-separator">oder andere Person</span>
+          <span class="filestead-sign-form-separator">oder andere Person</span>
           <input v-model="signerName" placeholder="Anzeigename" maxlength="200" />
           <select v-model="signerType" @change="signerRef = ''">
             <option value="nc_user">Nextcloud-Konto</option>
             <option value="external">Extern</option>
           </select>
-          <label for="certisign-signer-ref">
+          <label for="filestead-sign-signer-ref">
             {{ signerType === 'nc_user' ? 'Konto-ID' : 'E-Mail-Adresse' }}
           </label>
           <input
-            id="certisign-signer-ref"
+            id="filestead-sign-signer-ref"
             v-model="signerRef"
             :placeholder="signerType === 'nc_user' ? 'Konto-ID' : 'name@beispiel.de'"
             :type="signerType === 'external' ? 'email' : 'text'"
@@ -1202,11 +1202,11 @@ load()
           />
           <button type="submit" :disabled="busy || !canAddSigner">Hinzufügen</button>
         </form>
-        <p class="certisign-hint">
+        <p class="filestead-sign-hint">
           Felder platzieren: oben Person und Feldtyp wählen, dann auf die Seite klicken.
           Verschieben und Größe ändern direkt am Feld.
         </p>
-        <details v-if="isDraft" class="certisign-shortcuts">
+        <details v-if="isDraft" class="filestead-sign-shortcuts">
           <summary>Tastaturkürzel</summary>
           <dl>
             <div><dt><kbd>Strg</kbd> + <kbd>S</kbd></dt><dd>Speichern</dd></div>
@@ -1221,9 +1221,9 @@ load()
             <div><dt><kbd>Strg</kbd> + <kbd>0</kbd>/<kbd>+</kbd>/<kbd>-</kbd></dt><dd>Zoom</dd></div>
           </dl>
         </details>
-        <section v-if="isDraft" class="certisign-privacy-review">
+        <section v-if="isDraft" class="filestead-sign-privacy-review">
           <h4>Datenschutz-Check</h4>
-          <p class="certisign-hint">
+          <p class="filestead-sign-hint">
             Prüft manuell den vorhandenen PDF-Text auf strukturierte Kennungen.
             Der Check speichert keinen Dokumenttext und ersetzt keine Redaktion.
           </p>
@@ -1236,12 +1236,12 @@ load()
             {{ reviewBusy ? 'Prüfung läuft ...' : 'Jetzt prüfen' }}
           </button>
 
-          <div v-if="privacyReview" class="certisign-privacy-result">
+          <div v-if="privacyReview" class="filestead-sign-privacy-result">
             <p>
               <strong>{{ privacyReview.pages }}</strong> Seiten,
               <strong>{{ privacyReview.characters }}</strong> Textzeichen geprüft.
             </p>
-            <p v-if="privacyReview.extraction.pages_without_text" class="certisign-review-warning">
+            <p v-if="privacyReview.extraction.pages_without_text" class="filestead-sign-review-warning">
               {{ privacyReview.extraction.pages_without_text }} Seite(n) ohne Textschicht.
               Bildinhalte wurden nicht per OCR gelesen.
             </p>
@@ -1262,14 +1262,14 @@ load()
                 <li
                   v-for="candidate in privacyReview.review_candidates"
                   :key="`${candidate.page}-${candidate.start}-${candidate.end}-${candidate.type}`"
-                  class="certisign-review-warning"
+                  class="filestead-sign-review-warning"
                 >
                   Seite {{ candidate.page }}: {{ privacyTypeLabel(candidate.type) }}
                   ({{ candidate.reasons.map(reviewReasonLabel).join(', ') }})
                 </li>
               </ul>
             </template>
-            <p v-else class="certisign-review-ok">
+            <p v-else class="filestead-sign-review-ok">
               Keine prüfzifferngestützte OCR-Auffälligkeit gefunden.
             </p>
             <small>
@@ -1278,8 +1278,8 @@ load()
             </small>
           </div>
         </section>
-        <section v-if="completionProof" class="certisign-timeline" aria-labelledby="certisign-timeline-title">
-          <h4 id="certisign-timeline-title">Verlauf</h4>
+        <section v-if="completionProof" class="filestead-sign-timeline" aria-labelledby="filestead-sign-timeline-title">
+          <h4 id="filestead-sign-timeline-title">Verlauf</h4>
           <ol>
             <li v-for="(event, index) in completionProof.timeline" :key="`${event.action}-${event.at}-${index}`">
               <span>{{ timelineLabel(event.action) }}</span>
@@ -1291,11 +1291,11 @@ load()
 
       <div
         ref="viewerShell"
-        class="certisign-viewer"
+        class="filestead-sign-viewer"
         :data-zoom="scale"
         :class="{
-          'certisign-pan-enabled': !placementKind,
-          'certisign-panning': isPanning,
+          'filestead-sign-pan-enabled': !placementKind,
+          'filestead-sign-panning': isPanning,
         }"
         @pointerdown="startDocumentPan"
         @pointermove="moveDocumentPan"
@@ -1320,7 +1320,7 @@ load()
         >
           <template #custom="{ object }">
             <div
-              class="certisign-field"
+              class="filestead-sign-field"
               :style="{ background: signerColor((object as any).signerId) + '59', borderColor: signerColor((object as any).signerId) }"
             >
               <span>{{ object.label }}</span>

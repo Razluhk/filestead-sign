@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // The "Tippen" tab: name, handwriting face, and a preview in the real
 // proportions of the signature field this signer is about to fill. The
-// preview mirrors backend/certisign/core/signature_render.py - same faces,
+// preview mirrors backend/filestead_sign/core/signature_render.py - same faces,
 // same one-line-never-wraps rule, same hairline and meta line - so what is
 // shown here is what the PDF gets.
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
@@ -40,7 +40,7 @@ const aspect = computed(() => `${props.fieldWidth} / ${props.fieldHeight}`)
 // same threshold as MIN_BLOCK_HEIGHT_PT in the renderer.
 const showMeta = computed(() => Boolean(props.caption) && props.fieldHeight >= 24)
 
-const metaLine = computed(() => `${props.caption} · CertiSign`)
+const metaLine = computed(() => `${props.caption} · Filestead Sign`)
 
 async function refit() {
   const zone = zoneEl.value
@@ -140,6 +140,6 @@ onBeforeUnmount(() => {
         }"
       >{{ trimmed }}</span>
     </div>
-    <p class="certisign-hint">Maßstabsgetreu zum gesetzten Feld.</p>
+    <p class="filestead-sign-hint">Maßstabsgetreu zum gesetzten Feld.</p>
   </div>
 </template>

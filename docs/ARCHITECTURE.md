@@ -2,7 +2,7 @@
 
 ## System overview
 
-CertiSign is a Nextcloud ExApp (AppAPI): a self-contained container that
+Filestead Sign is a Nextcloud ExApp (AppAPI): a self-contained container that
 talks to Nextcloud only through the narrow AppAPI surface. Nothing runs
 inside the Nextcloud PHP process, and nothing is downloaded at runtime -
 the two properties that make LibreSign fragile in customized instances.
@@ -11,9 +11,9 @@ the two properties that make LibreSign fragile in customized instances.
 Browser (NC user)          Browser (external signer)
       |                          |
       v                          | bearer URL, no NC account
-Nextcloud ---- AppAPI proxy /apps/app_api/proxy/certisign/... ----+
+Nextcloud ---- AppAPI proxy /apps/app_api/proxy/filestead_sign/... ----+
   | embedded page                                                 |
-  | (top menu)              +---------- certisign container ------v----+
+  | (top menu)              +---------- filestead_sign container ------v----+
   |                         |  FastAPI (nc_py_api)                     |
   +--- files, users, -------|   /api/v1/*   USER routes (SPA)          |
        notifications        |   /s/<token>* PUBLIC routes (external)   |
@@ -29,16 +29,16 @@ Nextcloud ---- AppAPI proxy /apps/app_api/proxy/certisign/... ----+
 - `backend/main.py` - ExApp entry: AppAPI handlers (heartbeat/init/enabled),
   static mounts for the built SPA, the standalone public page, DB migration
   on startup.
-- `backend/certisign/core/` - NC-agnostic signing domain (decision D8, no
+- `backend/filestead_sign/core/` - NC-agnostic signing domain (decision D8, no
   nc_py_api imports): `ca.py` self-generates the app CA + signing cert on
   first use; `signing.py` stamps field appearances and applies PAdES
   signatures via pyHanko; `validate_document` checks any PDF against the CA;
   `privacy_review.py` extracts only existing PDF text and validates the
   span-only response from the private DSGVO helper.
-- `backend/certisign/db/` - SQLite layer: `PRAGMA user_version` migrations,
+- `backend/filestead_sign/db/` - SQLite layer: `PRAGMA user_version` migrations,
   one module per aggregate (envelopes, documents, signers, fields,
   signatures) with an append-only `audit_event` trail.
-- `backend/certisign/api/` - REST v1 for the SPA (USER auth via AppAPI) and
+- `backend/filestead_sign/api/` - REST v1 for the SPA (USER auth via AppAPI) and
   `public.py` for token-authenticated external signers (rate-limited).
 - `frontend/` - Vue 3 SPA (list/editor/sign views) built by Vite as an ESM
   bundle plus a hashed classic loader (see INTEGRATION.md for why).
@@ -54,7 +54,7 @@ Nextcloud ---- AppAPI proxy /apps/app_api/proxy/certisign/... ----+
 3. Backend downloads the document's current state from the OWNER's files
    (`NextcloudApp().set_user(owner)` - signers need no share) and verifies
    its SHA-256 against the recorded hash. The files are editable outside
-   CertiSign; a swapped document must not inherit the signatures the
+   Filestead Sign; a swapped document must not inherit the signatures the
    database attributes to the previous signers. Mismatch -> 409.
 4. `sign_for_signer` opens ONE incremental update: all of the signer's
    visual stamps (date, text, initials, checkbox, extra signature fields)
@@ -66,7 +66,7 @@ Nextcloud ---- AppAPI proxy /apps/app_api/proxy/certisign/... ----+
    uncommitted file. The evidence row always records time, appearance, and app
    certificate fingerprint. Client IP and a User-Agent truncated to 512
    characters are recorded only when
-   `CERTISIGN_CAPTURE_CLIENT_EVIDENCE=1`; both are null by default.
+   `FILESTEAD_SIGN_CAPTURE_CLIENT_EVIDENCE=1`; both are null by default.
    An audit event is appended, then the next signer is notified or the
    envelope completes.
 6. A successful public sign revokes that signer's bearer token. Decline and
@@ -83,7 +83,7 @@ only when the signing pass begins.
 
 Manual invitation rotation is limited to the current notified task while it
 is not claimed for signing. Later signers receive a fresh link when their turn
-starts, so CertiSign never mails them an earlier reminder that the turn change
+starts, so Filestead Sign never mails them an earlier reminder that the turn change
 would immediately revoke. A signing pass already in progress likewise wins
 over a racing reminder.
 
@@ -106,9 +106,9 @@ External signer browser ---- AppAPI proxy ---- /s/<token> routes
   | transient stroke data stays    |               +-- no-referrer
   | in browser memory               |               +-- no-index
   v                                v
-Current PDF bytes ------------ certisign signing pass
+Current PDF bytes ------------ filestead_sign signing pass
                                 | optional IP + UA (max 512 chars) only when
-                                | CERTISIGN_CAPTURE_CLIENT_EVIDENCE=1
+                                | FILESTEAD_SIGN_CAPTURE_CLIENT_EVIDENCE=1
                                 v
 Owner's Nextcloud files <---- immutable signed PDF rounds
                                 |
@@ -128,16 +128,16 @@ and indexing exposure; they cannot erase upstream logs.
 
 ```text
 Draft owner clicks "Datenschutz-Check"
-  -> CertiSign verifies owner, draft state, and original PDF hash
+  -> Filestead Sign verifies owner, draft state, and original PDF hash
   -> pypdf extracts the existing text layer in memory
   -> page texts cross only the private container network
   -> dsvgo-helper returns page/type/start/end/count/reason
-  -> CertiSign validates an exact schema and rejects extra fields
+  -> Filestead Sign validates an exact schema and rejects extra fields
   -> browser receives spans and counts, never source or normalized values
 ```
 
 The helper is a separate internal container and has no published host port.
-Neither side persists page text or review results. CertiSign does not run OCR:
+Neither side persists page text or review results. Filestead Sign does not run OCR:
 image-only pages are explicitly reported as incomplete. The check is
 owner-triggered and draft-only, has bounded page/text/response sizes, sends
 `no-store`, and fails independently with 503. Uploading and signing continue
@@ -192,7 +192,7 @@ zero-origin `MediaBox`, matching `CropBox`, and no effective `/Rotate`.
 ```
 /app/backend/         root-owned installed package + entry point
 /app/frontend/dist/   root-owned built SPA (hashed bundle + loader + worker)
-/data/certisign.db    SQLite (WAL), private app-user storage
+/data/filestead_sign.db    SQLite (WAL), private app-user storage
 /data/ca/             app CA: ca.pem, ca_key.pem, signer.p12, passphrase
 ```
 

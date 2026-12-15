@@ -9,7 +9,7 @@ import urllib.error
 import pytest
 from fpdf import FPDF
 
-from certisign.core import privacy_review
+from filestead_sign.core import privacy_review
 
 
 def make_pdf(*pages: str) -> bytes:

@@ -32,7 +32,7 @@ from fontTools.ttLib import TTFont
 
 REPO = Path(__file__).resolve().parent.parent
 NODE_MODULES = REPO / "frontend" / "node_modules" / "@fontsource"
-OUT_DIR = REPO / "backend" / "certisign" / "fonts"
+OUT_DIR = REPO / "backend" / "filestead_sign" / "fonts"
 
 # family -> (npm package, weight, output stem). The weight must match the
 # one the frontend preview imports in main.ts, otherwise the preview and

@@ -18,8 +18,8 @@ from fpdf.enums import TextMode
 from PIL import Image, ImageChops, ImageDraw, ImageFont
 from pypdf import PdfReader, PdfWriter
 
-from certisign.core import ca
-from certisign.core.signing import FieldBox, sign_for_signer, validate_document
+from filestead_sign.core import ca
+from filestead_sign.core.signing import FieldBox, sign_for_signer, validate_document
 
 RENDER_SCALE = 2
 OCR_TEXT = (
@@ -249,7 +249,7 @@ def test_pdfium_rendering_changes_only_inside_signature_rectangle(
         original,
         field,
         signing_material,
-        field_name=f"CertiSign_visual_{profile}",
+        field_name=f"FilesteadSign_visual_{profile}",
     )
     _assert_visual_change_is_confined_to_field(original, signed, field)
 
@@ -337,7 +337,7 @@ def test_searchable_scan_preserves_ocr_image_stream_and_rendering(signing_materi
         original,
         field,
         signing_material,
-        field_name="CertiSign_searchable_scan",
+        field_name="FilesteadSign_searchable_scan",
     )
 
     assert _normalized_pypdf_text(signed) == original_text

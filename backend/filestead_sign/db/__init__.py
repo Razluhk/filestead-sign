@@ -189,7 +189,7 @@ MIGRATIONS: list[list[str]] = [
     # the evidence: it is what the signer saw and approved, and it is what a
     # re-render of the same appearance would need. NULL for drawn/uploaded
     # signatures and for rows written before this version. No CHECK - the
-    # valid set lives in certisign.core.signature_render and is enforced at
+    # valid set lives in filestead_sign.core.signature_render and is enforced at
     # the API boundary, and SQLite cannot alter a CHECK later.
     [
         "ALTER TABLE signature ADD COLUMN typed_style TEXT",

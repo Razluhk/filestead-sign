@@ -1,10 +1,10 @@
 import sqlite3
 
-from certisign import db
-from certisign.db import documents as doc_db
-from certisign.db import envelopes as env_db
-from certisign.db import fields as field_db
-from certisign.db import signers as signer_db
+from filestead_sign import db
+from filestead_sign.db import documents as doc_db
+from filestead_sign.db import envelopes as env_db
+from filestead_sign.db import fields as field_db
+from filestead_sign.db import signers as signer_db
 
 
 def fresh() -> tuple[sqlite3.Connection, int]:
@@ -18,7 +18,7 @@ def make_document(conn: sqlite3.Connection, envelope_id: int) -> dict:
     return doc_db.create_document(
         conn,
         envelope_id,
-        "CertiSign/envelope-1/contract.pdf",
+        "FilesteadSign/envelope-1/contract.pdf",
         "ab" * 32,
         2,
         [[595.28, 841.89], [595.28, 841.89]],

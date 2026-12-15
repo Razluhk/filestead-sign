@@ -1,8 +1,8 @@
-"""REST API v1 for the CertiSign SPA (served through the AppAPI proxy).
+"""REST API v1 for the Filestead Sign SPA (served through the AppAPI proxy).
 
 Mutations are only allowed while the envelope is in status 'draft'.
 Field coordinates arrive already converted to PDF points, origin
-bottom-left, 0-based page index (see certisign/db/fields.py).
+bottom-left, 0-based page index (see filestead_sign/db/fields.py).
 """
 
 from __future__ import annotations
@@ -29,20 +29,20 @@ from nc_py_api.ex_app import nc_app
 from pydantic import BaseModel, Field, field_validator, model_validator
 from pypdf import PdfReader
 
-from certisign import db
-from certisign import delivery
-from certisign.core import ca as core_ca
-from certisign.core import privacy_review as core_privacy_review
-from certisign.core import retention as core_retention
-from certisign.core import signature_render as core_signature_render
-from certisign.core import signing as core_signing
-from certisign.db import documents as doc_db
-from certisign.db import envelopes as env_db
-from certisign.db import fields as field_db
-from certisign.db import privacy as privacy_db
-from certisign.db import retention as retention_db
-from certisign.db import signatures as sig_db
-from certisign.db import signers as signer_db
+from filestead_sign import db
+from filestead_sign import delivery
+from filestead_sign.core import ca as core_ca
+from filestead_sign.core import privacy_review as core_privacy_review
+from filestead_sign.core import retention as core_retention
+from filestead_sign.core import signature_render as core_signature_render
+from filestead_sign.core import signing as core_signing
+from filestead_sign.db import documents as doc_db
+from filestead_sign.db import envelopes as env_db
+from filestead_sign.db import fields as field_db
+from filestead_sign.db import privacy as privacy_db
+from filestead_sign.db import retention as retention_db
+from filestead_sign.db import signatures as sig_db
+from filestead_sign.db import signers as signer_db
 
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/api/v1")
@@ -76,7 +76,7 @@ def _owner_files(envelope: dict[str, Any]) -> NextcloudApp:
     return nc
 
 
-TRUST_FORWARDED_FOR = os.environ.get("CERTISIGN_TRUST_FORWARDED_FOR", "0") in (
+TRUST_FORWARDED_FOR = os.environ.get("FILESTEAD_SIGN_TRUST_FORWARDED_FOR", "0") in (
     "1",
     "true",
     "yes",
@@ -89,7 +89,7 @@ def _client_ip(request: Request) -> str | None:
     X-Forwarded-For is client-controlled and only trustworthy behind a proxy
     that overwrites it. We therefore DEFAULT to the direct peer address so a
     client cannot forge the IP recorded in the signature history; set
-    CERTISIGN_TRUST_FORWARDED_FOR=1 only when a trusted proxy (e.g. the
+    FILESTEAD_SIGN_TRUST_FORWARDED_FOR=1 only when a trusted proxy (e.g. the
     Nextcloud front end configured with trusted_proxies) guarantees the
     header. The deployment's proxy topology should be documented (INSTALL.md).
     """
@@ -101,7 +101,7 @@ def _client_ip(request: Request) -> str | None:
 
 
 def _capture_client_evidence() -> bool:
-    return os.environ.get("CERTISIGN_CAPTURE_CLIENT_EVIDENCE", "0").lower() in (
+    return os.environ.get("FILESTEAD_SIGN_CAPTURE_CLIENT_EVIDENCE", "0").lower() in (
         "1",
         "true",
         "yes",
@@ -184,7 +184,7 @@ def issue_external_link(
     return {
         "signer_id": signer["id"],
         "display_name": signer["display_name"],
-        "path": f"/index.php/apps/app_api/proxy/certisign/s/{token}",
+        "path": f"/index.php/apps/app_api/proxy/filestead_sign/s/{token}",
         "expires_at": expires_at,
     }
 
@@ -201,7 +201,7 @@ def issue_completion_link(conn: sqlite3.Connection, signer: dict[str, Any]) -> d
     return {
         "signer_id": signer["id"],
         "display_name": signer["display_name"],
-        "path": f"/index.php/apps/app_api/proxy/certisign/s/receipt/{token}",
+        "path": f"/index.php/apps/app_api/proxy/filestead_sign/s/receipt/{token}",
         "expires_at": expires_at,
     }
 
@@ -520,7 +520,7 @@ def export_envelope(
             "Cache-Control": "no-store",
             "Pragma": "no-cache",
             "Content-Disposition": (
-                f'attachment; filename="certisign-envelope-{envelope_id}-export.json"'
+                f'attachment; filename="filestead-sign-envelope-{envelope_id}-export.json"'
             ),
         },
     )
@@ -679,7 +679,7 @@ def upload_document(
 
     sha256 = hashlib.sha256(data).hexdigest()
     safe_name = _safe_upload_name(file.filename)
-    remote_dir = f"CertiSign/envelope-{envelope_id}"
+    remote_dir = f"FilesteadSign/envelope-{envelope_id}"
     remote_path = f"{remote_dir}/{safe_name}"
     upload_lock = _ENVELOPE_MUTATION_LOCKS[
         envelope_id % len(_ENVELOPE_MUTATION_LOCKS)
@@ -913,7 +913,7 @@ def validate_pdf(
     conn: sqlite3.Connection = Depends(get_db),
     nc: NextcloudApp = Depends(nc_app),
 ):
-    """Validate any uploaded PDF against the CertiSign app CA."""
+    """Validate any uploaded PDF against the Filestead Sign app CA."""
     data = file.file.read(MAX_PDF_BYTES + 1)
     if len(data) > MAX_PDF_BYTES:
         raise HTTPException(status_code=413, detail="PDF larger than 50 MB")
@@ -1008,7 +1008,7 @@ def send_envelope(
         _notify(
             first["nc_uid"],
             "Unterschrift angefragt",
-            f"'{envelope['title']}' wartet auf deine Unterschrift in CertiSign.",
+            f"'{envelope['title']}' wartet auf deine Unterschrift in Filestead Sign.",
         )
     elif first["type"] == "external":
         first_link = next(link for link in external_links if link["signer_id"] == first["id"])
@@ -1211,7 +1211,7 @@ def sign(
 def verify_document_state(
     document: dict[str, Any], pdf_bytes: bytes, *, original: bool = False
 ) -> str:
-    """Guard against the file changing behind CertiSign's back.
+    """Guard against the file changing behind Filestead Sign's back.
 
     The PDFs live in the owner's Nextcloud files, where they can be
     replaced or edited outside this app. Signing whatever happens to be
@@ -1231,7 +1231,7 @@ def verify_document_state(
     if actual != expected:
         raise HTTPException(
             status_code=409,
-            detail="document changed outside CertiSign since it was last recorded",
+            detail="document changed outside Filestead Sign since it was last recorded",
         )
     return actual
 
@@ -1311,14 +1311,14 @@ def execute_signing(
             pdf_bytes,
             my_fields,
             signer_name=signer["display_name"],
-            field_name=f"CertiSign_e{envelope['id']}_s{signer['id']}",
+            field_name=f"FilesteadSign_e{envelope['id']}_s{signer['id']}",
             p12_path=p12_path,
             passphrase=passphrase,
             image_png=image_png,
             typed_text=payload.typed_name,
             typed_style=payload.typed_style,
             timezone_name=payload.timezone,
-            reason=f"Signed via CertiSign by {signer['display_name']}",
+            reason=f"Signed via Filestead Sign by {signer['display_name']}",
         )
 
         # Immutable per-round path: never overwrite the last CONFIRMED
@@ -1336,7 +1336,7 @@ def execute_signing(
         )
         stem = PurePosixPath(document["original_path"]).stem
         signed_path = (
-            f"CertiSign/envelope-{envelope['id']}/"
+            f"FilesteadSign/envelope-{envelope['id']}/"
             f"{stem}.signed.{round_no}.{claim_token[:12]}.pdf"
         )
         uploaded_path = signed_path
@@ -1454,7 +1454,7 @@ def execute_signing(
         _notify(
             next_signer["nc_uid"],
             "Unterschrift angefragt",
-            f"'{envelope['title']}' wartet auf deine Unterschrift in CertiSign.",
+            f"'{envelope['title']}' wartet auf deine Unterschrift in Filestead Sign.",
         )
     elif next_external_link is not None:
         _record_external_mail(

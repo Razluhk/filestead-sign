@@ -1,4 +1,4 @@
-"""Small ASGI middleware used by the CertiSign application."""
+"""Small ASGI middleware used by the Filestead Sign application."""
 
 from __future__ import annotations
 

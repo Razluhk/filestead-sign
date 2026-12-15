@@ -19,13 +19,13 @@ from cryptography.x509.oid import ObjectIdentifier
 from fastapi import HTTPException
 from fpdf import FPDF
 
-from certisign import db
-from certisign.api import execute_decline, verify_document_state
-from certisign.core import ca
-from certisign.core.signing import FieldBox, sign_for_signer, validate_document
-from certisign.db import documents as doc_db
-from certisign.db import envelopes as env_db
-from certisign.db import signers as signer_db
+from filestead_sign import db
+from filestead_sign.api import execute_decline, verify_document_state
+from filestead_sign.core import ca
+from filestead_sign.core.signing import FieldBox, sign_for_signer, validate_document
+from filestead_sign.db import documents as doc_db
+from filestead_sign.db import envelopes as env_db
+from filestead_sign.db import signers as signer_db
 
 
 def envelope_with_two_signers() -> tuple[sqlite3.Connection, dict, dict, dict]:
@@ -265,7 +265,7 @@ def test_incomplete_ca_material_fails_closed_without_replacing_trust_root(tmp_pa
     original_p12 = (ca_dir / "signer.p12").read_bytes()
     (ca_dir / "ca.pem").unlink()
 
-    with pytest.raises(RuntimeError, match="incomplete CertiSign CA material"):
+    with pytest.raises(RuntimeError, match="incomplete Filestead Sign CA material"):
         ca.ensure_signing_material(ca_dir)
 
     assert (ca_dir / "signer.p12").read_bytes() == original_p12
@@ -281,7 +281,7 @@ def test_damaged_ca_material_fails_closed_without_regeneration(tmp_path, damaged
     original = {name: (ca_dir / name).read_bytes() for name in ca._MATERIAL_NAMES}
     (ca_dir / damaged_name).write_bytes(b"damaged")
 
-    with pytest.raises(RuntimeError, match="invalid CertiSign CA material"):
+    with pytest.raises(RuntimeError, match="invalid Filestead Sign CA material"):
         ca.ensure_signing_material(ca_dir)
 
     for name in ca._MATERIAL_NAMES:
@@ -297,7 +297,7 @@ def test_mismatched_complete_ca_material_fails_closed(tmp_path):
     original_signer = (first / "signer.p12").read_bytes()
     (first / "ca.pem").write_bytes((second / "ca.pem").read_bytes())
 
-    with pytest.raises(RuntimeError, match="invalid CertiSign CA material"):
+    with pytest.raises(RuntimeError, match="invalid Filestead Sign CA material"):
         ca.ensure_signing_material(first)
 
     assert (first / "signer.p12").read_bytes() == original_signer
@@ -424,7 +424,7 @@ def test_invalid_certificate_profiles_fail_closed_without_regeneration(tmp_path,
     _write_material_with_invalid_profile(ca_dir, passphrase, profile)
     malformed = {name: (ca_dir / name).read_bytes() for name in ca._MATERIAL_NAMES}
 
-    with pytest.raises(RuntimeError, match="invalid CertiSign CA material"):
+    with pytest.raises(RuntimeError, match="invalid Filestead Sign CA material"):
         ca.ensure_signing_material(ca_dir)
 
     for name in ca._MATERIAL_NAMES:
@@ -489,7 +489,7 @@ def test_expired_signer_is_atomically_renewed_under_the_existing_ca(
         bytes(pdf.output()),
         [FieldBox(page=0, x=72, y=520, w=180, h=60, kind="signature")],
         signer_name="Regression Test",
-        field_name="CertiSign_renewed",
+        field_name="FilesteadSign_renewed",
         p12_path=renewed_path,
         passphrase=renewed_passphrase,
         typed_text="Regression Test",

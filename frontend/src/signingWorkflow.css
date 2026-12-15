@@ -1,7 +1,7 @@
 .cs-fieldbtn.active,
 .cs-fieldbtn[aria-pressed='true'],
-.certisign-toolbar button.active,
-.certisign-toolbar button[aria-pressed='true'] {
+.filestead-sign-toolbar button.active,
+.filestead-sign-toolbar button[aria-pressed='true'] {
   color: #fff4df;
   background: var(--cs-seal);
   border-color: var(--cs-seal-bright, var(--cs-seal-deep));
@@ -9,12 +9,12 @@
 }
 
 .cs-fieldbtn:disabled,
-.certisign-toolbar button:disabled {
+.filestead-sign-toolbar button:disabled {
   opacity: 0.38;
   cursor: not-allowed;
 }
 
-.certisign-assignee-label {
+.filestead-sign-assignee-label {
   font-family: var(--cs-mono);
   font-size: 0.58rem;
   letter-spacing: 0.12em;
@@ -22,7 +22,7 @@
   color: var(--cs-on-desk-soft, var(--cs-ink-faint));
 }
 
-.certisign-placement-guide {
+.filestead-sign-placement-guide {
   margin: 0;
   padding: 0.75rem 0.9rem;
   font-family: var(--cs-mono);
@@ -35,17 +35,17 @@
   border-radius: var(--cs-radius);
 }
 
-.certisign-placement-guide.active {
+.filestead-sign-placement-guide.active {
   color: #fff4df;
   background: rgba(142, 47, 57, 0.24);
   border-left-color: var(--cs-seal-bright, var(--cs-seal));
 }
 
-.certisign-placement-guide strong {
+.filestead-sign-placement-guide strong {
   color: inherit;
 }
 
-.certisign-save-notice {
+.filestead-sign-save-notice {
   margin: 0;
   padding: 0.65rem 0.9rem;
   font-family: var(--cs-mono);
@@ -56,7 +56,7 @@
   border-radius: var(--cs-radius);
 }
 
-.certisign-toolbar-link {
+.filestead-sign-toolbar-link {
   display: inline-flex;
   align-items: center;
   min-height: 2rem;
@@ -69,20 +69,20 @@
   border-radius: var(--cs-radius);
 }
 
-.certisign-toolbar-link:hover,
-.certisign-toolbar-link:focus-visible {
+.filestead-sign-toolbar-link:hover,
+.filestead-sign-toolbar-link:focus-visible {
   color: var(--cs-on-desk, #fff4df);
   background: rgba(255, 240, 210, 0.06);
   border-color: var(--cs-on-desk-faint, rgba(255, 255, 255, 0.35));
 }
 
-.certisign-row:focus-visible {
+.filestead-sign-row:focus-visible {
   outline: 2px solid var(--cs-gold, #c9a24d);
   outline-offset: -2px;
 }
 
-.certisign-app .certisign-row:hover,
-.certisign-app .certisign-row:focus-visible {
+.filestead-sign-app .filestead-sign-row:hover,
+.filestead-sign-app .filestead-sign-row:focus-visible {
   background: #2d2925 linear-gradient(90deg, #4b3032 0%, #2d2925 72%, #25221f 100%);
   box-shadow:
     inset 4px 0 0 var(--cs-seal-bright, #bd5963),
@@ -90,51 +90,51 @@
     inset 0 -1px 0 rgba(255, 244, 223, 0.08);
 }
 
-.certisign-app .certisign-row:hover > td,
-.certisign-app .certisign-row:focus-visible > td,
-.certisign-app .certisign-row:hover > td:nth-child(2),
-.certisign-app .certisign-row:focus-visible > td:nth-child(2) {
+.filestead-sign-app .filestead-sign-row:hover > td,
+.filestead-sign-app .filestead-sign-row:focus-visible > td,
+.filestead-sign-app .filestead-sign-row:hover > td:nth-child(2),
+.filestead-sign-app .filestead-sign-row:focus-visible > td:nth-child(2) {
   color: #fff4df;
 }
 
-.certisign-app .certisign-row:hover .cs-stamp,
-.certisign-app .certisign-row:focus-visible .cs-stamp {
+.filestead-sign-app .filestead-sign-row:hover .cs-stamp,
+.filestead-sign-app .filestead-sign-row:focus-visible .cs-stamp {
   --stamp: #f0ca72;
   background: rgba(240, 202, 114, 0.12);
   box-shadow: inset 0 0 0 1px rgba(240, 202, 114, 0.22);
 }
 
-.certisign-shortcuts {
+.filestead-sign-shortcuts {
   margin-top: 0.8rem;
   font-family: var(--cs-mono);
   font-size: 0.7rem;
   color: var(--cs-ink-soft);
 }
 
-.certisign-shortcuts summary {
+.filestead-sign-shortcuts summary {
   cursor: pointer;
   color: var(--cs-ink);
 }
 
-.certisign-shortcuts dl {
+.filestead-sign-shortcuts dl {
   display: grid;
   gap: 0.4rem;
   margin: 0.65rem 0 0;
 }
 
-.certisign-shortcuts dl div {
+.filestead-sign-shortcuts dl div {
   display: grid;
   grid-template-columns: minmax(8.5rem, auto) 1fr;
   gap: 0.6rem;
   align-items: center;
 }
 
-.certisign-shortcuts dt,
-.certisign-shortcuts dd {
+.filestead-sign-shortcuts dt,
+.filestead-sign-shortcuts dd {
   margin: 0;
 }
 
-.certisign-shortcuts kbd {
+.filestead-sign-shortcuts kbd {
   display: inline-block;
   min-width: 1.45rem;
   padding: 0.08rem 0.28rem;
@@ -146,24 +146,24 @@
   border-radius: 3px;
 }
 
-.certisign-viewer.certisign-pan-enabled .pdf-elements-root,
-.certisign-viewer.certisign-pan-enabled .overlay {
+.filestead-sign-viewer.filestead-sign-pan-enabled .pdf-elements-root,
+.filestead-sign-viewer.filestead-sign-pan-enabled .overlay {
   cursor: grab;
 }
 
-.certisign-viewer.certisign-pan-enabled .draggable-element,
-.certisign-viewer.certisign-pan-enabled .draggable-element * {
+.filestead-sign-viewer.filestead-sign-pan-enabled .draggable-element,
+.filestead-sign-viewer.filestead-sign-pan-enabled .draggable-element * {
   cursor: move;
 }
 
-.certisign-viewer.certisign-panning,
-.certisign-viewer.certisign-panning .pdf-elements-root,
-.certisign-viewer.certisign-panning .overlay {
+.filestead-sign-viewer.filestead-sign-panning,
+.filestead-sign-viewer.filestead-sign-panning .pdf-elements-root,
+.filestead-sign-viewer.filestead-sign-panning .overlay {
   cursor: grabbing;
   user-select: none;
 }
 
-.certisign-form-separator {
+.filestead-sign-form-separator {
   display: flex;
   align-items: center;
   gap: 0.6rem;
@@ -175,19 +175,19 @@
   color: var(--cs-ink-faint);
 }
 
-.certisign-form-separator::before,
-.certisign-form-separator::after {
+.filestead-sign-form-separator::before,
+.filestead-sign-form-separator::after {
   content: '';
   height: 1px;
   flex: 1;
   background: var(--cs-line);
 }
 
-.certisign-self-signer {
+.filestead-sign-self-signer {
   width: 100%;
 }
 
-.certisign-completion {
+.filestead-sign-completion {
   display: grid;
   gap: 1rem;
   padding: clamp(1rem, 2vw, 1.5rem);
@@ -201,27 +201,27 @@
   box-shadow: var(--cs-lift);
 }
 
-.certisign-completion-lead {
+.filestead-sign-completion-lead {
   display: flex;
   gap: 1rem;
   align-items: center;
 }
 
-.certisign-completion-lead h3,
-.certisign-completion-lead p {
+.filestead-sign-completion-lead h3,
+.filestead-sign-completion-lead p {
   margin: 0;
 }
 
-.certisign-completion-lead h3 {
+.filestead-sign-completion-lead h3 {
   font-size: clamp(1.25rem, 2vw, 1.7rem);
 }
 
-.certisign-completion-lead p:last-child {
+.filestead-sign-completion-lead p:last-child {
   margin-top: 0.35rem;
   color: var(--cs-ink-soft);
 }
 
-.certisign-completion-kicker {
+.filestead-sign-completion-kicker {
   font-family: var(--cs-mono);
   font-size: 0.62rem;
   font-weight: 700;
@@ -230,7 +230,7 @@
   color: var(--cs-success, #245c46);
 }
 
-.certisign-completion-seal {
+.filestead-sign-completion-seal {
   display: grid;
   width: 3.5rem;
   height: 3.5rem;
@@ -244,21 +244,21 @@
   box-shadow: 0 0 0 2px var(--cs-success, #245c46);
 }
 
-.certisign-proof-grid {
+.filestead-sign-proof-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.7rem;
   margin: 0;
 }
 
-.certisign-proof-grid > div {
+.filestead-sign-proof-grid > div {
   min-width: 0;
   padding: 0.75rem;
   background: var(--cs-paper-sunk);
   border: 1px solid var(--cs-line);
 }
 
-.certisign-proof-grid dt {
+.filestead-sign-proof-grid dt {
   font-family: var(--cs-mono);
   font-size: 0.58rem;
   letter-spacing: 0.12em;
@@ -266,22 +266,22 @@
   color: var(--cs-ink-faint);
 }
 
-.certisign-proof-grid dd {
+.filestead-sign-proof-grid dd {
   margin: 0.35rem 0 0;
   font-size: 0.88rem;
   font-weight: 700;
   overflow-wrap: anywhere;
 }
 
-.certisign-proof-grid dd[data-valid='true'] {
+.filestead-sign-proof-grid dd[data-valid='true'] {
   color: var(--cs-success, #245c46);
 }
 
-.certisign-proof-grid dd[data-valid='false'] {
+.filestead-sign-proof-grid dd[data-valid='false'] {
   color: var(--cs-seal, #8e2f39);
 }
 
-.certisign-proof-note {
+.filestead-sign-proof-note {
   margin: 0;
   font-family: var(--cs-mono);
   font-size: 0.68rem;
@@ -289,12 +289,12 @@
   color: var(--cs-ink-faint);
 }
 
-.certisign-signerlist .certisign-signer-evidence {
+.filestead-sign-signerlist .filestead-sign-signer-evidence {
   flex-basis: 100%;
   color: var(--cs-ink-soft);
 }
 
-.certisign-signerlist .certisign-receipt-revoke {
+.filestead-sign-signerlist .filestead-sign-receipt-revoke {
   order: 5;
   margin-left: 0;
   padding: 0.2rem 0.35rem;
@@ -305,26 +305,26 @@
   border-color: currentColor;
 }
 
-.certisign-timeline {
+.filestead-sign-timeline {
   margin-top: 1.2rem;
   padding-top: 1rem;
   border-top: 1px solid var(--cs-line);
 }
 
-.certisign-timeline ol {
+.filestead-sign-timeline ol {
   display: grid;
   gap: 0.75rem;
   margin: 0;
   padding: 0 0 0 1.1rem;
 }
 
-.certisign-timeline li {
+.filestead-sign-timeline li {
   padding-left: 0.25rem;
   color: var(--cs-ink);
   font-size: 0.78rem;
 }
 
-.certisign-timeline time {
+.filestead-sign-timeline time {
   display: block;
   margin-top: 0.12rem;
   font-family: var(--cs-mono);
@@ -333,22 +333,22 @@
 }
 
 @media (max-width: 900px) {
-  .certisign-proof-grid {
+  .filestead-sign-proof-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 560px) {
-  .certisign-completion-lead {
+  .filestead-sign-completion-lead {
     align-items: flex-start;
   }
 
-  .certisign-proof-grid {
+  .filestead-sign-proof-grid {
     grid-template-columns: 1fr;
   }
 }
 
-.certisign-consent {
+.filestead-sign-consent {
   display: grid;
   grid-template-columns: auto 1fr;
   gap: 0.65rem;
@@ -365,7 +365,7 @@
   cursor: pointer;
 }
 
-.certisign-verification {
+.filestead-sign-verification {
   width: min(560px, calc(100% - 32px));
   margin: 32px auto;
   padding: 24px;
@@ -375,7 +375,7 @@
   box-shadow: var(--cs-lift, 0 12px 35px rgb(0 0 0 / 28%));
 }
 
-.certisign-verification form {
+.filestead-sign-verification form {
   display: grid;
   grid-template-columns: minmax(150px, 1fr) auto;
   gap: 10px;
@@ -383,45 +383,45 @@
   margin-top: 18px;
 }
 
-.certisign-verification form label {
+.filestead-sign-verification form label {
   grid-column: 1 / -1;
 }
 
-.certisign-verification input {
+.filestead-sign-verification input {
   min-width: 0;
   font: 600 1.2rem/1.2 "IBM Plex Mono", monospace;
   letter-spacing: 0.25em;
 }
 
-.certisign-delivery-state {
+.filestead-sign-delivery-state {
   display: block;
   margin-left: auto;
 }
 
-.certisign-reminder {
+.filestead-sign-reminder {
   white-space: nowrap;
 }
 
 @media (max-width: 560px) {
-  .certisign-verification form {
+  .filestead-sign-verification form {
     grid-template-columns: 1fr;
   }
 }
 
-.certisign-consent input {
+.filestead-sign-consent input {
   width: 1rem;
   height: 1rem;
   margin-top: 0.12rem;
   accent-color: var(--cs-seal, #8e2f39);
 }
 
-.certisign-receipt-page {
+.filestead-sign-receipt-page {
   min-height: 100vh;
   padding: clamp(1rem, 4vw, 3rem);
   overflow: visible;
 }
 
-.certisign-receipt-card {
+.filestead-sign-receipt-card {
   display: grid;
   gap: 1.2rem;
   width: min(100%, 1040px);
@@ -437,14 +437,14 @@
   box-shadow: var(--cs-lift);
 }
 
-.certisign-receipt-card h1 {
+.filestead-sign-receipt-card h1 {
   margin: 0;
   font-family: var(--cs-display);
   font-size: clamp(1.5rem, 4vw, 2.35rem);
   line-height: 1.1;
 }
 
-.certisign-receipt-state {
+.filestead-sign-receipt-state {
   display: grid;
   gap: 0.2rem;
   padding: 0.9rem 1rem;
@@ -452,48 +452,48 @@
   border-left-width: 4px;
 }
 
-.certisign-receipt-state[data-state='complete'] {
+.filestead-sign-receipt-state[data-state='complete'] {
   color: var(--cs-success, #245c46);
   background: rgba(36, 92, 70, 0.08);
   border-color: rgba(36, 92, 70, 0.35);
 }
 
-.certisign-receipt-state[data-state='waiting'] {
+.filestead-sign-receipt-state[data-state='waiting'] {
   color: #6c4d16;
   background: rgba(201, 162, 77, 0.12);
   border-color: rgba(201, 162, 77, 0.55);
 }
 
-.certisign-receipt-state span {
+.filestead-sign-receipt-state span {
   color: var(--cs-ink-soft);
 }
 
-.certisign-receipt-actions {
+.filestead-sign-receipt-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.65rem;
 }
 
-.certisign-receipt-actions .certisign-toolbar-link {
+.filestead-sign-receipt-actions .filestead-sign-toolbar-link {
   color: var(--cs-ink);
   background: var(--cs-paper-raised, #fffaf0);
   border-color: var(--cs-line);
 }
 
-.certisign-receipt-actions .certisign-toolbar-link:hover,
-.certisign-receipt-actions .certisign-toolbar-link:focus-visible {
+.filestead-sign-receipt-actions .filestead-sign-toolbar-link:hover,
+.filestead-sign-receipt-actions .filestead-sign-toolbar-link:focus-visible {
   color: var(--cs-seal-deep, #6c2029);
   background: #fffaf0;
   border-color: var(--cs-seal, #8e2f39);
 }
 
-.certisign-receipt-actions .certisign-primary {
+.filestead-sign-receipt-actions .filestead-sign-primary {
   color: #fff4df;
   background: var(--cs-seal, #8e2f39);
   border-color: var(--cs-seal-deep, #6c2029);
 }
 
-.certisign-receipt-document {
+.filestead-sign-receipt-document {
   width: min(100%, 1200px);
   height: min(76vh, 960px);
   min-height: 560px;

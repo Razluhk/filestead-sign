@@ -10,7 +10,7 @@ import sqlite3
 
 from test_api_routes import as_user, make_ready_envelope
 
-from certisign.core import signature_render
+from filestead_sign.core import signature_render
 
 
 def _signature_row(api) -> sqlite3.Row:

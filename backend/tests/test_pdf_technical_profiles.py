@@ -26,8 +26,8 @@ from pypdf.generic import (
     TextStringObject,
 )
 
-from certisign.core import ca
-from certisign.core.signing import FieldBox, sign_for_signer, validate_document
+from filestead_sign.core import ca
+from filestead_sign.core.signing import FieldBox, sign_for_signer, validate_document
 
 
 @pytest.fixture(scope="module")
@@ -42,7 +42,7 @@ def _output(pdf: FPDF) -> bytes:
 
 
 def _text_pdf(
-    text: str = "Technischer CertiSign-Kompatibilitätstest",
+    text: str = "Technischer Filestead Sign-Kompatibilitätstest",
     *,
     orientation: str = "P",
     page_format: str | tuple[float, float] = "A4",
@@ -236,7 +236,7 @@ def _large_multipage_pdf(page_count: int = 32) -> bytes:
                 13,
                 (
                     f"Seite {page_number:02d}, Zeile {line_number:02d}: "
-                    "synthetischer deutscher Dokumentinhalt für CertiSign."
+                    "synthetischer deutscher Dokumentinhalt für Filestead Sign."
                 ),
                 new_x="LMARGIN",
                 new_y="NEXT",
@@ -281,7 +281,7 @@ def test_rotated_page_signs_and_preserves_rotation(signing_material):
     signed = _sign_and_assert_valid(
         original,
         signing_material,
-        field_name="CertiSign_rotated_page",
+        field_name="FilesteadSign_rotated_page",
     )
     assert _geometry(signed)[0][2] == 90
 
@@ -294,7 +294,7 @@ def test_landscape_page_signs_and_preserves_media_box(signing_material):
     signed = _sign_and_assert_valid(
         original,
         signing_material,
-        field_name="CertiSign_landscape",
+        field_name="FilesteadSign_landscape",
     )
     signed_width, signed_height, _ = _geometry(signed)[0]
     assert signed_width > signed_height
@@ -308,7 +308,7 @@ def test_mixed_page_sizes_sign_and_remain_distinct(signing_material):
     signed = _sign_and_assert_valid(
         original,
         signing_material,
-        field_name="CertiSign_mixed_sizes",
+        field_name="FilesteadSign_mixed_sizes",
         page=1,
     )
     assert len(PdfReader(BytesIO(signed)).pages) == 3
@@ -324,7 +324,7 @@ def test_image_only_scan_like_page_signs_without_adding_text_layer(signing_mater
     signed = _sign_and_assert_valid(
         original,
         signing_material,
-        field_name="CertiSign_image_only",
+        field_name="FilesteadSign_image_only",
     )
     signed_reader = PdfReader(BytesIO(signed))
     assert not (signed_reader.pages[0].extract_text() or "").strip()
@@ -341,13 +341,13 @@ def test_existing_acroform_field_survives_signing(signing_material):
     signed = _sign_and_assert_valid(
         original,
         signing_material,
-        field_name="CertiSign_existing_form",
+        field_name="FilesteadSign_existing_form",
     )
     signed_fields = PdfReader(BytesIO(signed)).get_fields()
     assert signed_fields is not None
     assert signed_fields["Aktenzeichen"]["/FT"] == "/Tx"
     assert signed_fields["Aktenzeichen"]["/V"] == "DE-2026-001"
-    assert "CertiSign_existing_form" in signed_fields
+    assert "FilesteadSign_existing_form" in signed_fields
 
 
 def test_german_metadata_and_umlauts_survive_signing(signing_material):
@@ -360,7 +360,7 @@ def test_german_metadata_and_umlauts_survive_signing(signing_material):
     signed = _sign_and_assert_valid(
         original,
         signing_material,
-        field_name="CertiSign_german_metadata",
+        field_name="FilesteadSign_german_metadata",
     )
     signed_reader = PdfReader(BytesIO(signed))
     assert signed_reader.metadata is not None
@@ -380,7 +380,7 @@ def test_large_multipage_document_signs_and_preserves_all_pages(signing_material
     signed = _sign_and_assert_valid(
         original,
         signing_material,
-        field_name="CertiSign_large_document",
+        field_name="FilesteadSign_large_document",
         page=31,
     )
     signed_reader = PdfReader(BytesIO(signed))
@@ -398,7 +398,7 @@ def test_pdfa_2b_identification_survives_signing(signing_material):
     signed = _sign_and_assert_valid(
         original,
         signing_material,
-        field_name="CertiSign_pdfa_2b",
+        field_name="FilesteadSign_pdfa_2b",
     )
     signed_xmp = PdfReader(BytesIO(signed)).xmp_metadata
     assert signed_xmp is not None

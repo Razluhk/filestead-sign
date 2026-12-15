@@ -15,7 +15,7 @@ function finishSigning() {
 </script>
 
 <template>
-  <div class="certisign-app">
+  <div class="filestead-sign-app">
     <SignView
       v-if="signTask"
       :key="signTask.signer_id"

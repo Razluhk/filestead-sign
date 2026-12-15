@@ -17,11 +17,11 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from nc_py_api.ex_app import nc_app
 
-from certisign import db
-from certisign.api import router as api_router
-from certisign.api.public import PublicResponseHeadersMiddleware
-from certisign.api.public import router as public_router
-from certisign.middleware import RequestBodyLimitMiddleware
+from filestead_sign import db
+from filestead_sign.api import router as api_router
+from filestead_sign.api.public import PublicResponseHeadersMiddleware
+from filestead_sign.api.public import router as public_router
+from filestead_sign.middleware import RequestBodyLimitMiddleware
 
 
 class _FakeFiles:
@@ -85,7 +85,7 @@ class FakeNextcloud:
 @pytest.fixture(scope="session")
 def _base_dir(tmp_path_factory):
     """One data dir per session so the app CA is generated only once."""
-    from certisign.core import ca
+    from filestead_sign.core import ca
 
     base = tmp_path_factory.mktemp("apidata")
     ca.ensure_signing_material(base / "ca")
@@ -95,29 +95,29 @@ def _base_dir(tmp_path_factory):
 @pytest.fixture
 def api(_base_dir, monkeypatch):
     # Fresh database per test (keep the session CA next to it).
-    for stale in _base_dir.glob("certisign.db*"):
+    for stale in _base_dir.glob("filestead_sign.db*"):
         stale.unlink()
-    db_path = _base_dir / "certisign.db"
+    db_path = _base_dir / "filestead_sign.db"
     conn = db.connect(db_path)
     db.migrate(conn)
     conn.close()
 
-    monkeypatch.setattr("certisign.api.NextcloudApp", FakeNextcloud)
-    monkeypatch.setenv("CERTISIGN_SMTP_HOST", "mail.test")
-    monkeypatch.setenv("CERTISIGN_SMTP_PORT", "1025")
-    monkeypatch.setenv("CERTISIGN_SMTP_FROM", "certisign@test.invalid")
-    monkeypatch.setenv("CERTISIGN_SMTP_SECURITY", "none")
-    monkeypatch.setenv("CERTISIGN_PUBLIC_BASE_URL", "http://testserver")
+    monkeypatch.setattr("filestead_sign.api.NextcloudApp", FakeNextcloud)
+    monkeypatch.setenv("FILESTEAD_SIGN_SMTP_HOST", "mail.test")
+    monkeypatch.setenv("FILESTEAD_SIGN_SMTP_PORT", "1025")
+    monkeypatch.setenv("FILESTEAD_SIGN_SMTP_FROM", "filestead_sign@test.invalid")
+    monkeypatch.setenv("FILESTEAD_SIGN_SMTP_SECURITY", "none")
+    monkeypatch.setenv("FILESTEAD_SIGN_PUBLIC_BASE_URL", "http://testserver")
     mailbox: list[tuple[str, str, str]] = []
 
     def fake_send_text_email(to: str, subject: str, body: str) -> str:
         mailbox.append((to, subject, body))
         return "sent"
 
-    monkeypatch.setattr("certisign.delivery.send_text_email", fake_send_text_email)
+    monkeypatch.setattr("filestead_sign.delivery.send_text_email", fake_send_text_email)
     FakeNextcloud.reset()
 
-    from certisign.api import public as pub
+    from filestead_sign.api import public as pub
 
     pub._BUCKETS.clear()
     pub._GLOBAL.clear()

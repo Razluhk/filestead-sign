@@ -2,12 +2,12 @@ import json
 import sqlite3
 from typing import Any
 
-from certisign import db
-from certisign.db import documents as doc_db
-from certisign.db import envelopes as env_db
-from certisign.db import fields as field_db
-from certisign.db import signers as signer_db
-from certisign.db.privacy import build_envelope_export
+from filestead_sign import db
+from filestead_sign.db import documents as doc_db
+from filestead_sign.db import envelopes as env_db
+from filestead_sign.db import fields as field_db
+from filestead_sign.db import signers as signer_db
+from filestead_sign.db.privacy import build_envelope_export
 
 
 FORBIDDEN_KEYS = {
@@ -37,7 +37,7 @@ def _complete_envelope(conn: sqlite3.Connection, envelope_id: int) -> dict[str, 
     document = doc_db.create_document(
         conn,
         envelope_id,
-        f"CertiSign/envelope-{envelope_id}/contract.pdf",
+        f"FilesteadSign/envelope-{envelope_id}/contract.pdf",
         "original-hash",
         2,
         [[595.0, 842.0], [612.0, 792.0]],
@@ -152,7 +152,7 @@ def test_build_envelope_export_is_complete_and_whitelisted():
         "id": created["document"]["id"],
         "envelope_id": envelope_id,
         "nc_file_id": 4711,
-        "original_path": f"CertiSign/envelope-{envelope_id}/contract.pdf",
+        "original_path": f"FilesteadSign/envelope-{envelope_id}/contract.pdf",
         "signed_path": None,
         "page_count": 2,
         "sha256_original": "original-hash",

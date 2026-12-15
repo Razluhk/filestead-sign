@@ -44,14 +44,14 @@ export default defineConfig({
         // and pdf.js v5 breaks when squeezed into an IIFE (import.meta
         // becomes {}). So: build native ESM as .mjs, and let postbuild
         // generate a tiny hashed CLASSIC loader (.js) whose only job is
-        // `import('./certisign-<hash>.mjs')` - dynamic import is legal in
+        // `import('./filestead-sign-<hash>.mjs')` - dynamic import is legal in
         // classic scripts and resolves relative to the script URL.
-        entryFileNames: 'js/certisign-[hash].mjs',
-        chunkFileNames: 'js/certisign-[name]-[hash].mjs',
+        entryFileNames: 'js/filestead-sign-[hash].mjs',
+        chunkFileNames: 'js/filestead-sign-[name]-[hash].mjs',
         assetFileNames: (assetInfo) => {
           const names: string[] = assetInfo.names ?? []
           return names.some((n) => n.endsWith('.css'))
-            ? 'css/certisign-[hash].css'
+            ? 'css/filestead-sign-[hash].css'
             : 'assets/[name]-[hash][extname]'
         },
       },

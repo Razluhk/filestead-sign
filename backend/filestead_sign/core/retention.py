@@ -7,8 +7,8 @@ import sqlite3
 from collections.abc import Callable
 from typing import Any, Protocol
 
-from certisign import db
-from certisign.db import retention as retention_db
+from filestead_sign import db
+from filestead_sign.db import retention as retention_db
 
 logger = logging.getLogger(__name__)
 
@@ -60,7 +60,7 @@ def _paths_for_envelope(conn: sqlite3.Connection, envelope_id: int) -> list[str]
 
 def _deletion_targets(envelope_id: int, paths: list[str]) -> list[str]:
     """Collapse managed files to their envelope folder so old signed rounds go too."""
-    folder = f"CertiSign/envelope-{envelope_id}"
+    folder = f"FilesteadSign/envelope-{envelope_id}"
     managed = [path for path in paths if path == folder or path.startswith(f"{folder}/")]
     outside = [path for path in paths if path not in managed]
     return ([folder] if managed else []) + outside

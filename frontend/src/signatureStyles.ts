@@ -1,5 +1,5 @@
 // The handwriting faces a typed signature can be written in. Must stay in
-// step with STYLE_LABELS in backend/certisign/core/signature_render.py and
+// step with STYLE_LABELS in backend/filestead_sign/core/signature_render.py and
 // with the font imports in main.ts: the key travels to the API as
 // `typed_style`, and the backend stamps the PDF with the matching TTF.
 export interface HandStyle {
@@ -26,7 +26,7 @@ export function handStyle(key: string): HandStyle {
 }
 
 // Caption under the hairline. Must match SIGNATURE_CAPTION in
-// backend/certisign/core/signing.py. Carries no date on purpose: a German
+// backend/filestead_sign/core/signing.py. Carries no date on purpose: a German
 // signature block dates itself in a "Ort, Datum" line or a date field, never
 // under the name, and the signing time is kept by the PAdES signature, the
 // completion proof and the evidence row.

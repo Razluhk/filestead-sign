@@ -39,9 +39,9 @@ class _CorpusPdf(FPDF):
         self.set_margins(18, 18, 18)
         self.set_auto_page_break(auto=False)
         self.set_title(document_title)
-        self.set_author("CertiSign synthetic test corpus")
+        self.set_author("Filestead Sign synthetic test corpus")
         self.set_subject("Synthetic German PDF for automated tests")
-        self.set_creator("CertiSign test suite")
+        self.set_creator("Filestead Sign test suite")
         self.set_creation_date(datetime(2026, 1, 1, 12, 0, tzinfo=timezone.utc))
         self.alias_nb_pages()
 

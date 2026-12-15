@@ -3,7 +3,7 @@ requires = ["setuptools==83.0.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "certisign"
+name = "filestead_sign"
 version = "0.3.22"
 description = "E-signature ExApp for Nextcloud (PAdES via pyHanko)"
 license = "AGPL-3.0-or-later"
@@ -27,14 +27,14 @@ dev = [
 
 [tool.setuptools.packages.find]
 # Automatic discovery: an explicit list silently drops new subpackages
-# (certisign.core was missing from built wheels until 0.2.1).
-include = ["certisign*"]
+# (filestead_sign.core was missing from built wheels until 0.2.1).
+include = ["filestead_sign*"]
 
 [tool.setuptools.package-data]
 # The signature handwriting fonts are data, not code, so packages.find does
 # not see them - without this the wheel installs fine and every typed
 # signature silently falls back to the default font.
-certisign = ["fonts/*.ttf", "fonts/*.json", "fonts/*.txt"]
+filestead_sign = ["fonts/*.ttf", "fonts/*.json", "fonts/*.txt"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

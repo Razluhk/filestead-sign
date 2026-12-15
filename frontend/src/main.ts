@@ -7,7 +7,7 @@ import '@fontsource-variable/hanken-grotesk/wght.css'
 import '@fontsource/ibm-plex-mono/400.css'
 import '@fontsource/ibm-plex-mono/500.css'
 // Handwriting faces for typed signatures. Same families, weights and subsets
-// the backend stamps with (backend/certisign/fonts/fonts.json), so the
+// the backend stamps with (backend/filestead_sign/fonts/fonts.json), so the
 // preview shows what the PDF will actually carry. latin + latin-ext because
 // that is exactly what the merged TTFs cover.
 import '@fontsource/caveat/latin-600.css'
@@ -29,8 +29,8 @@ import { followEmbeddedContent } from './embeddedHost'
 setWorkerPath(`${PROXY_BASE}/assets/pdf.worker-${__PDFJS_VERSION__}.min.mjs`)
 
 // Public sign page (phase 4): the backend serves /s/<token> with a
-// #certisign-public host div; the token comes from the URL path.
-const publicHost = document.getElementById('certisign-public')
+// #filestead-sign-public host div; the token comes from the URL path.
+const publicHost = document.getElementById('filestead-sign-public')
 const receiptMatch = window.location.pathname.match(/\/s\/receipt\/([^/?#]+)/)
 const signingMatch = window.location.pathname.match(/\/s\/([^/?#]+)/)
 if (publicHost && receiptMatch) {
@@ -50,7 +50,7 @@ if (publicHost && receiptMatch) {
   // on the CROSS axis - on the main axis it shrinks to its content. Without
   // this the app rendered at its fit-content width (~1050px of a 1584px
   // container) and looked like it occupied half the screen.
-  host.classList.add('certisign-host')
+  host.classList.add('filestead-sign-host')
   createApp(App).mount(host)
   // AppAPI creates its embedded #content asynchronously. Until then, the
   // Nextcloud shell is the only mount target; once the embedded container

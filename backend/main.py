@@ -1,4 +1,4 @@
-"""CertiSign ExApp entry point (phase 1: walking skeleton).
+"""Filestead Sign ExApp entry point (phase 1: walking skeleton).
 
 Serves the built SPA from frontend/dist through fixed mounts (/js, /css,
 /assets), registers the top-menu entry with script+style, exposes the REST
@@ -6,7 +6,7 @@ API under /api/v1 and migrates the SQLite schema on startup.
 
 Required environment: APP_ID, APP_VERSION, APP_SECRET, APP_PORT,
 NEXTCLOUD_URL (see docs/INSTALL.md). Optional:
-CERTISIGN_DATA_DIR overrides the data directory (defaults to the ExApp
+FILESTEAD_SIGN_DATA_DIR overrides the data directory (defaults to the ExApp
 persistent storage inside the container, or <repo>/var/data on the host).
 """
 
@@ -29,19 +29,19 @@ from fastapi.staticfiles import StaticFiles
 from nc_py_api import NextcloudApp
 from nc_py_api.ex_app import AppAPIAuthMiddleware, LogLvl, run_app, set_handlers
 
-from certisign import __version__, db
-from certisign.assets import bundle_paths
-from certisign.api import MAX_PDF_BYTES, router as api_router
+from filestead_sign import __version__, db
+from filestead_sign.assets import bundle_paths
+from filestead_sign.api import MAX_PDF_BYTES, router as api_router
 
-# Version single source is certisign/__init__.py; provide runtime defaults
+# Version single source is filestead_sign/__init__.py; provide runtime defaults
 # so a container needs no redundant APP_VERSION/APP_ID environment.
-os.environ.setdefault("APP_ID", "certisign")
+os.environ.setdefault("APP_ID", "filestead_sign")
 os.environ.setdefault("APP_VERSION", __version__)
-from certisign.api.public import PublicResponseHeadersMiddleware, rate_limit
-from certisign.core import ca as core_ca
-from certisign.core import retention as core_retention
-from certisign.middleware import RequestBodyLimitMiddleware
-from certisign.api.public import router as public_router
+from filestead_sign.api.public import PublicResponseHeadersMiddleware, rate_limit
+from filestead_sign.core import ca as core_ca
+from filestead_sign.core import retention as core_retention
+from filestead_sign.middleware import RequestBodyLimitMiddleware
+from filestead_sign.api.public import router as public_router
 
 logger = logging.getLogger(__name__)
 BASE_DIR = Path(__file__).resolve().parent
@@ -50,7 +50,7 @@ RETENTION_INTERVAL_SECONDS = 6 * 60 * 60
 
 
 def data_dir() -> Path:
-    env = os.environ.get("CERTISIGN_DATA_DIR")
+    env = os.environ.get("FILESTEAD_SIGN_DATA_DIR")
     if env:
         return Path(env)
     try:
@@ -95,7 +95,7 @@ async def _retention_loop(db_path: Path) -> None:
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    app.state.db_path = data_dir() / "certisign.db"
+    app.state.db_path = data_dir() / "filestead_sign.db"
     _secure_data_storage(app.state.db_path.parent)
     conn = db.connect(app.state.db_path)
     try:
@@ -181,17 +181,17 @@ def _public_spa_page() -> HTMLResponse:
         script, style = _bundle_paths()
     except RuntimeError as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
-    proxy = "/index.php/apps/app_api/proxy/certisign"
+    proxy = "/index.php/apps/app_api/proxy/filestead_sign"
     html = f"""<!doctype html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CertiSign - Unterschrift</title>
+<title>Filestead Sign - Unterschrift</title>
 <link rel="stylesheet" href="{proxy}/{style}.css">
 </head>
 <body>
-<div id="certisign-public"></div>
+<div id="filestead-sign-public"></div>
 <script type="module" src="{proxy}/{script}.mjs"></script>
 </body>
 </html>"""
@@ -223,19 +223,19 @@ def enabled_handler(enabled: bool, nc: NextcloudApp) -> str:
     try:
         if enabled:
             script, style = _bundle_paths()
-            nc.ui.resources.set_script("top_menu", "certisign", script)
-            nc.ui.resources.set_style("top_menu", "certisign", style)
-            nc.ui.top_menu.register("certisign", "CertiSign", "img/app.svg")
-            nc.log(LogLvl.INFO, "CertiSign enabled")
+            nc.ui.resources.set_script("top_menu", "filestead_sign", script)
+            nc.ui.resources.set_style("top_menu", "filestead_sign", style)
+            nc.ui.top_menu.register("filestead_sign", "Filestead Sign", "img/app.svg")
+            nc.log(LogLvl.INFO, "Filestead Sign enabled")
         else:
             try:
                 script, style = _bundle_paths()
-                nc.ui.resources.delete_script("top_menu", "certisign", script)
-                nc.ui.resources.delete_style("top_menu", "certisign", style)
+                nc.ui.resources.delete_script("top_menu", "filestead_sign", script)
+                nc.ui.resources.delete_style("top_menu", "filestead_sign", style)
             except RuntimeError:
                 pass  # no build present - nothing was registered from it
-            nc.ui.top_menu.unregister("certisign")
-            nc.log(LogLvl.INFO, "CertiSign disabled")
+            nc.ui.top_menu.unregister("filestead_sign")
+            nc.log(LogLvl.INFO, "Filestead Sign disabled")
     except Exception as exc:  # noqa: BLE001 - AppAPI expects the reason as string
         return str(exc)
     return ""

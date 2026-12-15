@@ -223,28 +223,28 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="certisign-detail">
-    <div class="certisign-toolbar">
+  <div class="filestead-sign-detail">
+    <div class="filestead-sign-toolbar">
       <button type="button" @click="emit('back')">&larr; Zurück</button>
       <h3>
         {{ item.title }}
-        <span class="certisign-status">unterschreiben</span>
+        <span class="filestead-sign-status">unterschreiben</span>
       </h3>
     </div>
 
-    <p v-if="error" class="certisign-error">{{ error }}</p>
+    <p v-if="error" class="filestead-sign-error">{{ error }}</p>
 
-    <div class="certisign-editor">
-      <aside class="certisign-side">
+    <div class="filestead-sign-editor">
+      <aside class="filestead-sign-side">
         <h4>Deine Unterschrift</h4>
-        <div class="certisign-signtabs">
+        <div class="filestead-sign-signtabs">
           <button type="button" :class="{ active: mode === 'drawn' }" @click="mode = 'drawn'">Zeichnen</button>
           <button type="button" :class="{ active: mode === 'typed' }" @click="mode = 'typed'">Tippen</button>
           <button type="button" :class="{ active: mode === 'image' }" @click="mode = 'image'">Bild</button>
         </div>
 
         <div v-show="mode === 'drawn'">
-          <canvas ref="padCanvas" class="certisign-pad"></canvas>
+          <canvas ref="padCanvas" class="filestead-sign-pad"></canvas>
           <button type="button" @click="clearPad">Löschen</button>
         </div>
         <div v-show="mode === 'typed'">
@@ -257,20 +257,20 @@ onBeforeUnmount(() => {
         </div>
         <div v-show="mode === 'image'">
           <input type="file" accept="image/png" @change="onImagePick" />
-          <img v-if="imageData" :src="imageData" class="certisign-imgpreview" alt="Unterschrift" />
+          <img v-if="imageData" :src="imageData" class="filestead-sign-imgpreview" alt="Unterschrift" />
         </div>
 
         <button
           id="btn-sign-now"
           type="button"
-          class="certisign-primary"
+          class="filestead-sign-primary"
           :disabled="busy || !viewerReady"
           @click="submit"
         >
           Dokument elektronisch unterschreiben
         </button>
-        <div class="certisign-declinebox">
-          <button v-if="!declining" type="button" class="certisign-x" :disabled="!viewerReady" @click="declining = true">
+        <div class="filestead-sign-declinebox">
+          <button v-if="!declining" type="button" class="filestead-sign-x" :disabled="!viewerReady" @click="declining = true">
             Unterschrift ablehnen
           </button>
           <template v-else>
@@ -278,13 +278,13 @@ onBeforeUnmount(() => {
             <button type="button" :disabled="busy || !viewerReady" @click="submitDecline">Ablehnen bestätigen</button>
           </template>
         </div>
-        <p class="certisign-hint">
+        <p class="filestead-sign-hint">
           Die Unterschrift wird sichtbar eingefügt und das Dokument
           kryptografisch versiegelt (SES-Niveau).
         </p>
       </aside>
 
-      <div class="certisign-viewer">
+      <div class="filestead-sign-viewer">
         <PDFElements
           v-if="envelope?.documents?.length"
           ref="pdfRef"
@@ -298,8 +298,8 @@ onBeforeUnmount(() => {
         >
           <template #custom="{ object }">
             <div
-              class="certisign-field"
-              :class="{ 'certisign-field-mine': (object as any).mine }"
+              class="filestead-sign-field"
+              :class="{ 'filestead-sign-field-mine': (object as any).mine }"
             >
               <span>{{ object.label }}</span>
             </div>

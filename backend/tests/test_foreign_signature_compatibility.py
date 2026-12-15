@@ -1,8 +1,8 @@
 """Compatibility test for a pre-existing signature from an independent CA.
 
 All documents, keys and certificates are generated locally for this test.
-The foreign signature is deliberately applied without CertiSign product code;
-CertiSign then adds its own signature as a second incremental PDF revision.
+The foreign signature is deliberately applied without Filestead Sign product code;
+Filestead Sign then adds its own signature as a second incremental PDF revision.
 """
 
 from __future__ import annotations
@@ -28,11 +28,11 @@ from pyhanko.sign.validation.pdf_embedded import EmbeddedPdfSignature
 from pyhanko.sign.validation.status import SignatureCoverageLevel
 from pyhanko_certvalidator import ValidationContext
 
-from certisign.core import ca
-from certisign.core.signing import FieldBox, sign_for_signer, validate_document
+from filestead_sign.core import ca
+from filestead_sign.core.signing import FieldBox, sign_for_signer, validate_document
 
 FOREIGN_FIELD = "Foreign_Test_Signature"
-APP_FIELD = "CertiSign_Test_Signature"
+APP_FIELD = "FilesteadSign_Test_Signature"
 
 
 def _name(organization: str, common_name: str) -> x509.Name:
@@ -237,7 +237,7 @@ def independent_material(tmp_path_factory):
     )
 
 
-def test_certisign_preserves_foreign_signature_and_uses_its_own_trust_root(
+def test_filestead_sign_preserves_foreign_signature_and_uses_its_own_trust_root(
     independent_material,
 ):
     (
@@ -273,16 +273,16 @@ def test_certisign_preserves_foreign_signature_and_uses_its_own_trust_root(
     assert foreign_status_before.trusted is True
     assert bool(foreign_status_before.bottom_line) is True
 
-    certisign_result = sign_for_signer(
+    filestead_sign_result = sign_for_signer(
         foreign_signed,
         [FieldBox(page=0, x=350, y=92, w=190, h=56, kind="signature")],
-        signer_name="[CERTISIGN TEST SIGNER]",
+        signer_name="[FILESTEAD SIGN TEST SIGNER]",
         field_name=APP_FIELD,
         p12_path=app_p12,
         passphrase=app_passphrase,
-        typed_text="[CERTISIGN TEST SIGNER]",
+        typed_text="[FILESTEAD SIGN TEST SIGNER]",
     )
-    combined = certisign_result.pdf
+    combined = filestead_sign_result.pdf
 
     # The second signature is a true incremental update: the complete foreign
     # revision remains an unchanged byte-for-byte prefix of the final document.

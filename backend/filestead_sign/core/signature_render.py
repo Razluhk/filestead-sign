@@ -353,7 +353,7 @@ def render_signature_block(
     style: str | None = None,
     image_png: bytes | None = None,
     caption: str | None = None,
-    app_label: str = "CertiSign",
+    app_label: str = "Filestead Sign",
 ) -> bytes:
     """Render one signature field: ink, hairline, caption.
 

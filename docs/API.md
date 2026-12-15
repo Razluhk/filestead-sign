@@ -1,7 +1,7 @@
 # API
 
 Base path through the Nextcloud proxy:
-`/index.php/apps/app_api/proxy/certisign`
+`/index.php/apps/app_api/proxy/filestead_sign`
 
 Two authentication realms:
 
@@ -16,7 +16,7 @@ Two authentication realms:
 
 ```powershell
 $auth = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes("admin:<APP_SECRET>"))
-$h = @{ "AUTHORIZATION-APP-API" = $auth; "EX-APP-ID" = "certisign"; "EX-APP-VERSION" = "<version>" }
+$h = @{ "AUTHORIZATION-APP-API" = $auth; "EX-APP-ID" = "filestead_sign"; "EX-APP-VERSION" = "<version>" }
 Invoke-RestMethod -Uri "http://localhost:23000/api/v1/envelopes" -Headers $h
 ```
 
@@ -52,8 +52,8 @@ is how the verify scripts act as different users without browser logins.
 Retention is owner-scoped. Status `out` is never eligible. Automation is off
 by default and runs only for explicitly saved policies. The purge endpoint
 rechecks the current policy and eligibility under a database write lock. When file deletion is
-enabled, CertiSign deletes the complete managed
-`CertiSign/envelope-<id>/` folder through Nextcloud before deleting SQLite
+enabled, Filestead Sign deletes the complete managed
+`FilesteadSign/envelope-<id>/` folder through Nextcloud before deleting SQLite
 metadata, so earlier immutable signing rounds are included. A failed file
 operation keeps the database envelope for retry.
 
@@ -62,7 +62,7 @@ no title, signer, contact data, or document content. It records owner, numeric
 envelope id, former status, trigger, result, file disposition/count, bounded
 error code, and timestamp. When the owner explicitly keeps files, `kept_paths`
 also records the minimum location needed for later erasure. Managed documents
-collapse to the `CertiSign/envelope-<id>/` folder so all immutable signing
+collapse to the `FilesteadSign/envelope-<id>/` folder so all immutable signing
 rounds remain reachable without retaining their filenames. Legacy paths outside
 that managed folder remain explicit because no common safe deletion target can
 be inferred. `kept_paths` is empty when file deletion was requested.
@@ -122,7 +122,7 @@ All `/s/*` responses, including errors, carry privacy headers:
 |---|---|
 | 403 | not involved / not your task / not the owner |
 | 404 | unknown id or unknown/revoked signing link |
-| 409 | wrong state: not draft, not out, already signed, not your turn (signing AND declining), signing already in progress, envelope already has a document, document changed outside CertiSign |
+| 409 | wrong state: not draft, not out, already signed, not your turn (signing AND declining), signing already in progress, envelope already has a document, document changed outside Filestead Sign |
 | 410 | signing link expired |
 | 413 | PDF > 50 MB, PDF multipart body > 51 MB, signature image > 2 MB, signing JSON > 4 MB, another public mutation body > 64 KB, or another internal JSON mutation > 1 MB |
 | 415 | not a PDF / unreadable PDF / signature image not PNG |
@@ -154,14 +154,14 @@ All `/s/*` responses, including errors, carry privacy headers:
 
 ## Client evidence
 
-`CERTISIGN_CAPTURE_CLIENT_EVIDENCE=0` is the default. Signature rows still
+`FILESTEAD_SIGN_CAPTURE_CLIENT_EVIDENCE=0` is the default. Signature rows still
 record signing time, appearance, and certificate fingerprint, but client IP
 and User-Agent remain null. Public rate limiting may still process a client
 address transiently in memory, and infrastructure logs remain independent.
 
-With `CERTISIGN_CAPTURE_CLIENT_EVIDENCE=1`, the signature row also stores the
+With `FILESTEAD_SIGN_CAPTURE_CLIENT_EVIDENCE=1`, the signature row also stores the
 client IP and a User-Agent truncated to 512 characters. Set
-`CERTISIGN_TRUST_FORWARDED_FOR=1` only when the ExApp is reachable exclusively
+`FILESTEAD_SIGN_TRUST_FORWARDED_FOR=1` only when the ExApp is reachable exclusively
 through a trusted proxy that overwrites `X-Forwarded-For`.
 
 ## Integrity guarantees

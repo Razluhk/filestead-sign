@@ -7,9 +7,9 @@ from fpdf import FPDF
 from PIL import Image
 from pyhanko.pdf_utils.reader import PdfFileReader
 
-from certisign.core import ca
-from certisign.core import signing as core_signing
-from certisign.core.signing import (
+from filestead_sign.core import ca
+from filestead_sign.core import signing as core_signing
+from filestead_sign.core.signing import (
     MAX_TEXT_STAMP_PIXELS,
     MAX_TEXT_STAMP_SIDE,
     FieldBox,
@@ -36,9 +36,9 @@ def build_pdf() -> bytes:
     pdf = FPDF(unit="pt", format="A4")
     pdf.set_font("helvetica", size=14)
     pdf.add_page()
-    pdf.cell(0, 20, "CertiSign MVP test contract, page 1")
+    pdf.cell(0, 20, "Filestead Sign MVP test contract, page 1")
     pdf.add_page()
-    pdf.cell(0, 20, "CertiSign MVP test contract, page 2")
+    pdf.cell(0, 20, "Filestead Sign MVP test contract, page 2")
     return bytes(pdf.output())
 
 
@@ -60,7 +60,7 @@ def test_two_signers_sequentially_both_valid(material):
             FieldBox(page=0, x=300, y=520, w=140, h=28, kind="date"),
         ],
         signer_name="Anna Admin",
-        field_name="CertiSign_env1_s1",
+        field_name="FilesteadSign_env1_s1",
         p12_path=p12,
         passphrase=passphrase,
         typed_text="Anna Admin",
@@ -73,7 +73,7 @@ def test_two_signers_sequentially_both_valid(material):
         first.pdf,
         [FieldBox(page=1, x=72, y=520, w=180, h=60, kind="signature")],
         signer_name="Bernd Beispiel",
-        field_name="CertiSign_env1_s2",
+        field_name="FilesteadSign_env1_s2",
         p12_path=p12,
         passphrase=passphrase,
         image_png=RED_DOT_PNG,
@@ -81,7 +81,7 @@ def test_two_signers_sequentially_both_valid(material):
     report2 = validate_document(second.pdf, ca_dir / "ca.pem")
     assert len(report2) == 2
     assert all(r["bottom_line"] for r in report2), report2
-    assert {r["field"] for r in report2} == {"CertiSign_env1_s1", "CertiSign_env1_s2"}
+    assert {r["field"] for r in report2} == {"FilesteadSign_env1_s1", "FilesteadSign_env1_s2"}
 
 
 def test_signature_uses_pades_subfilter(material):
@@ -90,7 +90,7 @@ def test_signature_uses_pades_subfilter(material):
         build_pdf(),
         [FieldBox(page=0, x=72, y=520, w=180, h=60, kind="signature")],
         signer_name="Test Person",
-        field_name="CertiSign_pades",
+        field_name="FilesteadSign_pades",
         p12_path=p12,
         passphrase=passphrase,
         typed_text="Test Person",

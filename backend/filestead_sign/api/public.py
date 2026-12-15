@@ -24,14 +24,14 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 from starlette.datastructures import MutableHeaders
 
-from certisign import db
-from certisign import delivery
-from certisign.core import ca as core_ca
-from certisign.core import signing as core_signing
-from certisign.db import documents as doc_db
-from certisign.db import envelopes as env_db
-from certisign.db import fields as field_db
-from certisign.db import signers as signer_db
+from filestead_sign import db
+from filestead_sign import delivery
+from filestead_sign.core import ca as core_ca
+from filestead_sign.core import signing as core_signing
+from filestead_sign.db import documents as doc_db
+from filestead_sign.db import envelopes as env_db
+from filestead_sign.db import fields as field_db
+from filestead_sign.db import signers as signer_db
 
 from . import (
     NO_STORE,
@@ -513,7 +513,7 @@ def confirm_verification_code(
     conn.commit()
     return {
         "status": "verified",
-        "path": f"/index.php/apps/app_api/proxy/certisign/s/{upgraded_token}",
+        "path": f"/index.php/apps/app_api/proxy/filestead_sign/s/{upgraded_token}",
         "expires_at": signer["token_expires_at"],
     }
 
@@ -565,7 +565,7 @@ def public_sign(
         "status": "signed",
         "completed": bool(updated and updated["status"] == "done"),
         "receipt_path": (
-            f"/index.php/apps/app_api/proxy/certisign/s/receipt/{receipt_token}"
+            f"/index.php/apps/app_api/proxy/filestead_sign/s/receipt/{receipt_token}"
         ),
         "receipt_expires_at": receipt_expires_at,
     }
@@ -618,7 +618,7 @@ def receipt_content(
         headers={
             **NO_STORE,
             "Content-Disposition": (
-                f'attachment; filename="certisign-final-{envelope["id"]}.pdf"'
+                f'attachment; filename="filestead-sign-final-{envelope["id"]}.pdf"'
             ),
         },
     )
@@ -661,7 +661,7 @@ def receipt_proof(
             "Cache-Control": "no-store",
             "Pragma": "no-cache",
             "Content-Disposition": (
-                f'attachment; filename="certisign-receipt-{signer["id"]}.json"'
+                f'attachment; filename="filestead-sign-receipt-{signer["id"]}.json"'
             ),
         },
     )

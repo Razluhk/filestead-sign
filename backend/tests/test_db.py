@@ -3,8 +3,8 @@ import threading
 
 import pytest
 
-from certisign import db
-from certisign.db import envelopes as env_db
+from filestead_sign import db
+from filestead_sign.db import envelopes as env_db
 
 EXPECTED_TABLES = {
     "envelope",

@@ -2,10 +2,10 @@ from __future__ import annotations
 
 import sqlite3
 
-from certisign import db
-from certisign.core import retention as core_retention
-from certisign.db import envelopes as envelope_db
-from certisign.db import retention as retention_db
+from filestead_sign import db
+from filestead_sign.core import retention as core_retention
+from filestead_sign.db import envelopes as envelope_db
+from filestead_sign.db import retention as retention_db
 
 
 class Files:
@@ -49,7 +49,7 @@ def old_envelope(
     title: str = "Old",
 ) -> tuple[int, str]:
     envelope = envelope_db.create_envelope(conn, title, owner)
-    path = f"CertiSign/envelope-{envelope['id']}/old.pdf"
+    path = f"FilesteadSign/envelope-{envelope['id']}/old.pdf"
     conn.execute(
         "INSERT INTO document (envelope_id, original_path) VALUES (?, ?)",
         (envelope["id"], path),
@@ -263,7 +263,7 @@ def test_purge_without_file_deletion_records_where_the_files_stayed():
     conn = db.connect(":memory:")
     db.migrate(conn)
     envelope_id, path = old_envelope(conn, status="done")
-    folder = f"CertiSign/envelope-{envelope_id}"
+    folder = f"FilesteadSign/envelope-{envelope_id}"
     previous_round = f"{folder}/old.signed.1.previous.pdf"
     latest_round = f"{folder}/old.signed.2.current.pdf"
     conn.execute(
@@ -322,7 +322,7 @@ def test_purge_without_file_deletion_keeps_legacy_location_explicit():
     conn = db.connect(":memory:")
     db.migrate(conn)
     envelope_id, _path = old_envelope(conn, status="done")
-    legacy_path = "Legacy-CertiSign/old.pdf"
+    legacy_path = "Legacy-FilesteadSign/old.pdf"
     conn.execute(
         "UPDATE document SET original_path = ? WHERE envelope_id = ?",
         (legacy_path, envelope_id),
@@ -585,7 +585,7 @@ def test_mark_run_preserves_expired_retained_file_locations():
         result="deleted",
         file_disposition="kept",
         file_count=2,
-        kept_paths=["CertiSign/envelope-7"],
+        kept_paths=["FilesteadSign/envelope-7"],
     )
     conn.execute(
         "UPDATE retention_event SET at = '2000-01-01T00:00:00.000Z' WHERE owner = ?",
@@ -597,4 +597,4 @@ def test_mark_run_preserves_expired_retained_file_locations():
 
     events = retention_db.list_events(conn, "admin")
     assert len(events) == 1
-    assert events[0]["kept_paths"] == ["CertiSign/envelope-7"]
+    assert events[0]["kept_paths"] == ["FilesteadSign/envelope-7"]

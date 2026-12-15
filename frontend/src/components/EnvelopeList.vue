@@ -170,7 +170,7 @@ onMounted(load)
         <span class="cs-emblem" aria-hidden="true"></span>
         <div>
           <p class="cs-eyebrow">Elektronische Signatur &middot; Urkunden &amp; Verträge</p>
-          <h2>CertiSign</h2>
+          <h2>Filestead Sign</h2>
         </div>
       </div>
       <dl class="cs-tally">
@@ -189,7 +189,7 @@ onMounted(load)
             <strong>{{ task.title }}</strong>
             <small>von {{ task.owner }} &middot; {{ task.field_count }} Feld(er)</small>
           </div>
-          <button type="button" class="certisign-primary" @click="emit('sign', task)">
+          <button type="button" class="filestead-sign-primary" @click="emit('sign', task)">
             Jetzt unterschreiben
           </button>
         </li>
@@ -197,11 +197,11 @@ onMounted(load)
     </section>
 
     <section class="cs-sheet">
-      <form class="certisign-create" @submit.prevent="create">
+      <form class="filestead-sign-create" @submit.prevent="create">
         <span class="cs-createfield">
-          <label for="certisign-new-title">Neuer Vorgang</label>
+          <label for="filestead-sign-new-title">Neuer Vorgang</label>
           <input
-            id="certisign-new-title"
+            id="filestead-sign-new-title"
             v-model="title"
             type="text"
             maxlength="200"
@@ -209,7 +209,7 @@ onMounted(load)
           />
         </span>
         <button
-          id="certisign-create-btn"
+          id="filestead-sign-create-btn"
           type="submit"
           class="cs-btn-ink"
           :disabled="loading || !title.trim()"
@@ -218,9 +218,9 @@ onMounted(load)
         </button>
       </form>
 
-      <p v-if="error" class="certisign-error">{{ error }}</p>
+      <p v-if="error" class="filestead-sign-error">{{ error }}</p>
 
-      <table class="certisign-list">
+      <table class="filestead-sign-list">
         <thead>
           <tr>
             <th>Nr.</th>
@@ -234,7 +234,7 @@ onMounted(load)
           <tr
             v-for="e in envelopes"
             :key="e.id"
-            class="certisign-row"
+            class="filestead-sign-row"
             role="button"
             tabindex="0"
             :aria-label="`${e.title}, ${envelopeStatusLabel(e.status)} öffnen`"
@@ -249,25 +249,25 @@ onMounted(load)
             <td>{{ e.created_at }}</td>
           </tr>
           <tr v-if="!envelopes.length && !error">
-            <td class="certisign-empty" colspan="5">Das Register ist noch leer</td>
+            <td class="filestead-sign-empty" colspan="5">Das Register ist noch leer</td>
           </tr>
         </tbody>
       </table>
     </section>
 
-    <section class="cs-sheet cs-sheet-quiet certisign-validate-wrap">
-      <div class="certisign-validate">
+    <section class="cs-sheet cs-sheet-quiet filestead-sign-validate-wrap">
+      <div class="filestead-sign-validate">
         <h3>Signatur prüfen</h3>
-        <p class="certisign-hint">
-          Ein signiertes PDF auswählen, um die CertiSign-Signaturen kryptografisch
+        <p class="filestead-sign-hint">
+          Ein signiertes PDF auswählen, um die Filestead Sign-Signaturen kryptografisch
           zu prüfen.
         </p>
-        <input id="certisign-validate-input" type="file" accept="application/pdf" :disabled="validating" @change="onValidatePick" />
-        <p v-if="validationError" class="certisign-error">{{ validationError }}</p>
-        <div v-if="validation" class="certisign-validate-result">
+        <input id="filestead-sign-validate-input" type="file" accept="application/pdf" :disabled="validating" @change="onValidatePick" />
+        <p v-if="validationError" class="filestead-sign-error">{{ validationError }}</p>
+        <div v-if="validation" class="filestead-sign-validate-result">
           <div v-if="validation.valid" class="cs-seal" data-kind="valid" aria-hidden="true"></div>
           <div class="cs-verdict">
-            <p :class="validation.valid ? 'certisign-valid' : 'certisign-error'">
+            <p :class="validation.valid ? 'filestead-sign-valid' : 'filestead-sign-error'">
               {{ validation.valid
                 ? `Gültig: ${validation.signatures.length} Signatur(en), Dokument unverändert.`
                 : validation.signatures.length
@@ -285,7 +285,7 @@ onMounted(load)
       </div>
     </section>
 
-    <section v-if="retention" class="cs-sheet cs-sheet-quiet certisign-retention">
+    <section v-if="retention" class="cs-sheet cs-sheet-quiet filestead-sign-retention">
       <details>
         <summary>
           <span>
@@ -294,8 +294,8 @@ onMounted(load)
           </span>
         </summary>
 
-        <div class="certisign-retention-grid">
-          <form class="certisign-retention-policy" @submit.prevent="saveRetentionPolicy">
+        <div class="filestead-sign-retention-grid">
+          <form class="filestead-sign-retention-policy" @submit.prevent="saveRetentionPolicy">
             <h3>Aufbewahrungsregeln</h3>
             <label>
               Entwürfe aufbewahren
@@ -309,15 +309,15 @@ onMounted(load)
               Normales Löschprotokoll aufbewahren
               <span><input v-model.number="retention.policy.ledger_days" type="number" min="1" max="3650" /> Tage</span>
             </label>
-            <label class="certisign-check">
+            <label class="filestead-sign-check">
               <input v-model="retention.policy.delete_files" type="checkbox" />
               Zugehörige Dateien über Nextcloud löschen
             </label>
-            <label class="certisign-check">
+            <label class="filestead-sign-check">
               <input v-model="retention.policy.auto_purge" type="checkbox" />
               Automatische Bereinigung aktivieren
             </label>
-            <p class="certisign-hint">
+            <p class="filestead-sign-hint">
               Vorgänge im Umlauf werden niemals durch diese Regeln gelöscht.
               Speicherorte absichtlich behaltener Dateien verfallen nicht mit dem
               normalen Löschprotokoll.
@@ -328,9 +328,9 @@ onMounted(load)
             </button>
           </form>
 
-          <div class="certisign-retention-preview">
+          <div class="filestead-sign-retention-preview">
             <h3>Vorschau</h3>
-            <p class="certisign-hint">{{ retention.nextcloud_notice }}</p>
+            <p class="filestead-sign-hint">{{ retention.nextcloud_notice }}</p>
             <table v-if="retention.candidates.length">
               <thead>
                 <tr><th></th><th>Vorgang</th><th>Status</th><th>Letzte Änderung</th><th>Dateien</th></tr>
@@ -352,17 +352,17 @@ onMounted(load)
                 </tr>
               </tbody>
             </table>
-            <p v-else class="certisign-empty">Nach den aktuellen Regeln ist nichts zu bereinigen.</p>
+            <p v-else class="filestead-sign-empty">Nach den aktuellen Regeln ist nichts zu bereinigen.</p>
 
-            <label v-if="retention.candidates.length" class="certisign-check certisign-confirm">
+            <label v-if="retention.candidates.length" class="filestead-sign-check filestead-sign-confirm">
               <input v-model="purgeConfirmed" type="checkbox" />
               Ich habe die Vorschau geprüft und möchte die ausgewählten Vorgänge bereinigen.
             </label>
             <button
               v-if="retention.candidates.length"
-              id="certisign-retention-purge"
+              id="filestead-sign-retention-purge"
               type="button"
-              class="certisign-danger"
+              class="filestead-sign-danger"
               :disabled="retentionBusy || !purgeConfirmed || !selectedRetentionIds.length"
               @click="purgeSelected"
             >
@@ -371,12 +371,12 @@ onMounted(load)
           </div>
         </div>
 
-        <p v-if="retentionError" class="certisign-error">{{ retentionError }}</p>
-        <p v-if="retentionNotice" class="certisign-valid">{{ retentionNotice }}</p>
+        <p v-if="retentionError" class="filestead-sign-error">{{ retentionError }}</p>
+        <p v-if="retentionNotice" class="filestead-sign-valid">{{ retentionNotice }}</p>
 
-        <div v-if="retention.events.length" class="certisign-retention-log">
+        <div v-if="retention.events.length" class="filestead-sign-retention-log">
           <h3>Löschprotokoll</h3>
-          <p class="certisign-hint">
+          <p class="filestead-sign-hint">
             Das Protokoll enthält bewusst keine Titel oder Kontaktdaten. Wurden Dateien
             absichtlich behalten, wird ihr minimaler Speicherort festgehalten. Bei
             verwalteten Vorgängen umfasst der Ordner auch frühere Signaturrunden.
@@ -393,7 +393,7 @@ onMounted(load)
                 <td>{{ event.result === 'deleted' ? 'Gelöscht' : event.result === 'failed' ? 'Fehlgeschlagen' : 'Übersprungen' }}</td>
                 <td>
                   {{ event.file_disposition === 'kept' ? 'Behalten' : `${event.file_count} an Nextcloud übergeben` }}
-                  <ul v-if="event.kept_paths?.length" class="certisign-kept-paths">
+                  <ul v-if="event.kept_paths?.length" class="filestead-sign-kept-paths">
                     <li v-for="path in event.kept_paths" :key="path">{{ path }}</li>
                   </ul>
                 </td>

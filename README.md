@@ -1,4 +1,4 @@
-# CertiSign
+# Filestead Sign
 
 Self-hosted e-signature app for Nextcloud, built as an ExApp (AppAPI):
 pick or upload a PDF, place signature fields per drag and drop, assign
@@ -7,7 +7,7 @@ sealed signatures (PAdES via pyHanko), and get the signed PDF written back
 next to the original in Nextcloud. External signers sign through tokenized
 links on a standalone page - no Nextcloud account needed.
 
-CertiSign applies a visible electronic signature plus a PAdES signature
+Filestead Sign applies a visible electronic signature plus a PAdES signature
 from a self-generated application CA. This supports document-integrity
 validation, but does not establish the natural signer's identity and is not
 an AES or QES. Legal suitability depends on the document and applicable
@@ -23,7 +23,7 @@ content, detect all personal data, or establish GDPR compliance.
 
 LibreSign breaks in customized/hardened Nextcloud instances because it
 downloads its dependencies (Java, PDFtk, JSignPdf, CFSSL) at runtime
-inside the Nextcloud PHP process. CertiSign takes the opposite approach:
+inside the Nextcloud PHP process. Filestead Sign takes the opposite approach:
 everything ships inside its own container image, zero runtime downloads,
 and the only coupling to Nextcloud is the narrow AppAPI surface.
 
@@ -52,18 +52,18 @@ To run the backend against a Nextcloud of your own, set the same values the
 AppAPI registration uses and start it directly:
 
 ```powershell
-$env:APP_ID = "certisign"
-$env:APP_VERSION = "0.3.22"        # must match backend/certisign/__init__.py
+$env:APP_ID = "filestead_sign"
+$env:APP_VERSION = "0.3.22"        # must match backend/filestead_sign/__init__.py
 $env:APP_SECRET = "<dev-secret>"   # must match the app_api:app:register call
 $env:APP_HOST = "0.0.0.0"
 $env:APP_PORT = "23000"
 $env:NEXTCLOUD_URL = "http://localhost:8090"
-$env:CERTISIGN_DATA_DIR = "$PWD\var\data"   # keep dev data in the repo (git-ignored)
+$env:FILESTEAD_SIGN_DATA_DIR = "$PWD\var\data"   # keep dev data in the repo (git-ignored)
 .venv\Scripts\python backend\main.py
 ```
 
 AppAPI caches ExApp statics per version hash, so bump the version in
-`backend/certisign/__init__.py` on every frontend deploy and re-register the
+`backend/filestead_sign/__init__.py` on every frontend deploy and re-register the
 app; otherwise Nextcloud keeps serving the previously cached js/css. The full
 registration procedure, including the route table, is in
 [docs/INSTALL.md](docs/INSTALL.md).

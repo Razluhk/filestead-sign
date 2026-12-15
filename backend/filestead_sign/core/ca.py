@@ -46,7 +46,7 @@ def _write_secret(path: Path, data: bytes) -> None:
 def _name(common_name: str) -> x509.Name:
     return x509.Name(
         [
-            x509.NameAttribute(NameOID.ORGANIZATION_NAME, "CertiSign"),
+            x509.NameAttribute(NameOID.ORGANIZATION_NAME, "Filestead Sign"),
             x509.NameAttribute(NameOID.COMMON_NAME, common_name),
         ]
     )
@@ -212,12 +212,12 @@ def _validate_material(
         now = datetime.datetime.now(datetime.timezone.utc)
         if ca_cert.not_valid_before_utc > now or ca_cert.not_valid_after_utc <= now:
             raise _MaterialValidityError(
-                "CertiSign CA certificate is not currently valid; "
+                "Filestead Sign CA certificate is not currently valid; "
                 "perform a planned trust-root rotation"
             )
         if signer_cert.not_valid_before_utc > now:
             raise _MaterialValidityError(
-                "CertiSign signer certificate is not yet valid; check the system clock"
+                "Filestead Sign signer certificate is not yet valid; check the system clock"
             )
         renewal_due = signer_cert.not_valid_after_utc <= now + _SIGNER_RENEWAL_WINDOW
         return ca_cert, ca_key, renewal_due
@@ -225,7 +225,7 @@ def _validate_material(
         raise RuntimeError(str(exc)) from exc
     except Exception as exc:  # noqa: BLE001 - every parse/coherence failure is fatal
         raise RuntimeError(
-            "invalid CertiSign CA material; restore the complete set from backup"
+            "invalid Filestead Sign CA material; restore the complete set from backup"
         ) from exc
 
 
@@ -258,14 +258,14 @@ def _existing_material(ca_dir: Path) -> _MaterialState | None:
     if missing:
         names = ", ".join(sorted(missing))
         raise _IncompleteMaterialError(
-            f"incomplete CertiSign CA material (missing: {names}); restore it from backup"
+            f"incomplete Filestead Sign CA material (missing: {names}); restore it from backup"
         )
     p12_path = ca_dir / "signer.p12"
     pw_path = ca_dir / "passphrase"
     passphrase = pw_path.read_bytes().strip()
     if not passphrase:
         raise RuntimeError(
-            "invalid CertiSign CA material (empty passphrase); restore it from backup"
+            "invalid Filestead Sign CA material (empty passphrase); restore it from backup"
         )
     ca_cert, ca_key, renewal_due = _validate_material(ca_dir, p12_path, passphrase)
     return _MaterialState(
@@ -316,14 +316,14 @@ def _signer_pkcs12(
     not_valid_after = min(now + _SIGNER_LIFETIME, ca_cert.not_valid_after_utc)
     if not_valid_after <= now + _SIGNER_RENEWAL_WINDOW:
         raise RuntimeError(
-            "CertiSign CA certificate expires too soon to renew the signer; "
+            "Filestead Sign CA certificate expires too soon to renew the signer; "
             "perform a planned trust-root rotation"
         )
 
     signer_key = rsa.generate_private_key(public_exponent=65537, key_size=3072)
     signer_cert = (
         x509.CertificateBuilder()
-        .subject_name(_name("CertiSign Document Signer"))
+        .subject_name(_name("Filestead Sign Document Signer"))
         .issuer_name(ca_cert.subject)
         .public_key(signer_key.public_key())
         .serial_number(x509.random_serial_number())
@@ -344,7 +344,7 @@ def _signer_pkcs12(
         .sign(ca_key, hashes.SHA256())  # type: ignore[arg-type]
     )
     return pkcs12.serialize_key_and_certificates(
-        name=b"certisign-signer",
+        name=b"filestead-sign-signer",
         key=signer_key,
         cert=signer_cert,
         cas=[ca_cert],
@@ -367,7 +367,7 @@ def _renew_signer(ca_dir: Path, state: _MaterialState) -> tuple[Path, bytes]:
         os.replace(tmp_path, state.p12_path)
     finally:
         tmp_path.unlink(missing_ok=True)
-    logger.info("renewed CertiSign app signer under the existing trust root")
+    logger.info("renewed Filestead Sign app signer under the existing trust root")
     return state.p12_path, state.passphrase
 
 
@@ -387,8 +387,8 @@ def _generate(ca_dir: Path) -> tuple[Path, bytes]:
     ca_key = rsa.generate_private_key(public_exponent=65537, key_size=3072)
     ca_cert = (
         x509.CertificateBuilder()
-        .subject_name(_name("CertiSign CA"))
-        .issuer_name(_name("CertiSign CA"))
+        .subject_name(_name("Filestead Sign CA"))
+        .issuer_name(_name("Filestead Sign CA"))
         .public_key(ca_key.public_key())
         .serial_number(x509.random_serial_number())
         .not_valid_before(now - datetime.timedelta(days=1))
@@ -424,5 +424,5 @@ def _generate(ca_dir: Path) -> tuple[Path, bytes]:
     shutil.rmtree(tmp_dir, ignore_errors=True)
     ready = _existing_material(ca_dir)
     if ready is None:  # pragma: no cover - passphrase was just published as commit marker
-        raise RuntimeError("generated CertiSign CA material was not published")
+        raise RuntimeError("generated Filestead Sign CA material was not published")
     return ready.p12_path, ready.passphrase

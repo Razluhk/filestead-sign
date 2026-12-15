@@ -3,36 +3,36 @@ from __future__ import annotations
 import threading
 from pathlib import Path
 
-from certisign import delivery
+from filestead_sign import delivery
 
 
 def configure_mail(monkeypatch) -> None:
-    monkeypatch.setenv("CERTISIGN_SMTP_HOST", "mail.test")
-    monkeypatch.setenv("CERTISIGN_SMTP_PORT", "1025")
-    monkeypatch.setenv("CERTISIGN_SMTP_FROM", "certisign@test.invalid")
-    monkeypatch.setenv("CERTISIGN_SMTP_SECURITY", "none")
-    monkeypatch.setenv("CERTISIGN_PUBLIC_BASE_URL", "https://cloud.example.test")
+    monkeypatch.setenv("FILESTEAD_SIGN_SMTP_HOST", "mail.test")
+    monkeypatch.setenv("FILESTEAD_SIGN_SMTP_PORT", "1025")
+    monkeypatch.setenv("FILESTEAD_SIGN_SMTP_FROM", "filestead_sign@test.invalid")
+    monkeypatch.setenv("FILESTEAD_SIGN_SMTP_SECURITY", "none")
+    monkeypatch.setenv("FILESTEAD_SIGN_PUBLIC_BASE_URL", "https://cloud.example.test")
 
 
 def test_mail_config_fails_closed(monkeypatch):
-    monkeypatch.delenv("CERTISIGN_SMTP_HOST", raising=False)
-    monkeypatch.setenv("CERTISIGN_SMTP_FROM", "certisign@test.invalid")
-    monkeypatch.setenv("CERTISIGN_PUBLIC_BASE_URL", "https://cloud.example.test")
+    monkeypatch.delenv("FILESTEAD_SIGN_SMTP_HOST", raising=False)
+    monkeypatch.setenv("FILESTEAD_SIGN_SMTP_FROM", "filestead_sign@test.invalid")
+    monkeypatch.setenv("FILESTEAD_SIGN_PUBLIC_BASE_URL", "https://cloud.example.test")
     assert delivery.SMTPConfig.from_env() is None
 
     configure_mail(monkeypatch)
-    monkeypatch.setenv("CERTISIGN_PUBLIC_BASE_URL", "javascript:alert(1)")
+    monkeypatch.setenv("FILESTEAD_SIGN_PUBLIC_BASE_URL", "javascript:alert(1)")
     assert delivery.SMTPConfig.from_env() is None
 
     configure_mail(monkeypatch)
     monkeypatch.setenv(
-        "CERTISIGN_PUBLIC_BASE_URL",
-        "https://cloud.example.test/index.php/apps/app_api/proxy/certisign",
+        "FILESTEAD_SIGN_PUBLIC_BASE_URL",
+        "https://cloud.example.test/index.php/apps/app_api/proxy/filestead_sign",
     )
     assert delivery.SMTPConfig.from_env() is None
 
     configure_mail(monkeypatch)
-    monkeypatch.setenv("CERTISIGN_SMTP_FROM", "bad\r\nBcc: attacker@example.test")
+    monkeypatch.setenv("FILESTEAD_SIGN_SMTP_FROM", "bad\r\nBcc: attacker@example.test")
     assert delivery.SMTPConfig.from_env() is None
 
 
@@ -45,7 +45,7 @@ def test_mail_config_rejects_malformed_public_origins(monkeypatch):
         "https://cloud.example.test\\wrong-host",
     ):
         configure_mail(monkeypatch)
-        monkeypatch.setenv("CERTISIGN_PUBLIC_BASE_URL", public_url)
+        monkeypatch.setenv("FILESTEAD_SIGN_PUBLIC_BASE_URL", public_url)
         assert delivery.SMTPConfig.from_env() is None
 
 
@@ -64,7 +64,7 @@ def test_mailboxes_with_unsafe_or_multiple_recipient_syntax_are_rejected(monkeyp
         assert delivery.send_text_email(invalid, "Subject", "Body") == "disabled"
 
     monkeypatch.setenv(
-        "CERTISIGN_SMTP_FROM", "certisign@test.invalid,local-recipient"
+        "FILESTEAD_SIGN_SMTP_FROM", "filestead_sign@test.invalid,local-recipient"
     )
     assert delivery.SMTPConfig.from_env() is None
 
@@ -183,11 +183,11 @@ def test_message_links_are_absolute_and_origin_scoped(monkeypatch):
         recipient_name="Erika",
         owner="admin",
         title="Vertrag",
-        signing_path="/index.php/apps/app_api/proxy/certisign/s/token",
+        signing_path="/index.php/apps/app_api/proxy/filestead_sign/s/token",
         reminder=False,
     )
     assert message is not None
     assert (
-        "https://cloud.example.test/index.php/apps/app_api/proxy/certisign/s/token"
+        "https://cloud.example.test/index.php/apps/app_api/proxy/filestead_sign/s/token"
         in message[1]
     )

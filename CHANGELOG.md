@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to CertiSign are listed here, newest first.
+All notable changes to Filestead Sign are listed here, newest first.
 
 ## 0.3.22 - 2026-08-18
 

@@ -308,18 +308,18 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="certisign-app certisign-public">
-    <div v-if="fatal" class="certisign-publicmsg">
-      <h2>CertiSign</h2>
-      <p class="certisign-error">{{ fatal }}</p>
+  <div class="filestead-sign-app filestead-sign-public">
+    <div v-if="fatal" class="filestead-sign-publicmsg">
+      <h2>Filestead Sign</h2>
+      <p class="filestead-sign-error">{{ fatal }}</p>
     </div>
 
-    <div v-else-if="finished" class="certisign-publicmsg">
+    <div v-else-if="finished" class="filestead-sign-publicmsg">
       <template v-if="finished === 'signed'">
         <div class="cs-seal" aria-hidden="true"></div>
         <span class="cs-sealcaption">Versiegelt</span>
       </template>
-      <h2>CertiSign</h2>
+      <h2>Filestead Sign</h2>
       <p v-if="finished === 'signed'">
         Vielen Dank, {{ data?.display_name }}! Deine Unterschrift wurde
         aufgebracht und das Dokument kryptografisch versiegelt.
@@ -328,19 +328,19 @@ onBeforeUnmount(() => {
     </div>
 
     <template v-else-if="data">
-      <div class="certisign-toolbar">
+      <div class="filestead-sign-toolbar">
         <h3>
           {{ data.title }}
-          <span class="certisign-status">von {{ data.owner }}</span>
+          <span class="filestead-sign-status">von {{ data.owner }}</span>
         </h3>
       </div>
 
       <section
         v-if="data.verification_required && !data.email_verified && data.turn_ready"
-        class="certisign-verification"
-        aria-labelledby="certisign-verification-title"
+        class="filestead-sign-verification"
+        aria-labelledby="filestead-sign-verification-title"
       >
-        <h4 id="certisign-verification-title">E-Mail-Adresse bestätigen</h4>
+        <h4 id="filestead-sign-verification-title">E-Mail-Adresse bestätigen</h4>
         <p>
           Bevor das Dokument angezeigt wird, bestätigen wir die hinterlegte Adresse
           <strong>{{ data.masked_email }}</strong>.
@@ -354,9 +354,9 @@ onBeforeUnmount(() => {
           {{ verificationSent ? 'Code erneut senden' : 'Bestätigungscode senden' }}
         </button>
         <form v-if="verificationSent" @submit.prevent="confirmVerificationCode">
-          <label for="certisign-verification-code">Sechsstelliger Code</label>
+          <label for="filestead-sign-verification-code">Sechsstelliger Code</label>
           <input
-            id="certisign-verification-code"
+            id="filestead-sign-verification-code"
             v-model="verificationCode"
             inputmode="numeric"
             autocomplete="one-time-code"
@@ -371,7 +371,7 @@ onBeforeUnmount(() => {
             E-Mail bestätigen
           </button>
         </form>
-        <p class="certisign-hint">
+        <p class="filestead-sign-hint">
           Der Code ist zehn Minuten gültig. Ein neuer Signaturlink erfordert eine neue
           Bestätigung.
         </p>
@@ -383,18 +383,18 @@ onBeforeUnmount(() => {
         <p v-else>Du bist noch nicht an der Reihe. Bitte später erneut öffnen.</p>
       </div>
 
-      <p v-if="error" class="certisign-error">{{ error }}</p>
+      <p v-if="error" class="filestead-sign-error">{{ error }}</p>
 
-      <div v-if="data.email_verified" class="certisign-editor">
-        <aside v-if="data.my_turn" class="certisign-side">
+      <div v-if="data.email_verified" class="filestead-sign-editor">
+        <aside v-if="data.my_turn" class="filestead-sign-side">
           <h4>Deine Unterschrift, {{ data.display_name }}</h4>
-          <div class="certisign-signtabs">
+          <div class="filestead-sign-signtabs">
             <button type="button" :class="{ active: mode === 'drawn' }" @click="mode = 'drawn'">Zeichnen</button>
             <button type="button" :class="{ active: mode === 'typed' }" @click="mode = 'typed'">Tippen</button>
             <button type="button" :class="{ active: mode === 'image' }" @click="mode = 'image'">Bild</button>
           </div>
           <div v-show="mode === 'drawn'">
-            <canvas ref="padCanvas" class="certisign-pad"></canvas>
+            <canvas ref="padCanvas" class="filestead-sign-pad"></canvas>
             <button type="button" @click="clearPad">Löschen</button>
           </div>
           <div v-show="mode === 'typed'">
@@ -407,9 +407,9 @@ onBeforeUnmount(() => {
           </div>
           <div v-show="mode === 'image'">
             <input ref="imageInput" type="file" accept="image/png" @change="onImagePick" />
-            <img v-if="imageData" :src="imageData" class="certisign-imgpreview" alt="Unterschrift" />
+            <img v-if="imageData" :src="imageData" class="filestead-sign-imgpreview" alt="Unterschrift" />
           </div>
-          <label class="certisign-consent">
+          <label class="filestead-sign-consent">
             <input v-model="consent" type="checkbox" />
             <span>
               Ich habe das Dokument geprüft und stimme zu, es mit der oben gewählten
@@ -419,14 +419,14 @@ onBeforeUnmount(() => {
           <button
             id="btn-public-sign"
             type="button"
-            class="certisign-primary"
+            class="filestead-sign-primary"
             :disabled="busy || !viewerReady || !consent"
             @click="submit"
           >
             Dokument elektronisch unterschreiben
           </button>
-          <div class="certisign-declinebox">
-            <button v-if="!declining" type="button" class="certisign-x" :disabled="!viewerReady" @click="declining = true">
+          <div class="filestead-sign-declinebox">
+            <button v-if="!declining" type="button" class="filestead-sign-x" :disabled="!viewerReady" @click="declining = true">
               Unterschrift ablehnen
             </button>
             <template v-else>
@@ -436,14 +436,14 @@ onBeforeUnmount(() => {
               </button>
             </template>
           </div>
-          <p class="certisign-hint">
+          <p class="filestead-sign-hint">
             Die Unterschrift wird sichtbar eingefügt und das Dokument kryptografisch versiegelt.
-            CertiSign stellt keine AES oder QES bereit. Ob die Signatur rechtlich geeignet ist,
+            Filestead Sign stellt keine AES oder QES bereit. Ob die Signatur rechtlich geeignet ist,
             hängt vom Dokument und den geltenden Formvorschriften ab.
           </p>
         </aside>
 
-        <div class="certisign-viewer">
+        <div class="filestead-sign-viewer">
           <PDFElements
             ref="pdfRef"
             :key="viewerKey"
@@ -456,8 +456,8 @@ onBeforeUnmount(() => {
           >
             <template #custom="{ object }">
               <div
-                class="certisign-field"
-                :class="{ 'certisign-field-mine': (object as any).mine }"
+                class="filestead-sign-field"
+                :class="{ 'filestead-sign-field-mine': (object as any).mine }"
               >
                 <span>{{ object.label }}</span>
               </div>

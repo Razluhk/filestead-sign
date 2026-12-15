@@ -65,19 +65,19 @@ onMounted(load)
 </script>
 
 <template>
-  <div class="certisign-app certisign-public certisign-receipt-page">
-    <main v-if="fatal" class="certisign-publicmsg">
-      <h2>CertiSign</h2>
-      <p class="certisign-error">{{ fatal }}</p>
+  <div class="filestead-sign-app filestead-sign-public filestead-sign-receipt-page">
+    <main v-if="fatal" class="filestead-sign-publicmsg">
+      <h2>Filestead Sign</h2>
+      <p class="filestead-sign-error">{{ fatal }}</p>
     </main>
 
     <template v-else-if="receipt">
-      <section class="certisign-receipt-card" aria-labelledby="certisign-receipt-title">
-        <div class="certisign-completion-lead">
-          <span class="certisign-completion-seal" aria-hidden="true">✓</span>
+      <section class="filestead-sign-receipt-card" aria-labelledby="filestead-sign-receipt-title">
+        <div class="filestead-sign-completion-lead">
+          <span class="filestead-sign-completion-seal" aria-hidden="true">✓</span>
           <div>
-            <p class="certisign-completion-kicker">Dein Signaturbeleg</p>
-            <h1 id="certisign-receipt-title">Unterschrift erfolgreich angebracht</h1>
+            <p class="filestead-sign-completion-kicker">Dein Signaturbeleg</p>
+            <h1 id="filestead-sign-receipt-title">Unterschrift erfolgreich angebracht</h1>
             <p>
               {{ receipt.display_name }}, deine elektronische Unterschrift wurde am
               {{ formatTime(receipt.signed_at) }} gespeichert.
@@ -85,7 +85,7 @@ onMounted(load)
           </div>
         </div>
 
-        <dl class="certisign-proof-grid">
+        <dl class="filestead-sign-proof-grid">
           <div>
             <dt>Dokument</dt>
             <dd>{{ receipt.title }}</dd>
@@ -104,11 +104,11 @@ onMounted(load)
           </div>
         </dl>
 
-        <div v-if="receipt.completed" class="certisign-receipt-state" data-state="complete">
+        <div v-if="receipt.completed" class="filestead-sign-receipt-state" data-state="complete">
           <strong>Der Vorgang ist vollständig abgeschlossen.</strong>
           <span>Alle vorgesehenen Personen haben unterschrieben.</span>
         </div>
-        <div v-else class="certisign-receipt-state" data-state="waiting">
+        <div v-else class="filestead-sign-receipt-state" data-state="waiting">
           <strong>Deine Unterschrift ist abgeschlossen.</strong>
           <span>
             Der Vorgang wartet noch auf {{ receipt.remaining_signers }}
@@ -116,21 +116,21 @@ onMounted(load)
           </span>
         </div>
 
-        <div class="certisign-receipt-actions">
+        <div class="filestead-sign-receipt-actions">
           <a
-            id="certisign-receipt-proof"
-            class="certisign-toolbar-link"
+            id="filestead-sign-receipt-proof"
+            class="filestead-sign-toolbar-link"
             :href="`${base}/proof`"
-            download="certisign-signaturbeleg.json"
+            download="filestead-sign-signaturbeleg.json"
           >
             Signaturbeleg herunterladen
           </a>
           <a
             v-if="receipt.final_document_available"
-            id="certisign-receipt-pdf"
-            class="certisign-toolbar-link certisign-primary"
+            id="filestead-sign-receipt-pdf"
+            class="filestead-sign-toolbar-link filestead-sign-primary"
             :href="`${base}/content`"
-            download="certisign-signiert.pdf"
+            download="filestead-sign-signiert.pdf"
           >
             Signiertes PDF herunterladen
           </a>
@@ -139,7 +139,7 @@ onMounted(load)
           </button>
         </div>
 
-        <p class="certisign-proof-note">
+        <p class="filestead-sign-proof-note">
           Dieser Link ist ausschließlich lesend und kann nicht erneut unterschreiben.
           Er enthält keine IP-Adresse oder Browserkennung. Der Absender kann ihn vor
           Ablauf sperren.
@@ -148,7 +148,7 @@ onMounted(load)
 
       <section
         v-if="receipt.final_document_available"
-        class="certisign-receipt-document"
+        class="filestead-sign-receipt-document"
         aria-label="Endgültiges signiertes Dokument"
       >
         <PDFElements
