@@ -3,20 +3,13 @@ import { readFileSync } from 'node:fs'
 import { defineConfig } from 'vitest/config'
 import vue from '@vitejs/plugin-vue'
 
-// pdfjs-dist MUST stay pinned to the version @libresign/pdf-elements has
-// BAKED INTO its pre-built bundle. The npm `overrides` entry cannot reach
-// that bundle - it only steers module resolution - so raising the pin does
-// not upgrade the API. It only copies a newer worker into dist, and pdf.js
-// then refuses to start ("The API version X does not match the Worker
-// version Y"): the viewer never fetches a document and nothing else reports
-// an error. src/pdfjsVersion.test.ts guards the pin.
-//
-// KNOWN, UNFIXED: the bundled pdf.js carries GHSA-hq66-cqwq-w95j (arbitrary
-// JS execution from a malicious PDF). Raising this pin does NOT close it -
-// the vulnerable copy lives inside pdf-elements, which is why `npm audit`
-// keeps reporting it either way. Closing it needs a pdf-elements release
-// built against pdf.js 6 (1.2.5 is the newest today) or dropping the
-// dependency.
+// @libresign/pdf-elements ships a pre-built bundle with its own copy of
+// pdf.js. scripts/patch-pdf-elements.mjs redirects that bundle to the
+// pdfjs-dist package pinned here, so the API and the worker copied into dist
+// always have the same version (pdf.js refuses to start otherwise: "The API
+// version X does not match the Worker version Y", and the viewer silently
+// never fetches a document) and pdf.js security releases do not have to wait
+// for a pdf-elements release. src/pdfjsVersion.test.ts guards both sides.
 const pdfjsVersion: string = JSON.parse(
   readFileSync('node_modules/pdfjs-dist/package.json', 'utf8'),
 ).version

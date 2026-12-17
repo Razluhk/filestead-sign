@@ -20,16 +20,16 @@ const bundlePath = path.join(
 )
 
 const metadata = JSON.parse(await readFile(packagePath, 'utf8'))
-if (metadata.version !== '1.2.5') {
+if (metadata.version !== '1.2.8') {
   throw new Error(
     `Unsupported @libresign/pdf-elements version ${metadata.version}; review the placement guard`,
   )
 }
 
 const bundle = await readFile(bundlePath, 'utf8')
-const bundledPdfApi = 'import("./pdf-BVsNJFoJ.mjs")'
+const bundledPdfApi = 'import("./pdf-CKAnV25E.mjs")'
 const safePdfApi = 'import("pdfjs-dist/legacy/build/pdf.mjs")'
-const bundledPdfWorker = 'import("./pdf.worker.min-DZtjgOf_.mjs")'
+const bundledPdfWorker = 'import("./pdf.worker.min-B5fbPKs6.mjs")'
 const safePdfWorker = 'import("pdfjs-dist/legacy/build/pdf.worker.min.mjs?url")'
 const patchedMarker =
   'updatePreviewFromClientPoint(e, t) {\n\t\t\tif (!this.isAddingMode || !this.previewElement) return !1;'
